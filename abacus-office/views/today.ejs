@@ -6,6 +6,25 @@
 </section>
 <p class="to-live-line to-small" data-live-url="/live.json" data-live-stamp="<%= liveStamp %>"><span id="live-status"><%= mailboxNone ? 'No mailbox is connected, so no emails arrive here yet. This page refreshes when someone in the office changes something.' : 'This page checks the mailbox itself every couple of minutes and refreshes when something changes.' %></span></p>
 
+<% if (passwordAsks.length) { %>
+<section class="to-panel to-asks" id="password-help">
+  <h2>Forgotten passwords</h2>
+  <p><strong>Check it is really them first</strong>, in person or on a number you know. Then give them a new password. It is shown to you once, you tell them, and they choose their own when they sign in.</p>
+  <ul class="to-ask-list">
+    <% passwordAsks.forEach(function (r) { var nm = r.display_name || r.username; %>
+    <li>
+      <span class="to-ask-who"><strong><%= nm %></strong> <span class="to-small"><%= r.username %>, <%= r.role %><%= manyBrands ? ', ' + (r.brand ? brandName(r.brand) + ' only' : 'all companies') : '' %></span></span>
+      <span class="to-small">Asked <%= new Date(r.asked_at).toLocaleString('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit' }) %><% if (r.asked_from) { %>, from <code><%= r.asked_from %></code><%= r.fromNote ? ' (' + r.fromNote + ')' : '' %><% } %></span>
+      <span class="to-ask-acts">
+        <form method="post" action="/password-help/<%= r.id %>/give"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-primary" data-confirm="Give <%= nm %> a new password? Their old one stops working. Only do this once you have checked it is really them.">Give a new password</button></form>
+        <form method="post" action="/password-help/<%= r.id %>/dismiss"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Set this aside? <%= nm %>'s password will not be changed.">It was not them</button></form>
+      </span>
+    </li>
+    <% }) %>
+  </ul>
+</section>
+<% } %>
+
 <ul class="to-stats" aria-label="At a glance">
   <% var _go = '<svg class="to-stat-go" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>';
      var _stats = [[counts.new_count, 'new emails nobody has taken', '/inbox?show=new'], [counts.in_progress, 'being dealt with', '/inbox?show=progress'], [counts.complaints_open, 'complaints waiting for a reply', '/complaints'], [counts.overdue, 'overdue: no reply approved in ' + hours + ' hours', '/inbox?show=overdue']]; %>

@@ -148,7 +148,7 @@ test('over HTTP: a whole office signs in from one address, a double sign-in land
     last = await guess.send('/login', { username: 'Staff2', password: 'not-it' }, guess.tokenOf(page.text));
   }
   assert.equal(last.status, 429);
-  assert.match(last.text, /Too many wrong tries for that username\. Wait 15 minutes, or ask the owner to reset the password\./);
+  assert.match(last.text, /Too many wrong tries for that username\. Wait 15 minutes, or press Forgotten your password and a manager will be told\./);
   const other = browser();
   page = await other.get('/login');
   r = await other.send('/login', { username: 'staff3', password: 'staff-pass-3-123456', next: '/' }, other.tokenOf(page.text));

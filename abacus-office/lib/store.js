@@ -496,6 +496,33 @@ class Store {
   }
   async deleteFixedPrice(id) { await this.q('DELETE FROM fixed_prices WHERE id = $1', [id]); }
 
+  // ---- forgotten passwords ----
+  // Records that a person asked. null when they already have a request open.
+  async askForPassword(userId, from = '') {
+    await this.q("UPDATE password_requests SET done_at = now(), outcome = 'expired' WHERE user_id = $1 AND done_at IS NULL AND asked_at < now() - interval '24 hours'", [userId]);
+    const r = await this.q('INSERT INTO password_requests (user_id, asked_from) VALUES ($1, $2) ON CONFLICT (user_id) WHERE done_at IS NULL DO NOTHING RETURNING *', [userId, String(from || '').slice(0, 60)]);
+    return r.rows[0] || null;
+  }
+  async openPasswordRequests() {
+    return (await this.q(`SELECT r.id, r.user_id, r.asked_at, r.asked_from, u.username, u.display_name, u.role, u.brand, u.active
+      FROM password_requests r JOIN users u ON u.id = r.user_id
+      WHERE r.done_at IS NULL AND r.asked_at > now() - interval '24 hours' AND u.active ORDER BY r.asked_at, r.id`)).rows;
+  }
+  // One person deals with a request: the first to press. null to the rest.
+  async claimPasswordRequest(id, outcome, actor) {
+    const r = await this.q('UPDATE password_requests SET done_at = now(), outcome = $2, done_by = $3 WHERE id = $1 AND done_at IS NULL RETURNING *', [id, outcome, actor ? (actor.display_name || actor.username) : '']);
+    return r.rows[0] || null;
+  }
+  async reopenPasswordRequest(id) { await this.q("UPDATE password_requests SET done_at = NULL, outcome = '', done_by = '' WHERE id = $1", [id]); }
+  async closePasswordRequests(userId, outcome, actor) {
+    return (await this.q('UPDATE password_requests SET done_at = now(), outcome = $2, done_by = $3 WHERE user_id = $1 AND done_at IS NULL', [userId, outcome, actor ? (actor.display_name || actor.username) : ''])).rowCount;
+  }
+  // Changes whenever a request is made or dealt with, so a manager's page refreshes.
+  async passwordStamp() {
+    const r = await this.q("SELECT count(*) FILTER (WHERE done_at IS NULL)::int AS open, coalesce(max(greatest(asked_at, coalesce(done_at, asked_at))), 'epoch')::text AS latest FROM password_requests");
+    return `${r.rows[0].open}:${r.rows[0].latest}`;
+  }
+
   // ---- where staff can use the office from ----
   async allowedAddresses() { return (await this.q('SELECT * FROM allowed_addresses ORDER BY brand, created_at, id')).rows; }
   // null when that address is already on that company's list.
