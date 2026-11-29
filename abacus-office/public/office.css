@@ -596,3 +596,7 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 /* On a phone a history line's time sits above what happened, so the words
    get the full width. */
 @media (max-width: 30rem) { .to-history li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
+/* "Show what I typed" on the sign-in and password pages (29 November 2026). */
+.to-show-row { margin: 0; }
+.to-show-row .to-btn { font-size: 0.9rem; }

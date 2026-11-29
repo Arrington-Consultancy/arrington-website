@@ -92,6 +92,27 @@
 })();
 
 (function () {
+  // "Show what I typed" on the sign-in and password pages. Three hidden
+  // boxes on a phone give no way to see a slip. The button is in the page
+  // hidden and appears only when this file runs.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-show-passwords]'), function (button) {
+    var form = button.form || (button.closest ? button.closest('form') : null);
+    if (!form) return;
+    var boxes = Array.prototype.slice.call(form.querySelectorAll('input[type="password"]'));
+    if (!boxes.length) return;
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var show = button.getAttribute('aria-pressed') !== 'true';
+      boxes.forEach(function (box) { box.type = show ? 'text' : 'password'; });
+      button.setAttribute('aria-pressed', show ? 'true' : 'false');
+      button.textContent = show ? 'Hide what I typed' : 'Show what I typed';
+    });
+    // Never send the form with the boxes left readable in the page history.
+    form.addEventListener('submit', function () { boxes.forEach(function (box) { box.type = 'password'; }); });
+  });
+})();
+
+(function () {
   // A company menu (the bar's, and the tariff's in Settings) opens the
   // chosen company as soon as it is picked. Without this file the button
   // beside it does the same.
@@ -133,6 +154,9 @@
   function kept(el) {
     if (!el.name || el.name === '_csrf' || el.disabled) return false;
     var type = String(el.type || '').toLowerCase();
+    // A password box is never kept, shown or not: "Show what I typed" turns
+    // one into a text box, so it is known by its autocomplete as well.
+    if (/password/.test(el.getAttribute('autocomplete') || '')) return false;
     return el.tagName !== 'BUTTON' && ['hidden', 'password', 'file', 'submit', 'button', 'checkbox', 'radio'].indexOf(type) === -1;
   }
   function shown(el) {

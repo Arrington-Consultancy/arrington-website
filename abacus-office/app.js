@@ -610,9 +610,19 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.get('/account', wrap(async (req, res) => res.render('account', { title: 'Your account', section: 'account', error: null })));
   app.post('/account/password', wrap(async (req, res) => {
     const { current, password, again } = req.body;
-    const ok = await bcrypt.compare(String(current || ''), req.user.password_hash);
-    if (!ok) return res.status(400).render('account', { title: 'Your account', section: 'account', error: 'Your current password is not right.' });
-    if (String(password) !== String(again)) return res.status(400).render('account', { title: 'Your account', section: 'account', error: 'The two new passwords do not match.' });
+    const no = (error) => res.status(400).render('account', { title: 'Your account', section: 'account', error });
+    // Someone made to choose a password has typed the one they were given a
+    // moment ago, to sign in. Asking for it a second time only trips people
+    // up: a phone fills that box with an old saved password (Tom, 29
+    // November 2026, refused three times on an iPhone). A change somebody
+    // chooses to make still needs the current one.
+    if (!req.user.must_change_password) {
+      const ok = await bcrypt.compare(String(current || ''), req.user.password_hash);
+      if (!ok) return no('Your current password is not right. If your phone filled it in for you, clear the box and type it yourself.');
+    }
+    if (String(password || '').length < 10) return no('The new password needs 10 characters or more.');
+    if (String(password) !== String(again)) return no('The two new passwords do not match. Press Show to see what you typed.');
+    if (await bcrypt.compare(String(password), req.user.password_hash)) return no(req.user.must_change_password ? 'Choose a password of your own, not the one you were given.' : 'That is the password you already have. Choose a different one.');
     try { await store.setPassword(req.user.id, String(password), false); } catch (e) { return res.status(400).render('account', { title: 'Your account', section: 'account', error: e.message }); }
     flash(req, 'ok', 'Password changed.');
     res.redirect('/');
