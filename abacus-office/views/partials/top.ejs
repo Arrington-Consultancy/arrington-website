@@ -14,6 +14,10 @@
   <meta name="robots" content="noindex, nofollow">
   <title><%= title %> | <%= typeof barName !== 'undefined' ? barName : firm.name %> office</title>
   <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B1623">
   <link rel="stylesheet" href="/office.css?v=<%= ASSET_V.css %>">
 </head>
 <body class="to<%= typeof portal !== 'undefined' && /^[a-z0-9_-]+$/.test(portal || '') ? ' to-co-' + portal : '' %>">
@@ -43,7 +47,7 @@
         </form>
         <% } %>
         <span class="to-date"><%= todayLong %></span>
-        <% if (_user) { %><a class="to-user" href="/account"><%= _user.display_name || _user.username %> (<%= _user.role %><%= manyBrands && _user.role !== 'owner' && _user.brand ? ', ' + brandName(_user.brand) + ' only' : '' %>)</a>
+        <% if (_user) { %><a class="to-user" href="/account" title="Your account"><%= _user.display_name || _user.username %><span class="to-user-role"> (<%= _user.role %><%= manyBrands && _user.role !== 'owner' && _user.brand ? ', ' + brandName(_user.brand) + ' only' : '' %>)</span></a>
         <form class="to-signout" method="post" action="/logout">
           <input type="hidden" name="_csrf" value="<%= csrfToken %>">
           <button type="submit">Sign out</button>

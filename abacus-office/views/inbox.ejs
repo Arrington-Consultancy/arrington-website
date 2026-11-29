@@ -12,7 +12,7 @@
 </form>
 <% if (typeof q !== 'undefined' && q) { %><p class="to-status-line" role="status"><%= cases.length %> <%= cases.length === 1 ? 'email matches' : 'emails match' %> <strong><%= q %></strong><%= cases.length === 100 ? ' (the latest 100 shown)' : '' %>, open or done.</p><% } %>
 <ul class="to-filter-bar">
-  <% [['open', 'Open'], ['new', 'New'], ['mine', 'Mine'], ['overdue', 'Overdue'], ['unsent', 'Approved, not sent'], ['waiting', 'Sent, waiting on the customer'], ['done', 'Done'], ['all', 'All']].forEach(function (f) { %>
+  <% [['open', 'Open'], ['new', 'New'], ['progress', 'Being dealt with'], ['mine', 'Mine'], ['overdue', 'Overdue'], ['unsent', 'Approved, not sent'], ['waiting', 'Sent, waiting on the customer'], ['done', 'Done'], ['all', 'All']].forEach(function (f) { %>
     <li><a href="/inbox?show=<%= f[0] %>"<% if (show === f[0]) { %> aria-current="page"<% } %>><%= f[1] %></a></li>
   <% }) %>
   <% if (!mailboxNone) { %><li><form method="post" action="/inbox/sync" class="to-inline-form"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-busy="Checking the mailbox...">Check the mailbox now</button></form></li><% } %>
