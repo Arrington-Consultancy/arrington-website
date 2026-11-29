@@ -301,3 +301,18 @@ CREATE TABLE IF NOT EXISTS allowed_addresses (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (brand, address)
 );
+-- A forgotten password (29 November 2026). The sign-in page records that a
+-- person asked; a manager gives them a new one. One open request a person
+-- at a time; it closes when a new password is given, when it is set aside,
+-- when the person signs in after all, or after 24 hours. No password is
+-- ever kept here.
+CREATE TABLE IF NOT EXISTS password_requests (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  asked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  asked_from VARCHAR(60) NOT NULL DEFAULT '',
+  done_at TIMESTAMPTZ,
+  done_by VARCHAR(120) NOT NULL DEFAULT '',
+  outcome VARCHAR(20) NOT NULL DEFAULT ''
+);
+CREATE UNIQUE INDEX IF NOT EXISTS password_requests_one_open ON password_requests (user_id) WHERE done_at IS NULL;

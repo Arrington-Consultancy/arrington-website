@@ -642,3 +642,21 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 .to-elsewhere-facts div { display: flex; gap: 0.8rem; align-items: baseline; flex-wrap: wrap; }
 .to-elsewhere-facts dt { font-weight: 700; }
 .to-elsewhere-facts dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
+
+/* Forgotten passwords: the link on sign in, the manager's list on Today and
+   the page a new password is shown on (29 November 2026). */
+.to-forgot { margin: 1rem 0 0.4rem; }
+.to-forgot a { font-weight: 700; }
+.to-askbar { margin-bottom: 1rem; }
+.to-asks { border-color: var(--warn); }
+.to-ask-list { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.to-ask-list li { display: grid; gap: 0.35rem; padding: 0.8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.to-ask-list li .to-small { margin: 0; }
+.to-ask-who { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.to-ask-acts { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.to-ask-list code, .to-given code { overflow-wrap: anywhere; }
+.to-given { margin: 1rem 0; display: grid; gap: 0.5rem; }
+.to-given div { display: flex; gap: 0.8rem; align-items: baseline; flex-wrap: wrap; }
+.to-given dt { min-width: 9rem; font-weight: 700; }
+.to-given dd { margin: 0; }
+.to-given .to-pass { font-size: 1.3rem; }

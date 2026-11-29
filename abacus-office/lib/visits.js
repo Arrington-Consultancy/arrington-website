@@ -55,6 +55,8 @@ function describe(method, path, query = {}) {
   if (POSTS[p]) return POSTS[p];
   if (/^\/settings\/(prices|replies)\/\d+\/delete$/.test(p)) return p.includes('prices') ? 'removed a fixed price' : 'removed a standard reply';
   if (/^\/settings\/addresses\/\d+\/remove$/.test(p)) return 'removed an address staff can sign in from';
+  if (/^\/password-help\/\d+\/give$/.test(p)) return 'gave someone a new password';
+  if (/^\/password-help\/\d+\/dismiss$/.test(p)) return 'set a password request aside';
   if (/^\/users\/\d+$/.test(p)) return 'changed a user';
   if (p === '/inbox/sync') return 'checked the mailbox';
   if (p === '/portal') return 'switched company';

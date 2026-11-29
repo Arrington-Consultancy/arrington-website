@@ -28,6 +28,8 @@ const { Office, canApprove, canReassign, canSee, scopeFor, caseScope, canSwitchP
 const ai = require('./lib/ai');
 const visits = require('./lib/visits');
 const addresses = require('./lib/addresses');
+const passwordHelp = require('./lib/passwordHelp');
+const bulkUsersLib = require('./lib/bulkUsers');
 const { CHANNELS, isLogged } = require('./lib/channels');
 const notify = require('./lib/notify');
 const alerts = require('./lib/alerts');
@@ -212,6 +214,19 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       res.locals.defaultBrand = req.portal || firm.mailboxBrand || '';
       if (req.session.flash) { res.locals.flash = req.session.flash; delete req.session.flash; }
       res.locals.counts = req.user ? await store.counts(caseScope(req.user, req.portal)) : null;
+      // Forgotten passwords this person can deal with (lib/passwordHelp.js):
+      // a line under the menu on every page, and the list on Today.
+      req.passwordAsks = req.user && atLeast(req.user, 'manager') ? passwordHelp.forHelper(req.user, await store.openPasswordRequests()) : [];
+      // Where each was asked from, against the company's listed addresses,
+      // as one more thing for the manager to weigh.
+      if (req.passwordAsks.length) {
+        const list = await listedAddresses();
+        req.passwordAsks.forEach((r) => {
+          const w = addresses.check({ user: { role: r.role, brand: r.brand }, address: r.asked_from, list, brands: firm.brands || [] });
+          r.fromNote = r.asked_from && w.locked ? (w.allowed ? 'an office address on the list' : 'not an office address on the list') : '';
+        });
+      }
+      res.locals.passwordAsks = req.passwordAsks;
       next();
     } catch (e) { next(e); }
   });
@@ -228,6 +243,12 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     return addressCache.rows;
   };
   const forgetAddresses = () => { addressCache = { at: 0, rows: [] }; };
+  // What a list page compares to know something changed. For a manager it
+  // also moves when someone asks for a password, so Today refreshes.
+  const stampFor = async (req, scope) => {
+    const stamp = await store.liveStamp(scope);
+    return atLeast(req.user, 'manager') ? `${stamp}|${await store.passwordStamp()}` : stamp;
+  };
   const whereIs = async (user, req) => addresses.check({ user, address: addressOf(req), list: await listedAddresses(), brands: firm.brands || [] });
   // Turned away: a page that says so and shows the address they are at, so
   // it can be read out to the owner. Recorded in Activity, at most once in
@@ -289,7 +310,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, max: 10, standardHeaders: true, legacyHeaders: false, skipSuccessfulRequests: true,
     keyGenerator: (req) => `${ipOf(req)}|${String((req.body && req.body.username) || '').trim().toLowerCase().slice(0, 80)}`,
-    handler: (req, res) => res.status(429).render('login', { title: 'Sign in', section: 'login', error: 'Too many wrong tries for that username. Wait 15 minutes, or ask the owner to reset the password.', next: safeNext(req.body && req.body.next) })
+    handler: (req, res) => res.status(429).render('login', { title: 'Sign in', section: 'login', error: 'Too many wrong tries for that username. Wait 15 minutes, or press Forgotten your password and a manager will be told.', next: safeNext(req.body && req.body.next) })
   });
   // A wide ceiling on one address, against a machine trying many names.
   const loginFlood = rateLimit({ windowMs: 15 * 60 * 1000, max: 300, standardHeaders: true, legacyHeaders: false, skipSuccessfulRequests: true, keyGenerator: (req) => ipOf(req) });
@@ -318,6 +339,8 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
         if (err) return next(err);
         req.session.userId = user.id;
         store.touchLogin(user.id).catch(() => {});
+        // They remembered it after all: nothing for a manager to do.
+        store.closePasswordRequests(user.id, 'signed_in').catch(() => {});
         // Save before redirecting. express-session writes a redirect's
         // headers before its save finishes, and a fast browser then asks
         // for the next page before the login exists in the store.
@@ -331,6 +354,40 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.post('/logout', async (req, res) => {
     if (req.user) await store.endVisit(req.user, 'signed out').then(logVisits).catch((e) => console.error('Abacus office: visit not recorded', e.message));
     req.session.destroy(() => res.redirect('/login'));
+  });
+
+  // Forgotten your password (lib/passwordHelp.js). The page takes a
+  // username and tells a manager. It says the same thing whether or not the
+  // username is one of ours, changes no password, and sends the person
+  // nothing: a manager gives the new one in person or by phone.
+  const forgotLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, max: 10, standardHeaders: true, legacyHeaders: false,
+    keyGenerator: (req) => (typeof rateLimit.ipKeyGenerator === 'function' ? rateLimit.ipKeyGenerator(addressOf(req)) : addressOf(req)),
+    handler: (req, res) => res.status(429).render('forgot', { title: 'Forgotten your password', section: 'login', asked: false, error: 'That is a lot of requests from one place. Wait an hour, or speak to a manager.' })
+  });
+  app.get('/forgot', (req, res) => {
+    if (req.user) return res.redirect('/');
+    res.render('forgot', { title: 'Forgotten your password', section: 'login', asked: false, error: null });
+  });
+  app.post('/forgot', forgotLimiter, async (req, res, next) => {
+    try {
+      const username = String(req.body.username || '').trim().toLowerCase().slice(0, 80);
+      if (!username) return res.status(400).render('forgot', { title: 'Forgotten your password', section: 'login', asked: false, error: 'Type your username.' });
+      const user = await store.userByName(username);
+      if (user && user.active && user.role !== 'owner') {
+        const from = addresses.keyOf(addressOf(req));
+        const row = await store.askForPassword(user.id, from);
+        if (row) {
+          const name = user.display_name || user.username;
+          console.log(`Abacus office: ${user.username} asked for a new password from ${from || 'an address that could not be read'}`);
+          await store.addEvent(null, { actor: null, kind: 'password_asked', detail: `${name} (${user.username}) has forgotten their password and asked for a manager${from ? `, from ${from}` : ''}` });
+          // An operator's goes to their company's manager address when alert
+          // email is set up. A manager's is the owner's, on screen.
+          if (user.role === 'operator') alerts.sendPasswordAsk({ name, username: user.username, brand: user.brand || firm.mailboxBrand || '', baseUrl, firmName: firm.name }, alertsEnv).catch((e) => console.error('Abacus office: the manager was not emailed about a forgotten password:', e.message));
+        }
+      }
+      res.render('forgot', { title: 'Forgotten your password', section: 'login', asked: true, error: null });
+    } catch (e) { next(e); }
   });
 
   const requireUser = (req, res, next) => {
@@ -361,6 +418,31 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     next(e);
   });
   app.use(requireUser);
+
+  // A manager deals with a forgotten password: gives a new one-off password,
+  // shown once on the page this returns and kept nowhere else, or sets the
+  // request aside. The first person to press has it; a second is told so.
+  const askFor = (req) => (req.passwordAsks || []).find((r) => r.id === Number(req.params.id));
+  app.post('/password-help/:id/give', requireRole('manager'), wrap(async (req, res) => {
+    const ask = askFor(req);
+    if (!ask) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
+    const claimed = await store.claimPasswordRequest(ask.id, 'reset', req.user);
+    if (!claimed) { flash(req, 'warn', 'Somebody else has just dealt with that request.'); return res.redirect('/'); }
+    const password = bulkUsersLib.temporaryPassword();
+    try { await store.setPassword(ask.user_id, password, true); } catch (e) { await store.reopenPasswordRequest(ask.id); throw e; }
+    await store.addEvent(null, { actor: req.user, kind: 'user_password_reset', detail: `${ask.username}, after they said they had forgotten it` });
+    console.log(`Abacus office: ${req.user.username} gave ${ask.username} a new one-off password`);
+    res.locals.passwordAsks = (req.passwordAsks || []).filter((r) => r.id !== ask.id);
+    res.render('password-given', { title: 'New password', section: 'today', person: ask, password, signInAt: baseUrl || `${req.protocol}://${req.get('host')}` });
+  }));
+  app.post('/password-help/:id/dismiss', requireRole('manager'), wrap(async (req, res) => {
+    const ask = askFor(req);
+    const claimed = ask ? await store.claimPasswordRequest(ask.id, 'dismissed', req.user) : null;
+    if (!claimed) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
+    await store.addEvent(null, { actor: req.user, kind: 'password_ask_dismissed', detail: `${ask.username}: request for a new password set aside, nothing changed` });
+    flash(req, 'ok', `Set aside. ${ask.display_name || ask.username}'s password has not been changed.`);
+    res.redirect('/');
+  }));
 
   // Switch portal from the bar's company menu. Only for someone who sees
   // every company; an operator of one company has no menu and this changes
@@ -420,7 +502,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // the case count plus the latest change, scoped to what this user sees.
   app.get('/live.json', wrap(async (req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.json({ stamp: await store.liveStamp(caseScope(req.user, req.portal)), checkedAt: lastSync, syncing: syncing });
+    res.json({ stamp: await stampFor(req, caseScope(req.user, req.portal)), checkedAt: lastSync, syncing: syncing });
   }));
 
   app.get('/', wrap(async (req, res) => {
@@ -431,7 +513,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       store.listCases({ ownerId: req.user.id, open: true, brand: scope, limit: 20 }),
       store.listCases({ open: true, brand: scope, limit: 50 }),
       store.recentEvents(12, scope),
-      store.liveStamp(scope),
+      stampFor(req, scope),
       store.listCases({ unsent: true, brand: scope, limit: 20 })
     ]);
     const showPassedUp = atLeast(req.user, 'manager') ? passedUp : [];
@@ -453,7 +535,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     // status, rather than only the open ones.
     const q = String(req.query.q || '').replace(/\s+/g, ' ').trim().slice(0, 100);
     const cases = q ? await store.searchCases(q, scope, 100) : await store.listCases({ ...filter, brand: scope, limit: 200 });
-    res.render('inbox', { title: q ? `Search: ${q}` : 'Inbox', section: 'inbox', cases, show: q ? '' : show, q, liveStamp: await store.liveStamp(scope), lastSync });
+    res.render('inbox', { title: q ? `Search: ${q}` : 'Inbox', section: 'inbox', cases, show: q ? '' : show, q, liveStamp: await stampFor(req, scope), lastSync });
   }));
   app.post('/inbox/sync', wrap(async (req, res) => {
     await room.ready();
@@ -479,7 +561,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     cases.sort((a, b) => (order[a.seriousness] - order[b.seriousness]) || (new Date(a.received_at) - new Date(b.received_at)));
     const logDraft = req.session.logDraft || null;
     if (logDraft) delete req.session.logDraft;
-    res.render('complaints', { title: 'Complaints', section: 'complaints', logDraft, cases, showAll: req.query.show === 'all', liveStamp: await store.liveStamp(scope), lastSync, nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), channels: CHANNELS, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), logId: require('crypto').randomUUID() });
+    res.render('complaints', { title: 'Complaints', section: 'complaints', logDraft, cases, showAll: req.query.show === 'all', liveStamp: await stampFor(req, scope), lastSync, nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), channels: CHANNELS, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), logId: require('crypto').randomUUID() });
   }));
   // A complaint that came in another way: a Google review, a Facebook
   // comment, a phone call (Tom, 10 November 2026). Staff type or paste it
@@ -512,7 +594,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const due = (c) => (c.council && c.council.deadline) || '9999-12-31';
     cases.sort((a, b) => due(a).localeCompare(due(b)) || (new Date(a.received_at) - new Date(b.received_at)));
     const drafts = await store.compositions({ council: true, brand: req.portal || undefined });
-    res.render('council', { title: 'Council', section: 'council', cases, showAll, liveStamp: await store.liveStamp(scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
+    res.render('council', { title: 'Council', section: 'council', cases, showAll, liveStamp: await stampFor(req, scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
   }));
 
   const loadCase = wrap(async (req, res, next) => {
@@ -788,7 +870,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       await store.addEvent(null, { actor: req.user, kind: 'user_brand', detail: `${target.username} now sees ${brand ? `${brandName(firm, brand)} only` : 'every company'}` });
     }
     else if (action === 'reset') {
-      try { await store.setPassword(target.id, String(req.body.password || ''), true); await store.addEvent(null, { actor: req.user, kind: 'user_password_reset', detail: target.username }); flash(req, 'ok', `${target.username} has a temporary password and will choose a new one at sign in.`); }
+      try { await store.setPassword(target.id, String(req.body.password || ''), true); await store.closePasswordRequests(target.id, 'reset', req.user); await store.addEvent(null, { actor: req.user, kind: 'user_password_reset', detail: target.username }); flash(req, 'ok', `${target.username} has a temporary password and will choose a new one at sign in.`); }
       catch (e) { flash(req, 'warn', e.message); }
     }
     res.redirect('/users');
