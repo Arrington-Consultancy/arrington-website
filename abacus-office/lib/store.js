@@ -91,6 +91,41 @@ class Store {
     const r = await this.q('INSERT INTO users (username, display_name, password_hash, role, brand, must_change_password) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, username, display_name, role, brand, active', [name, String(displayName || '').trim().slice(0, 120), hash, role, String(brand || '').trim().toLowerCase().slice(0, 40), mustChange]);
     return r.rows[0];
   }
+  // Many members of staff in one go. Everyone is added or nobody is, and a
+  // list is added once: the form's own id is claimed in the same
+  // transaction, so a second send of the same page (a refresh, a double
+  // press) adds nobody and is told so. Returns null when it was a repeat.
+  async createUsers(batchId, people) {
+    const rows = [];
+    // Hashing is the slow part, so it is done before the transaction opens,
+    // four at a time.
+    for (let i = 0; i < people.length; i += 4) {
+      rows.push(...await Promise.all(people.slice(i, i + 4).map(async (p) => {
+        if (!ROLES.includes(p.role)) throw new Error('bad role');
+        if (!/^[a-z0-9][a-z0-9._-]{1,39}$/.test(p.username)) throw new Error('bad username');
+        if (String(p.password || '').length < 10) throw new Error('A password needs at least 10 characters.');
+        return { ...p, hash: await bcrypt.hash(p.password, 12) };
+      })));
+    }
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const claim = await client.query('INSERT INTO settings (key, value, updated_at) VALUES ($1, $2, now()) ON CONFLICT (key) DO NOTHING RETURNING key', [`bulk:${batchId}`, String(rows.length)]);
+      if (!claim.rows.length) { await client.query('ROLLBACK'); return null; }
+      const made = [];
+      for (const p of rows) {
+        const r = await client.query('INSERT INTO users (username, display_name, password_hash, role, brand, must_change_password) VALUES ($1, $2, $3, $4, $5, true) RETURNING id, username, display_name, role, brand', [p.username, String(p.name || '').trim().slice(0, 120), p.hash, p.role, String(p.brand || '').trim().toLowerCase().slice(0, 40)]);
+        made.push(r.rows[0]);
+      }
+      await client.query('COMMIT');
+      return made;
+    } catch (e) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw e;
+    } finally {
+      client.release();
+    }
+  }
   async setPassword(id, password, mustChange = false) {
     if (String(password || '').length < 10) throw new Error('A password needs at least 10 characters.');
     const hash = await bcrypt.hash(password, 12);

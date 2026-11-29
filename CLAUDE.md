@@ -11072,9 +11072,8 @@ Tom, 28 November 2026: "jobs with missing info should be booked in and
 replied for missing info when there's enough, for example as long as
 there's a pick up time and addresses the rest could be replied and asked".
 Branch `feature/office-book-with-enough` (commit `62f89c6`), merged into
-`claude/new-session-hbgp04` so the preview shows it. **NOT on main, not
-live: a push to main was refused in the session, so the release waits on
-Tom's word.**
+`claude/new-session-hbgp04` so the preview shows it. **Released 29/11/2026
+with the pass below, on Tom's "release".**
 
 - **Enough to book:** the day, the pickup time, the pickup address and the
   destination (`ENOUGH` in `abacus-office/lib/dispatch.js`). The passenger's
@@ -11115,7 +11114,7 @@ Tom's word.**
   Tidewell tests pass. Chromium at 1440px and iPhone 13: no sideways scroll,
   no errors. Not tested: the real AI's wording, a real phone, real iCabbi.
 
-### The pass before staff start (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+### The pass before staff start (RELEASED 29/11/2026)
 
 Tom, 29 November 2026: "a2bstaff is going live tomororw, it needs to be
 flawless. give me a biref that means you test every bit and make iits
@@ -11123,9 +11122,13 @@ visually the best it can be". The brief is in Drive (id
 `1lMmDqCXYBueneBHZ7lBFtdFmW82rB6esdS4KQlOo2Wc`); Tom pasted it back, which
 was taken as "go". Branch `release/office-go-live` (commit `04b3808`, on top
 of the book-with-enough commit `62f89c6`), merged into
-`claude/new-session-hbgp04` for the preview. **NOT on main: the release is
-`62f89c6` plus `04b3808` and nothing else, on Tom's word. The AI effort
-commit `2836569` must not go with it.**
+`claude/new-session-hbgp04` for the preview. **Released on Tom's "release",
+29/11/2026: main is `04b3808` (`62f89c6` plus `04b3808` and nothing else),
+office deployment `b7129f95` at 08:20 UTC, boot lines unchanged (no mailbox,
+dispatch by hand, AI on, alerts on screen only), the live stylesheet read
+back with the pass's block in it. The AI effort commit `2836569` did not go
+and is still on the working branch only.** Still Tom's: his check on his own
+phone.
 
 - **How it was tested.** Two local copies run from the real `server.js`
   (scratchpad `golive/`): one set like live (no mailbox, by hand, three
@@ -11190,6 +11193,58 @@ commit `2836569` must not go with it.**
 - **A trap in the local copies:** `ABACUS_OFFICE_OWNER_PASSWORD` set on a
   server resets the owner to "choose a password" at every start, so a
   restart must be followed by `seedusers.js`.
+
+### Adding many staff at once, from a list or a PDF (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+
+Tom, 29 November 2026: "we will need to bulk upload users, there's a lot of
+staff", then "I want a list of staff in a PDF and their roles to be
+uploaded, they are given a one off password and then they set it
+themselves". Agreed in outline on 16 November. Branch
+`feature/office-bulk-users` (commit `a7fa9a0`, on top of main `04b3808`),
+merged into `claude/new-session-hbgp04` for the preview. **Not on main
+until Tom says so.**
+
+- **Where:** Users, owner only, a panel "Add many at once" above "Add a
+  member of staff". Two steps, and only the second adds anyone.
+- **Step one, optional: read a PDF.** The owner chooses a PDF (3MB at
+  most); the page sends it as text in the form (`office.js`,
+  `form[data-pdf-form]`; `POST /users/bulk/read`, the one route with a 6MB
+  body limit), so no upload library was added. `ai.readStaffList` sends the
+  PDF to the same AI the office already uses and gets back name, role as
+  written and company as written. They go into the box as lines for the
+  owner to check against the PDF. Nobody is added. AI off, a file that is
+  not a PDF, a failed read or no names found are each said in words.
+- **Step two: "Add everyone on the list"** (`POST /users/bulk`). Plain code
+  (`abacus-office/lib/bulkUsers.js`, pure) reads each line: a name, then a
+  level and a company in either order, split by commas or tabs, or with
+  neither (a line copied out of a PDF). Left out: operator, all companies.
+  Levels: operator (also staff, controller, dispatcher, call taker,
+  telephonist), manager (also office manager, operations manager), owner.
+  A company is its id, its name, or words only one company has. **Anything
+  else is refused, never guessed** ("Director" is not a level), and one
+  line that cannot be read adds nobody.
+- **Usernames** are first.last from the name (accents and apostrophes
+  dropped, a double-barrelled surname keeps its dash). A name whose
+  username exists, or appears twice in the list, is refused; no number is
+  ever put on the end, so pasting the same list twice makes no second
+  logins.
+- **One off passwords:** twelve small letters with no l, i or o
+  (`temporaryPassword`), stored only as a hash, shown once on the page the
+  POST returns (`views/users-added.ejs`, never a redirect, never in the
+  session or an event), with Print and "Copy the list" (tab separated, for
+  a spreadsheet). Every login is made with "must choose their own password
+  at first sign in". A lost one is replaced with Reset.
+- **Once only:** the form carries a batch id; `store.createUsers` claims it
+  (`settings` key `bulk:<id>`) and inserts everyone in one transaction, so
+  a refresh or second press adds nobody and says so. 200 people at most.
+- **Tests:** `test/abacusOfficeBulkUsers.test.js` (7; the HTTP half gated,
+  declared in gatedSuites, AI stood in). Chromium at 1440px and iPhone 13:
+  a real file chosen, read, a bad line refused, four logins made, no
+  sideways scroll. **Not tested: the real AI reading a real PDF** (no key
+  locally); the preview has the AI on, so Tom's first PDF there is that
+  test. A scanned or photographed list may not read.
+- **Dan's staff list is never committed** and never pasted to this worker
+  with passwords. Names and roles go to the AI the office already uses.
 
 ## Blog, fed from Holo (LIVE 18/11/2026)
 
