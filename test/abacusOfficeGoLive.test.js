@@ -94,9 +94,11 @@ test('over HTTP: a whole office signs in from one address, a double sign-in land
   };
 
   // A phone asks for its icons before anyone has signed in: not a sign-in redirect.
+  // Since 29 November 2026 they are real icons, still answered before any session.
   let r = await browser().get('/favicon.ico');
-  assert.equal(r.status, 404);
-  assert.equal((await browser().get('/apple-touch-icon.png')).status, 404);
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.setCookie, [], 'an icon starts no session');
+  assert.equal((await browser().get('/apple-touch-icon.png')).status, 200);
 
   // The first page of the day does not wait six seconds for the mailbox.
   const first = browser();

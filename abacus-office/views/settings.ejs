@@ -257,12 +257,12 @@
 </section>
 <section class="to-panel">
   <h2>Connections</h2>
-  <p class="to-small">Set on the server by Arrington, never from this page. Values are never shown here.</p>
-  <ul class="to-history">
-    <li><time>Mailbox</time><span><%= mailStatus.replace(/^Abacus office mailbox: /, '') %></span></li>
-    <li><time>Dispatch</time><span><%= dispatchStatus.replace(/^Abacus office dispatch: /, '') %><% if (dispatchLive) { %> <a href="/settings/icabbi-vehicles">See iCabbi's vehicle types</a><% } %></span></li>
-    <li><time>AI</time><span><%= aiStatus.replace(/^Abacus office AI: /, '') %></span></li>
-    <li><time>Alerts</time><span><%= alertStatus.replace(/^Abacus office alerts: /, '') %></span></li>
-  </ul>
+  <p class="to-small">What the office is connected to. These are set up by Arrington, not from this page.</p>
+  <dl class="to-conn">
+    <div><dt>Mailbox</dt><dd><%= mailboxNone ? 'None connected. No emails come in, and an approved reply is copied out and sent from your own email.' : mailboxDemo ? 'The made-up inbox. No real mailbox is connected and nothing is sent.' : 'Connected: ' + mailboxLabel + '. An approved reply is saved there as a draft for a person to send.' %></dd></div>
+    <div><dt>Dispatch</dt><dd><% if (dispatchManual) { %>By hand. Staff key each job into <%= dispatchSystem %> themselves and record it here. The office books nothing itself.<% } else if (dispatchLive) { %>Connected to <%= dispatchLabel %>. A job goes in only when a member of staff signs it off. <a href="/settings/icabbi-vehicles">See iCabbi's vehicle types</a><% } else { %><%= dispatchStatus.replace(/^Abacus office dispatch: /, '') %><% } %></dd></div>
+    <div><dt>AI</dt><dd><%= aiOn ? 'On. It reads and drafts; a person checks and approves.' : 'Off. Everything is read and answered by hand.' %></dd></div>
+    <div><dt>Alerts</dt><dd><%= alertsReady ? 'On. A manager is emailed when a reply goes overdue or a complaint needs them.' : 'On screen only. No alert email is set up, so a manager sees it on Today and nobody is emailed.' %></dd></div>
+  </dl>
 </section>
 <%- include('partials/bottom') %>

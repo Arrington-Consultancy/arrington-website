@@ -73,7 +73,7 @@
           <div><dt>Customer</dt><dd><%= r.customer_name || 'Not given' %></dd></div>
           <div><dt>Phone</dt><dd><%= r.phone || 'Not given' %></dd></div>
           <% if (r.reference) { %><div><dt>Their reference</dt><dd><%= r.reference %></dd></div><% } %>
-          <% if (r.journey && (r.journey.date || r.journey.pickup || r.journey.destination)) { %><div><dt>Journey</dt><dd><%= [r.journey.date, r.journey.time, r.journey.pickup && ('from ' + r.journey.pickup), r.journey.destination && ('to ' + r.journey.destination), r.journey.passengers && (r.journey.passengers + ' passenger' + (r.journey.passengers === '1' ? '' : 's'))].filter(Boolean).join(', ') %></dd></div><% } %>
+          <% if (r.journey && (r.journey.date || r.journey.pickup || r.journey.destination)) { %><div><dt>Journey</dt><dd><%= [/^\d{4}-\d{2}-\d{2}$/.test(r.journey.date || '') ? ymdLong(r.journey.date) : r.journey.date, r.journey.time, r.journey.pickup && ('from ' + r.journey.pickup), r.journey.destination && ('to ' + r.journey.destination), r.journey.passengers && (r.journey.passengers + ' passenger' + (r.journey.passengers === '1' ? '' : 's'))].filter(Boolean).join(', ') %></dd></div><% } %>
         </dl>
         <% var _gaps = typeof jobGaps !== 'undefined' && jobGaps ? jobGaps : { missing: [], toGet: [] }; %>
         <% if ((r.missing || []).length && !kase.dispatch_ref) { %>
@@ -155,7 +155,7 @@
         <% } else if (dispatchRow && dispatchRow.external_id) { %><p class="to-booked">Keyed into <%= _sys %> by hand as job <%= kase.dispatch_ref %><% if (kase.booked_at) { %>, recorded <%= when(kase.booked_at) %><% } %><% if (dispatchRow.booked_by_name) { %> by <%= dispatchRow.booked_by_name %><% } %>.</p>
         <% } else { %><p class="to-booked">Recorded as keyed into <%= _sys %> by hand<% if (kase.booked_at) { %>, <%= when(kase.booked_at) %><% } %><% if (dispatchRow && dispatchRow.booked_by_name) { %> by <%= dispatchRow.booked_by_name %><% } %>. No <%= _sys %> job number was given, so the office calls it <%= kase.dispatch_ref %>.</p><% } %>
         <% if (dispatchRow && dispatchRow.job) { var _j = dispatchRow.job; %>
-        <p class="to-status-line"><%= [_j.date, _j.time, _j.pickup && ('from ' + _j.pickup), _j.destination && ('to ' + _j.destination), _j.passengers && (_j.passengers + ' passenger' + (_j.passengers === '1' ? '' : 's')), _j.vehicle].filter(Boolean).join(', ') %>.</p>
+        <p class="to-status-line"><%= [/^\d{4}-\d{2}-\d{2}$/.test(_j.date || '') ? ymdLong(_j.date) : _j.date, _j.time, _j.pickup && ('from ' + _j.pickup), _j.destination && ('to ' + _j.destination), _j.passengers && (_j.passengers + ' passenger' + (_j.passengers === '1' ? '' : 's')), _j.vehicle].filter(Boolean).join(', ') %>.</p>
         <% } %>
         <% if (stillToGet.length) { %><p class="to-missing"><strong>Still to get from the customer:</strong> <%= stillToGet.map(function (g) { return g.label; }).join(', ') %>. When they send it, add it <%= _man ? 'in ' + _sys + ' and ' : '' %>under "<%= _man ? 'The customer has changed this job, or sent what was missing' : 'Change this job in dispatch' %>" below, so the job and the office agree.</p><% } %>
         <% if (dispatchLive && dispatchRow) { %>

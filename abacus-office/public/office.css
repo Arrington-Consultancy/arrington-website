@@ -484,3 +484,115 @@ p { margin: 0 0 0.8rem; }
 @media (max-width: 39.99rem) { .to-book .to-field-row.has-copy { grid-template-columns: minmax(0, 1fr); } }
 /* One form after another in the Mailboxes panel. */
 #mailbox .to-form + .to-form, #mailbox .to-form + .to-mailboxes, #mailbox .to-mailboxes + .to-form { margin-top: 1.2rem; }
+
+/* ---- Before staff start (29 November 2026): a pass over every page at
+   320, 390, 768, 1024 and 1440 pixels. Nothing moves; this is spacing,
+   sizes and the phone layouts. ---- */
+/* The page fills the screen, so the footer sits at the bottom on a short
+   page (sign in, an empty inbox) instead of floating half way up. */
+body.to { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.to-main { flex: 1 0 auto; }
+/* Nothing smaller than 14 pixels. */
+.to-ribbon, .to-who, .to-pill, .to-chip, .to-tag, .to-stat-l, .to-email-when, .to-case-meta, .to-ref, .to-cell-note, .to-copy, .to-count, .to-facts dt, .to-table thead th, .to-diff thead th, .to-inbox-when { font-size: 0.875rem; }
+.to-eyebrow, .to-worker-tag { font-size: 0.875rem; letter-spacing: 0.07em; }
+.to-facts dt, .to-table thead th, .to-diff thead th { letter-spacing: 0.04em; }
+.to-count { min-width: 1.5rem; line-height: 1.5; }
+/* Who is signed in: readable on the night bar (it was teal on navy), and
+   shown on a phone too, where it is the way to Your account. */
+.to-user { display: inline; color: var(--on-night); font-weight: 600; }
+.to-user:hover { color: #fff; }
+.to-user:focus-visible, .to-brand:focus-visible, .to-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.to-user-role { color: var(--on-night-muted); font-weight: 500; }
+/* A history line's time reads as words, not as a column of figures. */
+.to-history time { font-variant-numeric: normal; }
+/* A page's heading, then what the page is for underneath it, at every
+   width. Side by side squeezed the words into a ribbon on a phone. */
+section.to-section-head { display: block; margin: 0 0 1.1rem; }
+section.to-section-head h1 { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.45rem; }
+section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.95rem; }
+/* Today, the first day: what can be done now. */
+.to-start { margin: 0 0 1.8rem; }
+.to-start-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 36rem) { .to-start-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .to-start-list { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); } }
+.to-start-list li { display: flex; }
+.to-start-item { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; text-decoration: none; color: var(--ink); }
+.to-start-item strong { color: var(--teal); font-size: 1.05rem; }
+.to-start-item span { color: var(--ink-2); font-size: 0.92rem; }
+.to-start-item:hover { border-color: var(--teal); color: var(--ink); }
+.to-start-item:hover strong { color: var(--red-deep); }
+/* Who has it: each choice and its button on one line. */
+.to-controls form .to-field { flex: 1 1 12rem; width: auto; }
+.to-controls form .to-btn { flex: none; }
+/* Settings: what the office is connected to. */
+.to-conn { margin: 0; }
+.to-conn div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.8rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.to-conn dt { font-weight: 700; }
+.to-conn dd { margin: 0; color: var(--ink-2); }
+/* Users: someone switched off is greyed and labelled, not struck through
+   with their buttons. */
+.to-users tr.is-cancelled td { text-decoration: none; }
+.to-users tr.is-cancelled td:nth-child(-n+2) { color: var(--ink-2); }
+.to-users td select, .to-users td input { min-height: 40px; background: #fff; }
+.to-users-actions form + form { margin-top: 0.4rem; }
+
+@media (max-width: 47.99rem) {
+  /* The bar on a phone: logo and firm; the company menu; who is signed in
+     and Sign out. The date gives way: Today carries it. */
+  .to-date, .to-user-role { display: none; }
+  .to-who { width: 100%; justify-content: space-between; gap: 0.5rem 0.9rem; }
+  .to-user { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; padding: 0.6rem 0; }
+  .to-signout { margin-left: auto; }
+  .to-signout button, .to-portal select { min-height: 44px; }
+  .to-brand { min-height: 44px; }
+  /* The menu wraps to as few rows as it needs (one for an operator, two
+     for the owner's ten), each item a full-height tap. */
+  .to-nav { display: flex; flex-wrap: wrap; gap: 0 0.1rem; overflow: visible; padding-bottom: 0; }
+  .to-nav a { flex: 0 0 auto; justify-content: center; min-height: 44px; padding: 0.5rem 0.55rem; font-size: 0.875rem; }
+  .to-count { font-size: 0.875rem; min-width: 1.4rem; padding: 0 0.3rem; }
+  .to-main { padding-top: 1.2rem; }
+  .to-lede { font-size: 1rem; }
+  /* Fingers, not a mouse pointer. */
+  .to-field input, .to-field select, .to-users td select, .to-users td input, .to-mailbox select { min-height: 44px; }
+  .to-field input[type=checkbox], .to-check-box input { min-height: 0; width: 1.5rem; height: 1.5rem; }
+  .to-filter-bar a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.3rem 0.9rem; }
+  .to-copy { min-height: 44px; }
+  .to-details summary, details > summary { padding: 0.6rem 0; }
+  .to-back a, .to-foot a { display: inline-block; padding: 0.6rem 0; }
+  .to-back { margin-bottom: 0.4rem; }
+  /* A section heading on Today, then its line underneath. */
+  div.to-section-head { flex-direction: column; align-items: flex-start; gap: 0; }
+  div.to-section-head h2 { margin-bottom: 0.2rem; }
+}
+/* Users on anything narrower than a laptop: one card per person, every
+   control on screen, instead of a table that runs off the side. */
+@media (max-width: 63.99rem) {
+  .to-table.to-users { min-width: 0; }
+  .to-users thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .to-users, .to-users tbody, .to-users tr, .to-users td { display: block; }
+  .to-users tr { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .to-users tbody tr:last-child { border-bottom: 0; }
+  .to-table.to-users td { border: 0; padding: 0.3rem 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.2rem 0.7rem; align-items: center; }
+  .to-users td::before { content: attr(data-label); font-size: 0.875rem; font-weight: 700; color: var(--ink-2); }
+  .to-users td > * { grid-column: 2; min-width: 0; }
+  .to-users td form { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .to-users td select, .to-users td input { flex: 1 1 9rem; min-width: 0; }
+  .to-users-actions { align-items: start; }
+  .to-users-actions form + form { margin-top: 0; }
+}
+/* One long word (a web address pasted into a complaint, a long email
+   address) never pushes a phone sideways. */
+.to-case-meta > span { min-width: 0; }
+.to-case-meta > span, .to-case-subject, .to-summary, .to-email-subject, .to-start-item, .to-panel p, .to-panel li, .to-empty, .to-status-line, .to-holding, .to-reply-sent, .to-conn dd, h1, h2, h3 { overflow-wrap: anywhere; }
+/* The menu wraps instead of running off the side on a small laptop or a
+   tablet, where the owner's ten items do not fit one row. */
+.to-nav { flex-wrap: wrap; overflow: visible; }
+.to-users td > .to-pill { justify-self: start; }
+/* A long status ("Approved 29 Nov, 07:34, not sent yet") drops under its
+   heading on a narrow phone instead of pushing the page 2 pixels wide. */
+.to-panel-head { flex-wrap: wrap; }
+@media (max-width: 24rem) { .to-pill { white-space: normal; } }
+.to-login .to-form + .to-small { margin-top: 1rem; }
+/* On a phone a history line's time sits above what happened, so the words
+   get the full width. */
+@media (max-width: 30rem) { .to-history li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }

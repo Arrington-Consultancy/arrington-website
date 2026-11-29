@@ -156,7 +156,10 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.get('/robots.txt', (req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /\n'));
   // A phone asks for these by itself. Answered here, before any session, so
   // they are never a redirect to sign in and never a step on someone's visit.
-  app.get(['/favicon.ico', '/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], (req, res) => res.status(404).type('text/plain').send('Not found'));
+  const icon = (file, type) => (req, res) => res.set('Cache-Control', 'public, max-age=604800').type(type).sendFile(path.join(__dirname, 'public', file));
+  app.get('/favicon.svg', icon('favicon.svg', 'image/svg+xml'));
+  app.get(['/favicon.ico', '/favicon-32.png'], icon('favicon-32.png', 'image/png'));
+  app.get(['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], icon('apple-touch-icon.png', 'image/png'));
 
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(cookieParser());
@@ -393,7 +396,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.get('/inbox', wrap(async (req, res) => {
     const show = String(req.query.show || 'open');
     const scope = caseScope(req.user, req.portal);
-    const filter = { open: { open: true }, new: { status: 'new' }, mine: { ownerId: req.user.id, open: true }, overdue: { escalated: true }, unsent: { unsent: true }, waiting: { status: 'waiting' }, done: { status: 'done' }, all: {} }[show] || { open: true };
+    const filter = { open: { open: true }, new: { status: 'new' }, progress: { status: 'in_progress' }, mine: { ownerId: req.user.id, open: true }, overdue: { escalated: true }, unsent: { unsent: true }, waiting: { status: 'waiting' }, done: { status: 'done' }, all: {} }[show] || { open: true };
     // A search looks through every email this person may see, whatever its
     // status, rather than only the open ones.
     const q = String(req.query.q || '').replace(/\s+/g, ' ').trim().slice(0, 100);
