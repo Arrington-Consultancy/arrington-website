@@ -11372,7 +11372,15 @@ main until Tom says so.**
 - **Known limit:** until alert email is set up, a manager is told only while
   they have the office open.
 
-### Choosing your own password asks once (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+### Choosing your own password asks once (LIVE 29/11/2026)
+
+**Released alone on Tom's "Yes", 29/11/2026:** main is `b44567d` (a fast
+forward from `04b3808`; this fix and nothing else), office deployment
+`416de6bc` at 14:22 UTC, boot lines unchanged (no mailbox, dispatch by hand,
+AI on, alerts on screen only). The staff upload, the address list and the
+forgotten password route are still on the preview only. Tom was locked out
+and was given the Railway variables page to set
+`ABACUS_OFFICE_OWNER_PASSWORD` himself (and to delete it afterwards).
 
 Tom, 29 November 2026: "I can't sign in which we need to fix". The preview's
 log showed his sign in working (302) and the next step, choosing his own
@@ -11398,9 +11406,9 @@ for the preview.
   declared). 183 office tests pass on the branch, 205 on the working branch.
   Chromium at iPhone 13 size: sign in with a one-off password, a mistyped
   second box caught with Show, then saved; nothing kept in the tab.
-- **Releasing:** alone, `b44567d` is a fast-forward of main. With the staff
-  upload, the address list and the forgotten password route, main takes a
-  merge of `feature/office-forgot-password` and this branch: the working
+- **Releasing the other three:** main (now `b44567d`) takes a merge of
+  `feature/office-forgot-password` (`20aa88b`, which carries the staff
+  upload and the address list): the working
   branch holds that merge already (two joins, `office.css` and
   `gatedSuites.test.js`), but also holds `2836569`, which must not go.
 - `test/abacusOfficeLiveFaults.test.js` failed once more in a full run
