@@ -11115,6 +11115,82 @@ Tom's word.**
   Tidewell tests pass. Chromium at 1440px and iPhone 13: no sideways scroll,
   no errors. Not tested: the real AI's wording, a real phone, real iCabbi.
 
+### The pass before staff start (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+
+Tom, 29 November 2026: "a2bstaff is going live tomororw, it needs to be
+flawless. give me a biref that means you test every bit and make iits
+visually the best it can be". The brief is in Drive (id
+`1lMmDqCXYBueneBHZ7lBFtdFmW82rB6esdS4KQlOo2Wc`); Tom pasted it back, which
+was taken as "go". Branch `release/office-go-live` (commit `04b3808`, on top
+of the book-with-enough commit `62f89c6`), merged into
+`claude/new-session-hbgp04` for the preview. **NOT on main: the release is
+`62f89c6` plus `04b3808` and nothing else, on Tom's word. The AI effort
+commit `2836569` must not go with it.**
+
+- **How it was tested.** Two local copies run from the real `server.js`
+  (scratchpad `golive/`): one set like live (no mailbox, by hand, three
+  companies), one with the made-up inbox, both with a stand-in AI that never
+  leaves the machine (`aistub.js`, set through `ai.__setClientFactoryForTests`).
+  Eight logins (owner, manager of all, manager of one, operator of all, two
+  operators of one company, a new starter, a switched-off login). A scripted
+  day over HTTP (about 170 checks: every email action, six presses at once,
+  old tabs, every complaint channel, Write, Council, Fares against the
+  Carrick card worked out by hand for eleven journeys, Settings, Users,
+  Reports recounted from the database, the company menu from every page,
+  search, wrong turns, odd input), then every page measured in Chromium at
+  320, 390, 768, 1024 and 1440 pixels for each login (about 900 page views:
+  sideways scroll, anything off the edge, page errors, text under 14 pixels,
+  tap sizes, contrast, fields with no name).
+- **Faults found, each with a test watched failing without the fix**
+  (`test/abacusOfficeBeforeStaff.test.js`, gated half declared in
+  gatedSuites):
+  - Today's "being dealt with" box opened every open email (`show=open`),
+    not what it counted. The inbox has a "Being dealt with" filter
+    (`show=progress`) and the box opens that.
+  - One long unbroken word (a pasted web address in a complaint) pushed
+    phone pages 270 pixels sideways. `overflow-wrap: anywhere` on case
+    rows, summaries, headings and panel text.
+  - The signed-in name was teal on navy (2.6 to 1) and hidden under 768
+    pixels, so a phone had no way to Your account. It shows at every width;
+    on a phone the date gives way to it.
+  - The owner's ten-item menu ran off the side between 768 and about 900
+    pixels. The menu wraps at every width.
+  - Users on a phone was a table cut off after three columns. Under 1024
+    pixels it is a card per person (`data-label` on each cell), and every
+    select and password box has an `aria-label`.
+  - No tab icon: `/favicon.svg`, `/favicon-32.png` (also `/favicon.ico`)
+    and `/apple-touch-icon.png` are real files, served before any session.
+    The go-live test that expected 404 now expects 200 and no cookie.
+- **Tidied, nothing moved** (one block at the end of `office.css`, headed
+  "Before staff start (29 November 2026)"): a page's heading sits over its
+  line (side by side squeezed the words into a ribbon on a phone); phone bar
+  and menu; 44 pixel taps on a phone; no text under 14 pixels (a test reads
+  the stylesheet for it); the footer sits at the bottom of a short page;
+  Today shows "What you can do now" (Log a complaint, Write an email, Work
+  out a fare, and Write to the council for managers) while no mailbox is
+  connected; Settings, Connections is in plain words with no variable names
+  (those stay in the deploy log); journey and booked-job dates are in words
+  on an email; a switched-off user is greyed and labelled, not struck
+  through.
+- **Checked and left as it is.** Bookings by hand take whatever date staff
+  record, a past one included, because the job is already in iCabbi and a
+  weekend's jobs may be recorded on Monday (`cases.js`, the `manual`
+  branch). The email page's order on a phone (email, history, reading, who
+  has it, booking, reply) was not changed: moving History is a restructure,
+  not polish. The History line for the confirming redraft carries the
+  office's long instruction under the member of staff's name.
+- **Proof.** 181 office and Tidewell tests pass; six planted faults each
+  turned a test red; the release changes no table or column (a database
+  built from main's `store.js` is byte-identical in shape after the
+  release's `ensureSchema`, run twice, and keeps its case, users, booking
+  and settings).
+- **Not tested, said to Tom:** the real AI's wording (this worker cannot
+  sign in to the preview, and no key is used locally), a real phone, a real
+  mailbox, real iCabbi, many real people at once.
+- **A trap in the local copies:** `ABACUS_OFFICE_OWNER_PASSWORD` set on a
+  server resets the owner to "choose a password" at every start, so a
+  restart must be followed by `seedusers.js`.
+
 ## Blog, fed from Holo (LIVE 18/11/2026)
 
 Tom signed up to Holo (an AI blog writer) and pasted its embed code
