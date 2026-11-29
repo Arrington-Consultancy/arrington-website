@@ -660,3 +660,6 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 .to-given dt { min-width: 9rem; font-weight: 700; }
 .to-given dd { margin: 0; }
 .to-given .to-pass { font-size: 1.3rem; }
+/* "Show what I typed" on the sign-in and password pages (29 November 2026). */
+.to-show-row { margin: 0; }
+.to-show-row .to-btn { font-size: 0.9rem; }
