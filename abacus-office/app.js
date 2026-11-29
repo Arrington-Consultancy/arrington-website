@@ -27,6 +27,7 @@ const { Store, ROLES } = require('./lib/store');
 const { Office, canApprove, canReassign, canSee, scopeFor, caseScope, canSwitchPortal, portalFor, seesEveryCompany, seesCouncil, needsManager, atLeast, label, brandName } = require('./lib/cases');
 const ai = require('./lib/ai');
 const visits = require('./lib/visits');
+const addresses = require('./lib/addresses');
 const { CHANNELS, isLogged } = require('./lib/channels');
 const notify = require('./lib/notify');
 const alerts = require('./lib/alerts');
@@ -215,6 +216,50 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     } catch (e) { next(e); }
   });
 
+  // Where staff can use the office from (lib/addresses.js; Tom, 29 November
+  // 2026). The visitor's own address is the X-Real-IP header, which
+  // Railway's edge sets on every request. req.ip is no use here: it is the
+  // edge's own address, the same for everybody who comes through it (read
+  // from the live log on 29 November 2026).
+  const addressOf = (req) => String(req.get('x-real-ip') || '').trim() || String(req.ip || '');
+  let addressCache = { at: 0, rows: [] };
+  const listedAddresses = async () => {
+    if (Date.now() - addressCache.at > 15000) addressCache = { at: Date.now(), rows: await store.allowedAddresses() };
+    return addressCache.rows;
+  };
+  const forgetAddresses = () => { addressCache = { at: 0, rows: [] }; };
+  const whereIs = async (user, req) => addresses.check({ user, address: addressOf(req), list: await listedAddresses(), brands: firm.brands || [] });
+  // Turned away: a page that says so and shows the address they are at, so
+  // it can be read out to the owner. Recorded in Activity, at most once in
+  // half an hour for one person at one address.
+  const turnedAwayAt = new Map();
+  const turnAway = (req, res, user, where) => {
+    const key = `${user.id}|${where.key}`;
+    if (Date.now() - (turnedAwayAt.get(key) || 0) > 30 * 60 * 1000) {
+      if (turnedAwayAt.size > 2000) turnedAwayAt.clear();
+      turnedAwayAt.set(key, Date.now());
+      const list = where.company ? `${brandName(firm, where.company)}'s list` : 'the list';
+      console.log(`Abacus office addresses: ${user.username} turned away at ${where.key || 'an address that could not be read'}, not on ${list}`);
+      store.addEvent(null, { actor: null, kind: 'address_refused', detail: `${user.display_name || user.username} (${user.username}) was turned away at ${where.key || 'an address that could not be read'}, which is not on ${list}` }).catch(() => {});
+    }
+    if (/\.json$/.test(req.path)) return res.status(403).json({ error: 'not from here' });
+    const signedIn = Boolean(req.user);
+    res.locals.user = null; res.locals.counts = null; res.locals.canSwitchPortal = false;
+    res.status(403).render('elsewhere', { title: 'Not from here', section: 'login', who: user, where, signedIn, companyName: where.company ? brandName(firm, where.company) : firm.name });
+  };
+  const addressLog = String(process.env.ABACUS_OFFICE_ADDRESS_LOG || '').trim() === 'true';
+  app.use(async (req, res, next) => {
+    try {
+      // Support only, off unless set: what the office is told about where a
+      // sign-in page was asked for from.
+      if (addressLog && req.method === 'GET' && req.path === '/login') console.log(`Abacus office address check: real-ip="${String(req.get('x-real-ip') || '').slice(0, 80)}" forwarded="${String(req.get('x-forwarded-for') || '').slice(0, 160)}" ip="${req.ip}" probe="${String(req.query.probe || '').slice(0, 40)}"`);
+      if (!req.user || (req.method === 'POST' && req.path === '/logout')) return next();
+      const where = await whereIs(req.user, req);
+      if (where.locked && !where.allowed) return turnAway(req, res, req.user, where);
+      next();
+    } catch (e) { next(e); }
+  });
+
   // Who has been in: every page opened and button pressed by a signed-in
   // person goes on their visit (lib/visits.js). Never awaited, never able
   // to break a page; a visit closed as idle is written to the log.
@@ -260,6 +305,10 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       const user = await store.userByName(username);
       const ok = user && user.active ? await bcrypt.compare(password, user.password_hash) : (await bcrypt.compare(password, DUMMY_HASH), false);
       if (!ok) return res.status(401).render('login', { title: 'Sign in', section: 'login', error: 'That username and password do not match.', next: safeNext(req.body.next) });
+      // An operator held to their company's addresses is told so here, with
+      // the right password and nothing else: no session, no visit.
+      const where = await whereIs(user, req);
+      if (where.locked && !where.allowed) return turnAway(req, res, user, where);
       // The visit opens before the redirect, so the first page after it
       // lands on this visit rather than racing it.
       console.log(`Abacus office: ${user.username} signed in`);
@@ -745,8 +794,44 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     res.redirect('/users');
   }));
 
+  // Where staff can sign in from: the owner's list (lib/addresses.js).
+  const addressLocals = async (req) => {
+    if (!atLeast(req.user, 'owner')) return { listed: null };
+    const key = addresses.keyOf(addressOf(req));
+    return { listed: await store.allowedAddresses(), myAddress: { key, isPublic: addresses.isPublic(key) }, held: addresses.heldCounts(await store.users(), firm.brands || []) };
+  };
+  app.post('/settings/addresses', requireRole('owner'), wrap(async (req, res) => {
+    const back = (tone, message) => { flash(req, tone, message); res.redirect('/settings#addresses'); };
+    const all = firm.brands || [];
+    const many = all.length > 1;
+    const brand = many ? String(req.body.brand || '') : ((all[0] || {}).id || '');
+    if (many && !all.some((b) => b.id === brand)) return back('warn', 'Choose the company this address is for. Nothing was added.');
+    // "The address I am at now" is read from the request itself, never from
+    // the form, so a page cannot be made to add a different one.
+    const parsed = addresses.parseEntry(req.body.here === '1' ? addressOf(req) : req.body.address);
+    if (parsed.error) return back('warn', `${parsed.error} Nothing was added.`);
+    const row = await store.addAllowedAddress({ brand, address: parsed.key, label: req.body.label, actor: req.user });
+    forgetAddresses();
+    const name = brandName(firm, brand);
+    if (!row) return back('warn', `${parsed.key} is already on the list for ${name}.`);
+    await store.addEvent(null, { actor: req.user, kind: 'address_added', detail: `${parsed.key}${row.label ? ` (${row.label})` : ''} added to the addresses ${name} operators can sign in from` });
+    console.log(`Abacus office addresses: ${parsed.key} added for ${name} by ${req.user.username}`);
+    back('ok', `${parsed.key} added. ${name} operators can now use the office only from the addresses on its list.`);
+  }));
+  app.post('/settings/addresses/:id/remove', requireRole('owner'), wrap(async (req, res) => {
+    const row = await store.removeAllowedAddress(Number(req.params.id) || 0);
+    forgetAddresses();
+    if (!row) { flash(req, 'warn', 'That address had already been removed.'); return res.redirect('/settings#addresses'); }
+    const name = brandName(firm, row.brand);
+    const left = (await store.allowedAddresses()).filter((a) => a.brand === row.brand).length;
+    await store.addEvent(null, { actor: req.user, kind: 'address_removed', detail: `${row.address}${row.label ? ` (${row.label})` : ''} removed from the addresses ${name} operators can sign in from${left ? '' : '; none are left, so they are no longer locked'}` });
+    console.log(`Abacus office addresses: ${row.address} removed for ${name} by ${req.user.username}; ${left} left`);
+    flash(req, 'ok', left ? `${row.address} removed. ${name} operators can still sign in from the ${left === 1 ? 'other address' : `other ${left} addresses`} on its list.` : `${row.address} removed. ${name} has no addresses listed now, so its operators can sign in from anywhere.`);
+    res.redirect('/settings#addresses');
+  }));
+
   app.get('/settings', requireRole('manager'), wrap(async (req, res) => {
-    res.render('settings', { baseUrl: baseUrl || `${req.protocol}://${req.get('host')}`, title: 'Settings', section: 'settings', hours: await store.escalationHours(), nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), prices: await store.fixedPrices(scopeFor(req.user) || req.portal || undefined), tariffBrand: companyChoice(req, req.query.tariff), tariff: await store.tariff(companyChoice(req, req.query.tariff)), fareDefaults: require('./lib/fares').DEFAULT_TARIFF, fareCards: Object.values(require('./lib/fares').FARE_CARDS), fareCard: require('./lib/fares').cardFor(await store.tariff(companyChoice(req, req.query.tariff))), fareLib: require('./lib/fares'), holidaysUntil: require('./lib/fares').HOLIDAYS_KNOWN_UNTIL, replies: (scopeFor(req.user) || req.portal) ? await store.standardRepliesFor(scopeFor(req.user) || req.portal) : await store.standardReplies(), ownBrand: scopeFor(req.user) || '', brands: firm.brands || [], alertStatus: alerts.describeAlertStatus(alertsEnv), mailStatus: mailboxLib.describeMailStatus(mailEnv, mailbox), mailConnect: connectState(), mailAdded: await addedState(), aiStatus: ai.describeAiStatus(), dispatchStatus: require('./lib/dispatch').describeDispatchStatus() });
+    res.render('settings', { baseUrl: baseUrl || `${req.protocol}://${req.get('host')}`, title: 'Settings', section: 'settings', hours: await store.escalationHours(), nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), prices: await store.fixedPrices(scopeFor(req.user) || req.portal || undefined), tariffBrand: companyChoice(req, req.query.tariff), tariff: await store.tariff(companyChoice(req, req.query.tariff)), fareDefaults: require('./lib/fares').DEFAULT_TARIFF, fareCards: Object.values(require('./lib/fares').FARE_CARDS), fareCard: require('./lib/fares').cardFor(await store.tariff(companyChoice(req, req.query.tariff))), fareLib: require('./lib/fares'), holidaysUntil: require('./lib/fares').HOLIDAYS_KNOWN_UNTIL, replies: (scopeFor(req.user) || req.portal) ? await store.standardRepliesFor(scopeFor(req.user) || req.portal) : await store.standardReplies(), ownBrand: scopeFor(req.user) || '', brands: firm.brands || [], alertStatus: alerts.describeAlertStatus(alertsEnv), mailStatus: mailboxLib.describeMailStatus(mailEnv, mailbox), mailConnect: connectState(), mailAdded: await addedState(), aiStatus: ai.describeAiStatus(), dispatchStatus: require('./lib/dispatch').describeDispatchStatus(), ...(await addressLocals(req)) });
   }));
   app.post('/settings', requireRole('owner'), wrap(async (req, res) => {
     const n = Number(req.body.escalation_hours);
