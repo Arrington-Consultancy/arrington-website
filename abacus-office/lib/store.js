@@ -496,6 +496,16 @@ class Store {
   }
   async deleteFixedPrice(id) { await this.q('DELETE FROM fixed_prices WHERE id = $1', [id]); }
 
+  // ---- where staff can use the office from ----
+  async allowedAddresses() { return (await this.q('SELECT * FROM allowed_addresses ORDER BY brand, created_at, id')).rows; }
+  // null when that address is already on that company's list.
+  async addAllowedAddress({ brand = '', address, label = '', actor }) {
+    const r = await this.q('INSERT INTO allowed_addresses (brand, address, label, added_by) VALUES ($1, $2, $3, $4) ON CONFLICT (brand, address) DO NOTHING RETURNING *',
+      [String(brand || '').slice(0, 40), String(address).slice(0, 60), String(label || '').trim().slice(0, 80), actor ? (actor.display_name || actor.username) : '']);
+    return r.rows[0] || null;
+  }
+  async removeAllowedAddress(id) { return (await this.q('DELETE FROM allowed_addresses WHERE id = $1 RETURNING *', [id])).rows[0] || null; }
+
   // ---- reports (managers and the owner) ----
   // What came in over the last N days and what happened to it, inside a
   // scope. Times are hours from an email arriving to its reply being

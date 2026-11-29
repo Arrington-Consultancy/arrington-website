@@ -623,3 +623,22 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
   .to-added tr { break-inside: avoid; }
   .to-pass { border: 0; padding: 0; font-size: 1.1rem; }
 }
+
+/* Where staff can sign in from, and the page an operator sees when they are
+   somewhere else (29 November 2026). */
+.to-pill-quiet { background: var(--neutral-bg); color: var(--ink-2); }
+.to-addr-group { border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: 0.9rem; }
+.to-addr-group h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 0.2rem; }
+.to-addr-group .to-small { margin: 0 0 0.5rem; }
+.to-addr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.to-addr-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; flex-wrap: wrap; padding: 0.6rem 0.8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.to-addr-list li .to-small { margin: 0; }
+.to-addr-what { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-weight: 600; }
+.to-addr-what code, #addresses code, .to-elsewhere code { overflow-wrap: anywhere; font-size: 0.95em; }
+#addresses h3 { margin-top: 1.4rem; }
+#addresses .to-addr-group h3 { margin-top: 0; }
+.to-elsewhere { max-width: 32rem; }
+.to-elsewhere-facts { margin: 1rem 0; }
+.to-elsewhere-facts div { display: flex; gap: 0.8rem; align-items: baseline; flex-wrap: wrap; }
+.to-elsewhere-facts dt { font-weight: 700; }
+.to-elsewhere-facts dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
