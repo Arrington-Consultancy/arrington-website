@@ -11313,14 +11313,64 @@ so.**
   branch. Chromium at 1440px and iPhone 13: no sideways scroll; the only
   console message is the expected 403. **Not tested:** a real office line,
   a real phone, IPv6 through Railway.
-- **Asked the same day, not built:** letting managers reset passwords for
-  the staff of their own company (today only the owner can). Tom has not
-  answered. Reset by personal email was advised against for now: the office
-  cannot send email, and a personal inbox would be a way into customers'
-  details from outside.
+- Reset by personal email was advised against for now: the office cannot
+  send email, and a personal inbox would be a way into customers' details
+  from outside. Tom chose the manager route, built the same day (below).
 - The preview's `ABACUS_OFFICE_OWNER_PASSWORD` was blanked by this worker
   (not read) on 29/11/2026, so a deploy no longer resets the owner's
   password there.
+
+### A forgotten password tells a manager (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+
+Tom, 29 November 2026: "We need a forget password button that tells them to
+escalate to a manager, then the manager needs to be notified". Branch
+`feature/office-forgot-password` (commit `20aa88b`, on top of the address
+lock `37b67ae` and the staff upload `a7fa9a0`, so releasing it releases all
+three), merged into `claude/new-session-hbgp04` for the preview. **Not on
+main until Tom says so.**
+
+- **The person:** "Forgotten your password?" on the sign-in page, `/forgot`.
+  They type their username and press "Tell a manager". The answer is the
+  same whoever asked ("A manager has been told, if that username is one of
+  ours. Now speak to a manager."), so it gives no username away. Asking
+  changes no password and sends the person nothing. Ten requests an hour
+  from one address at most.
+- **The manager is told** on screen: a "Forgotten passwords" list at the top
+  of Today (`#password-help`), a line under the menu on every other page,
+  and Today and the lists refresh themselves within ten seconds (a manager's
+  page stamp includes `store.passwordStamp()`). With alert email set up
+  (`ABACUS_OFFICE_SMTP_*`, not set on live), the company's manager address
+  is emailed too (`alerts.sendPasswordAsk`); the email holds no password.
+  Each request shows when it was asked and from which address, and whether
+  that is an office address on the company's list.
+- **The manager acts:** "Give a new password" (after checking it is really
+  them) makes a one-off password, shown once on the page the press returns
+  (`views/password-given.ejs`) and kept nowhere but its hash; the person
+  must choose their own at next sign in and the old one stops working. "It
+  was not them" sets it aside and changes nothing. The first to press has
+  it (`claimPasswordRequest`); a second is told it has been dealt with.
+- **Who gives whom** (`abacus-office/lib/passwordHelp.js`, pure): a manager
+  gives to operators, any of them if the manager sees every company,
+  otherwise only operators set to the manager's own company (giving a
+  password is being able to sign in as that person). A manager's own
+  forgotten password is the owner's to give. The owner's is never recorded:
+  it is reset from Railway (`ABACUS_OFFICE_OWNER_PASSWORD`), by Tom. An
+  operator who sees every company is reached only by a manager who does
+  too, or the owner.
+- **A request closes** when a password is given, when it is set aside, when
+  the person signs in after all, when the owner uses Reset on Users, or
+  after 24 hours. One open request a person. Table `password_requests`.
+  Events `password_asked`, `user_password_reset`, `password_ask_dismissed`.
+- The sign-in page no longer says "ask the owner"; the too-many-tries
+  message points at the button.
+- **Tests:** `test/abacusOfficeForgotPassword.test.js` (3; the HTTP half
+  gated, declared in gatedSuites). Fourteen planted faults each turned a
+  test red. 198 office and Tidewell tests pass on the branch, 203 on the
+  working branch. Chromium at 1440px and iPhone 13, the whole flow: no
+  sideways scroll, no errors. **Not tested:** a real alert email (none is
+  set up), a real phone.
+- **Known limit:** until alert email is set up, a manager is told only while
+  they have the office open.
 
 ## Blog, fed from Holo (LIVE 18/11/2026)
 
