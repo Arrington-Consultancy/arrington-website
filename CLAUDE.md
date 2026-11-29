@@ -11372,6 +11372,41 @@ main until Tom says so.**
 - **Known limit:** until alert email is set up, a manager is told only while
   they have the office open.
 
+### Choosing your own password asks once (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+
+Tom, 29 November 2026: "I can't sign in which we need to fix". The preview's
+log showed his sign in working (302) and the next step, choosing his own
+password, refused three times (400) on his iPhone. That page asked for the
+password just given a second time, and Safari fills a "current password" box
+with whatever it has saved for the site. Every member of staff meets the
+same page on Monday with a one-off password. Branch
+`fix/office-first-password` (commit `b44567d`), **cut from main `04b3808`
+so it can go live on its own**, and merged into `claude/new-session-hbgp04`
+for the preview.
+
+- Someone made to choose a password (`must_change_password`) is asked only
+  for the new one, twice. A change somebody chooses to make from Your
+  account still needs the current one.
+- Each slip says what is wrong: under 10 characters, the two do not match,
+  the same as the one given, or (for a chosen change) the current one wrong.
+- "Show what I typed" on the sign-in and password pages
+  (`[data-show-passwords]` in `office.js`; the button is in the page hidden
+  and appears only when the script runs). A shown password is hidden again
+  before the form is sent and is never kept by the keep-typed code, which
+  now also knows a password box by its `autocomplete`.
+- **Tests:** `test/abacusOfficeFirstPassword.test.js` (2; HTTP half gated,
+  declared). 183 office tests pass on the branch, 205 on the working branch.
+  Chromium at iPhone 13 size: sign in with a one-off password, a mistyped
+  second box caught with Show, then saved; nothing kept in the tab.
+- **Releasing:** alone, `b44567d` is a fast-forward of main. With the staff
+  upload, the address list and the forgotten password route, main takes a
+  merge of `feature/office-forgot-password` and this branch: the working
+  branch holds that merge already (two joins, `office.css` and
+  `gatedSuites.test.js`), but also holds `2836569`, which must not go.
+- `test/abacusOfficeLiveFaults.test.js` failed once more in a full run
+  ("Cannot set headers after they are sent") and passed alone twice and on
+  the next full run: still not traced.
+
 ## Blog, fed from Holo (LIVE 18/11/2026)
 
 Tom signed up to Holo (an AI blog writer) and pasted its embed code
