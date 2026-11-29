@@ -161,6 +161,9 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.get(['/favicon.ico', '/favicon-32.png'], icon('favicon-32.png', 'image/png'));
   app.get(['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], icon('apple-touch-icon.png', 'image/png'));
 
+  // The one form that carries a file: a staff list as a PDF, sent by the
+  // page as text. Everything else keeps the small limit.
+  app.use('/users/bulk/read', express.urlencoded({ extended: false, limit: '6mb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(cookieParser());
   app.use(session({
@@ -652,9 +655,12 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     res.send(`\ufeff${lines.join('\r\n')}\r\n`);
   }));
 
-  app.get('/users', requireRole('owner'), wrap(async (req, res) => {
-    res.render('users', { title: 'Users', section: 'users', users: await store.users(), roles: ROLES, brands: firm.brands || [], error: null });
-  }));
+  const bulkUsers = require('./lib/bulkUsers');
+  const usersPage = async (req, res, { status = 200, error = null, bulk = {} } = {}) => res.status(status).render('users', {
+    title: 'Users', section: 'users', users: await store.users(), roles: ROLES, brands: firm.brands || [], error,
+    bulk: { text: '', problems: [], note: '', fromPdf: false, ...bulk }, batchId: crypto.randomUUID(), maxPeople: bulkUsers.MAX_PEOPLE
+  });
+  app.get('/users', requireRole('owner'), wrap(async (req, res) => usersPage(req, res)));
   app.post('/users', requireRole('owner'), wrap(async (req, res) => {
     try {
       const brand = req.body.role !== 'owner' && (firm.brands || []).some((b) => b.id === String(req.body.brand || '')) ? String(req.body.brand) : '';
@@ -663,8 +669,54 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       flash(req, 'ok', `${String(req.body.username).trim()} added. They will be asked to choose their own password when they first sign in.`);
       res.redirect('/users');
     } catch (e) {
-      res.status(400).render('users', { title: 'Users', section: 'users', users: await store.users(), roles: ROLES, brands: firm.brands || [], error: e.code === '23505' ? 'That username is taken.' : e.message });
+      await usersPage(req, res, { status: 400, error: e.code === '23505' ? 'That username is taken.' : e.message });
     }
+  }));
+
+  // Many members of staff at once (Tom, 29 November 2026). Two steps, and
+  // only the second adds anyone. Reading a PDF puts its names and roles in
+  // the box for the owner to check; "Add everyone on the list" makes the
+  // logins, each with a one-off password shown on the next page and never
+  // again. Each person chooses their own at first sign in.
+  app.post('/users/bulk/read', requireRole('owner'), wrap(async (req, res) => {
+    const kept = String(req.body.people || '').slice(0, 20000);
+    const back = (error) => usersPage(req, res, { status: 400, bulk: { text: kept, problems: [{ line: 0, text: '', what: error }] } });
+    if (!aiOn()) return back('The AI is switched off, so the office cannot read a PDF. Copy the list out of the PDF and paste it into the box.');
+    const data = String(req.body.pdf || '').replace(/^data:application\/pdf;base64,/, '').replace(/\s+/g, '');
+    if (!data) return back('Choose the PDF first, then press Read the PDF.');
+    if (!/^[A-Za-z0-9+/]+=*$/.test(data)) return back('That file could not be read. Choose a PDF.');
+    const bytes = Buffer.from(data, 'base64');
+    if (bytes.length > 3 * 1024 * 1024) return back('That PDF is bigger than 3MB. Paste the list into the box instead.');
+    if (bytes.subarray(0, 5).toString('latin1') !== '%PDF-') return back('That file is not a PDF. Choose a PDF, or paste the list into the box.');
+    let read;
+    try { read = await ai.readStaffList({ pdfBase64: bytes.toString('base64') }); }
+    catch (e) {
+      console.error('Abacus office: staff list PDF could not be read:', e.message);
+      return back('The AI could not read that PDF. Try again, or copy the list out of the PDF and paste it into the box.');
+    }
+    if (!read.people.length) return back('No names were found in that PDF. If it is a scan or a photo, type the list into the box instead.');
+    await store.addEvent(null, { actor: req.user, kind: 'users_list_read', detail: `${read.people.length} name${read.people.length === 1 ? '' : 's'} read from a PDF staff list. Nobody added yet.` });
+    await usersPage(req, res, { bulk: { text: bulkUsers.asLines(read.people), note: read.note, fromPdf: true, count: read.people.length } });
+  }));
+  app.post('/users/bulk', requireRole('owner'), wrap(async (req, res) => {
+    const text = String(req.body.people || '').slice(0, 20000);
+    const batchId = String(req.body.batch_id || '');
+    if (!/^[0-9a-f-]{36}$/.test(batchId)) return usersPage(req, res, { status: 400, bulk: { text, problems: [{ line: 0, text: '', what: 'This page had been open too long. Press the button again.' }] } });
+    const { people, problems } = bulkUsers.readList(text, { brands: firm.brands || [], existing: await store.users() });
+    if (problems.length) return usersPage(req, res, { status: 400, bulk: { text, problems } });
+    const withPasswords = people.map((p) => ({ ...p, password: bulkUsers.temporaryPassword() }));
+    let made;
+    try { made = await store.createUsers(batchId, withPasswords); }
+    catch (e) {
+      if (e.code !== '23505') throw e;
+      return usersPage(req, res, { status: 400, bulk: { text, problems: [{ line: 0, text: '', what: 'Someone on the list was added by somebody else a moment ago. Nobody on this list was added. Look at the users above, take them off the list and send it again.' }] } });
+    }
+    if (!made) { flash(req, 'warn', 'That list has already been added. The one-off passwords were shown once. Anyone who needs another can be given one with Reset.'); return res.redirect('/users'); }
+    await store.addEvent(null, { actor: req.user, kind: 'users_bulk', detail: `${made.length} ${made.length === 1 ? 'person' : 'people'} added from a list: ${made.map((u) => `${u.username} (${u.role})`).join(', ')}` });
+    res.render('users-added', {
+      title: 'New logins', section: 'users', brands: firm.brands || [],
+      people: withPasswords, signInAt: baseUrl || `${req.protocol}://${req.get('host')}`
+    });
   }));
   app.post('/users/:id', requireRole('owner'), wrap(async (req, res) => {
     const target = await store.userById(Number(req.params.id));

@@ -195,6 +195,37 @@
   form.dispatchEvent(new Event('input', { bubbles: true }));
 })();
 (function () {
+  // A staff list as a PDF (Users, owner only). The file is read here and
+  // sent as text in the form, so the office needs no upload library. Print
+  // prints the page of new logins.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-print]') : null;
+    if (b) window.print();
+  });
+  var form = document.querySelector('form[data-pdf-form]');
+  if (!form || !window.FileReader) return;
+  var file = form.querySelector('[data-pdf-file]');
+  var say = form.querySelector('[data-pdf-say]');
+  var button = form.querySelector('button[type="submit"]');
+  function tell(words) { if (say) say.textContent = words; form.removeAttribute('data-sent'); }
+  form.addEventListener('submit', function (e) {
+    if (form.elements.pdf.value) return;
+    e.preventDefault();
+    var f = file && file.files && file.files[0];
+    if (!f) return tell('Choose the PDF first.');
+    if (f.size > 3 * 1024 * 1024) return tell('That PDF is bigger than 3MB. Paste the list into the box instead.');
+    var reader = new FileReader();
+    reader.onerror = function () { tell('That file could not be read. Try again.'); };
+    reader.onload = function () {
+      form.elements.pdf.value = String(reader.result || '').replace(/^data:[^,]*,/, '');
+      if (button) { button.disabled = true; button.textContent = button.getAttribute('data-busy-pdf') || 'Reading...'; }
+      if (say) say.textContent = 'This can take up to a minute.';
+      form.submit();
+    };
+    reader.readAsDataURL(f);
+  });
+})();
+(function () {
 // Keying a job into the dispatch system by hand (Tom, 27 November 2026:
 // "each bit can be copied to a clipboard and pasted into icabbi"). Copy
 // beside a line copies that line as it stands now, corrections included; a

@@ -596,3 +596,30 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 /* On a phone a history line's time sits above what happened, so the words
    get the full width. */
 @media (max-width: 30rem) { .to-history li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; } }
+
+/* ---- Adding many staff at once, and the page of new logins (29 November 2026) ---- */
+#add-many { margin-top: 1rem; }
+.to-pdf-form { margin: 0.9rem 0 1.1rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); }
+.to-pdf-form input[type="file"] { font: inherit; max-width: 100%; }
+.to-pdf-say:empty { display: none; }
+.to-bulk-problems { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.to-bulk-problems li { margin: 0.25rem 0; overflow-wrap: anywhere; }
+#add-many textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
+.to-added-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; }
+.to-pass { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: 0.08em; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.45rem; white-space: nowrap; }
+@media (max-width: 47.99rem) {
+  .to-table.to-added { min-width: 0; }
+  .to-added thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .to-added, .to-added tbody, .to-added tr, .to-added td { display: block; }
+  .to-added tr { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .to-table.to-added td { border: 0; padding: 0.2rem 0; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.2rem 0.7rem; align-items: center; }
+  .to-added td::before { content: attr(data-label); font-size: 0.875rem; font-weight: 700; color: var(--ink-2); }
+  .to-added td > * { justify-self: start; }
+}
+@media print {
+  .to-bar, .to-foot, .to-skip, .to-ribbon, .to-noprint, .to-flash { display: none !important; }
+  body.to { background: #fff; }
+  .to-table-wrap { overflow: visible; border: 0; }
+  .to-added tr { break-inside: avoid; }
+  .to-pass { border: 0; padding: 0; font-size: 1.1rem; }
+}
