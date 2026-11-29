@@ -11246,6 +11246,82 @@ until Tom says so.**
 - **Dan's staff list is never committed** and never pasted to this worker
   with passwords. Names and roles go to the AI the office already uses.
 
+### Operators held to their office's internet address (29/11/2026): BUILT, ON THE PREVIEW, NOT LIVE
+
+Tom, 29 November 2026: "Can we lock this so it only works from fixed IP
+addresses?", then "Yes build that way" to this worker's design. Branch
+`feature/office-address-lock` (commit `37b67ae`, on top of the staff upload
+`a7fa9a0`, so releasing it releases the staff upload too), merged into
+`claude/new-session-hbgp04` for the preview. **Not on main until Tom says
+so.**
+
+- **The rule** (`abacus-office/lib/addresses.js`, pure):
+  - Only operators are held. The owner and managers sign in from anywhere,
+    so a wrong or changed address can always be put right.
+  - A company with no address listed is not locked. Nothing changes for
+    anyone until the first address is added.
+  - An operator set to one company must be at one of that company's
+    addresses; another company's office does not count.
+  - An operator who sees every company must be at an address on any list,
+    as soon as any company has one.
+  - An address the office cannot read, or one that is not a public internet
+    address, never counts.
+  - IPv6 is matched on its first half (the /64, kept as
+    `2a02:c7f:1234:5678::/64`).
+- **Where the visitor's address comes from: the `X-Real-IP` header, not
+  `req.ip`.** Read from the live log on 29/11/2026: `req.ip` (and so every
+  morgan line and the sign-in limiter's key) is Railway's edge address
+  (79.127.x, 152.233.x, 84.17.x), the same for everybody through that edge.
+  Railway's own request log `srcIp` and `X-Real-IP` are the visitor.
+- **Proved it cannot be faked** (GitHub runner, run `46268796001`, against
+  the preview with `ABACUS_OFFICE_ADDRESS_LOG=true`): five requests carrying
+  made-up `X-Real-IP`, `X-Real-Ip`, `x_real_ip`, `X-Forwarded-For` and
+  `Forwarded` headers, over HTTP/2 and HTTP/1.1. The office saw the runner's
+  real address (172.184.211.240) every time; Railway's edge replaces both
+  headers. The probe ran through a temporary copy of `clarity-read.yml` on
+  the working branch, reverted straight after (`53f3113`, `17923d5`).
+- **Settings, owner only** ("Where staff can sign in from", `#addresses`):
+  each company with Locked or Not locked, how many operators it holds, its
+  addresses with who added them and Remove; "You are at ... now" with "Add
+  the address I am at now" (the address is read from the request, never the
+  form) and "Type an address instead". An inside address (192.168, 10. and
+  the like) is refused. `POST /settings/addresses`,
+  `POST /settings/addresses/:id/remove`; a manager gets 404. Table
+  `allowed_addresses`; the list is cached for 15 seconds and cleared on a
+  change.
+- **Turned away:** checked on every request (before a visit is recorded) and
+  at sign in after the password. The page says "The office does not open
+  from here", shows the address the person is at so it can be read out to
+  the owner, and has no menu; nothing can be opened or pressed, sign out
+  still works, `/live.json` answers 403. A refused sign in leaves no session
+  and no visit. Recorded in Activity (`address_refused`) at most once in
+  half an hour per person per address; adding and removing are
+  `address_added` and `address_removed`.
+- **Boot line:** `Abacus office addresses: none listed, so nobody is held to
+  an address`, or which companies are held and to how many.
+  `ABACUS_OFFICE_ADDRESS_LOG=true` (support only, off) logs what the office
+  is told for each sign-in page asked for.
+- **What will bite, said to Tom:** most office broadband has no fixed
+  address unless the firm pays for one (ask the provider for a "static IP");
+  an iPhone, iPad or Mac with iCloud Private Relay, or anything on a VPN,
+  shows a different address that changes (Tom's own iPhone came in as
+  104.28.40.140 and .142 two minutes apart), so an address is added from an
+  office computer; an office with both IPv4 and IPv6 may need both listed.
+- **Tests:** `test/abacusOfficeAddressLock.test.js` (7; the HTTP half gated,
+  declared in gatedSuites). Nine planted faults each turned a test red. 195
+  office and Tidewell tests pass on the feature branch, 200 on the working
+  branch. Chromium at 1440px and iPhone 13: no sideways scroll; the only
+  console message is the expected 403. **Not tested:** a real office line,
+  a real phone, IPv6 through Railway.
+- **Asked the same day, not built:** letting managers reset passwords for
+  the staff of their own company (today only the owner can). Tom has not
+  answered. Reset by personal email was advised against for now: the office
+  cannot send email, and a personal inbox would be a way into customers'
+  details from outside.
+- The preview's `ABACUS_OFFICE_OWNER_PASSWORD` was blanked by this worker
+  (not read) on 29/11/2026, so a deploy no longer resets the owner's
+  password there.
+
 ## Blog, fed from Holo (LIVE 18/11/2026)
 
 Tom signed up to Holo (an AI blog writer) and pasted its embed code
