@@ -720,8 +720,10 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const noteDraft = req.session.councilNoteDraft || null; delete req.session.councilNoteDraft;
     // Cars coming up for MOT and plate (lib/fleet.js). Example cars only
     // where the server says so; otherwise there is no list.
-    const fleetBrand = scopeFor(req.user) || req.portal || '';
-    const fleet = fleetSource === 'example' ? fleetLib.comingUp(fleetLib.exampleFleet(office.today(), firm.brands || []), office.today(), { brand: fleetBrand }) : null;
+    // The fleet is the whole group's (Tom, 30 November 2026: "cars for the
+    // whole company ... only for the managers and owners to see"), so every
+    // manager and owner sees every car, whichever company they are set to.
+    const fleet = fleetSource === 'example' ? fleetLib.comingUp(fleetLib.exampleFleet(office.today(), firm.brands || []), office.today()) : null;
     res.render('council', { fleet, fleetExample: fleetSource === 'example', record, noteDraft, noteKinds: councilRecord.KINDS, noteMax: councilRecord.MAX_BODY, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), title: 'Council', section: 'council', cases, showAll, liveStamp: await stampFor(req, scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
   }));
 

@@ -124,7 +124,9 @@ plus `20aa88b`, then the work of 30 November on top):**
    built. `test/abacusOfficeCouncilRecord.test.js` (three planted faults
    each turned a test red).
 5. Cars coming up for MOT and plate (30 November 2026): `lib/fleet.js`
-   (pure), a slim list at the top of the Council page. A car comes on 28
+   (pure), a slim list at the top of the Council page, the whole group's
+   fleet for every manager and owner whichever company they are set to
+   (Tom: "cars for the whole company"). A car comes on 28
    days before its MOT, nearest MOT first, red under 7 days or overdue,
    yellow under 14. **Example cars only**: ten made-up cars, labelled on
    the page as examples, shown only where `ABACUS_OFFICE_FLEET=example`

@@ -7,13 +7,13 @@
 <section class="to-panel to-fleet" id="fleet">
   <h2>Cars coming up for MOT and plate</h2>
   <% if (fleetExample) { %><p class="to-note to-note-warn"><strong>These are example cars, not your fleet.</strong> They are made up to show how this list looks. Your own cars and dates come from iCabbi once it is connected.</p><% } %>
-  <p class="to-small">A car comes onto this list 28 days before its MOT, with its plate date beside it. The nearest MOT is at the top. Red is under 7 days or overdue, yellow is under 14.<%= fleet.length ? ' ' + (fleet.length === 1 ? '1 car' : fleet.length + ' cars') + '.' : '' %></p>
+  <p class="to-small">Every car in the fleet, across all the companies. Only managers and owners see this. A car comes onto this list 28 days before its MOT, with its plate date beside it. The nearest MOT is at the top. Red is under 7 days or overdue, yellow is under 14.<%= fleet.length ? ' ' + (fleet.length === 1 ? '1 car' : fleet.length + ' cars') + '.' : '' %></p>
   <% if (fleet.length) { %>
   <ul class="to-fleet-list">
     <% fleet.forEach(function (v) { var d = function (s) { return new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' }); }; %>
     <li class="to-fleet-car to-car-<%= v.urgency.key %>">
       <span class="to-fleet-head"><strong>Car <%= v.number %></strong> <span class="to-pill to-pill-<%= v.urgency.key %>"><%= v.urgency.label %></span></span>
-      <span class="to-small"><%= v.type %><%= manyBrands && v.brand ? ', ' + brandName(v.brand) : '' %></span>
+      <span class="to-small"><%= v.type %></span>
       <span class="to-fleet-line is-<%= v.motUrgency %>"><span>MOT</span> <strong><%= v.motWords %></strong> <span class="to-small"><%= d(v.mot_due) %></span></span>
       <span class="to-fleet-line is-<%= v.plateUrgency %>"><span>Plate</span> <strong><%= v.plateWords %></strong> <span class="to-small"><%= d(v.plate_due) %></span></span>
     </li>

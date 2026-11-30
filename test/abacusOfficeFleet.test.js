@@ -76,7 +76,7 @@ test('there is a list only where the server says example, and the AI is never gi
   assert.doesNotMatch(ai.councilSystem('2026-11-30', { name: 'Cornwall Taxis', short: 'Cornwall', town: 'Falmouth', county: 'Cornwall', signature: 'Cornwall Taxis', facts: [] }), /Car 232|MOT due in/);
 });
 
-test('over HTTP: example cars show on the Council page, labelled, for managers of their own company; with nothing set there is no list', { skip: DB ? false : 'set ABACUS_OFFICE_TEST_DATABASE_URL to a throwaway database' }, async (t) => {
+test('over HTTP: example cars show on the Council page, labelled, for managers and owners, the whole fleet; with nothing set there is no list', { skip: DB ? false : 'set ABACUS_OFFICE_TEST_DATABASE_URL to a throwaway database' }, async (t) => {
   const { Pool } = require('pg');
   const SCHEMA = 'office_fleet_test';
   const admin = new Pool({ connectionString: DB });
@@ -123,12 +123,11 @@ test('over HTTP: example cars show on the Council page, labelled, for managers o
   assert.match(page, /to-fleet-car to-car-warn">\s*<span class="to-fleet-head"><strong>Car 330<\/strong>/, 'under 14 days is yellow');
   assert.match(page, /to-fleet-car to-car-soon">\s*<span class="to-fleet-head"><strong>Car 232<\/strong>/);
   const megCars = (page.match(/class="to-fleet-car/g) || []).length;
-  // A manager of one company sees that company's cars only.
+  // The fleet is the whole group's: a manager set to one company sees every car too.
   const cora = client(shown); await cora.login('cora');
   page = (await cora.get('/council')).text;
-  const coraCars = (page.match(/class="to-fleet-car/g) || []).length;
-  assert.ok(coraCars > 0 && coraCars < megCars, `${coraCars} of ${megCars}`);
-  assert.doesNotMatch(page, /Abacus &amp; Falmouth Taxis<\/span>\s*<span class="to-fleet-line/);
+  assert.equal((page.match(/class="to-fleet-car/g) || []).length, megCars, 'the whole fleet');
+  assert.match(page, /Every car in the fleet, across all the companies\. Only managers and owners see this\./);
   // An operator has no Council page at all.
   const sam = client(shown); await sam.login('sam');
   assert.equal((await sam.get('/council')).status, 404);
