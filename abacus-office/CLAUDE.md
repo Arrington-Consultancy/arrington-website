@@ -82,6 +82,15 @@ note in the Website & Hosting Handoff Log. The branch
 
 ## State of the code, 30 November 2026
 
+**RELEASED 30 November 2026, about 17:31 UTC, on Tom's word ("put it
+live"):** main is `940544c`, a merge of this worker's branch; live office
+deployment `4c9ead6c`, boot log read. Everything numbered 1 to 5 below is
+now live. On live the car list shows nothing (no `ABACUS_OFFICE_FLEET`
+there), no address is listed, and the approved-device routes (6) are
+switched off: they answer Not found and no device counts unless
+`ABACUS_OFFICE_DEVICES=on`, which is set nowhere. The two paragraphs
+below describe the state before that release.
+
 **Live (main `b44567d`, office deployment `416de6bc`, 29 November 2026):**
 no mailbox (`ABACUS_OFFICE_MAIL_DRIVER=none`), bookings keyed into iCabbi by
 hand, AI on, alerts on screen only, three companies, three login levels
