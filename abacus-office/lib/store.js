@@ -81,7 +81,7 @@ class Store {
     return r.rows[0] || null;
   }
   async userById(id) { return (await this.q('SELECT * FROM users WHERE id = $1', [id])).rows[0] || null; }
-  async users() { return (await this.q('SELECT id, username, display_name, role, brand, active, must_change_password, created_at, last_login_at FROM users ORDER BY role DESC, username')).rows; }
+  async users() { return (await this.q('SELECT id, username, display_name, role, brand, held, active, must_change_password, created_at, last_login_at FROM users ORDER BY role DESC, username')).rows; }
   async createUser({ username, displayName = '', password, role, brand = '', mustChange = false }) {
     if (!ROLES.includes(role)) throw new Error('bad role');
     const name = String(username || '').trim().toLowerCase();
@@ -134,6 +134,8 @@ class Store {
   async setUserActive(id, active) { await this.q('UPDATE users SET active = $2 WHERE id = $1', [id, Boolean(active)]); }
   async setUserRole(id, role) { if (!ROLES.includes(role)) throw new Error('bad role'); await this.q('UPDATE users SET role = $2 WHERE id = $1', [id, role]); }
   async setUserBrand(id, brand) { await this.q('UPDATE users SET brand = $2 WHERE id = $1', [id, String(brand || '').trim().toLowerCase().slice(0, 40)]); }
+  // held: true, false, or null for the usual rule of their level.
+  async setUserHeld(id, held) { await this.q('UPDATE users SET held = $2 WHERE id = $1', [id, held === true ? true : held === false ? false : null]); }
   async touchLogin(id) { await this.q('UPDATE users SET last_login_at = now() WHERE id = $1', [id]); }
   async ownerCount() { return Number((await this.q("SELECT count(*)::int AS n FROM users WHERE role = 'owner' AND active")).rows[0].n); }
 
@@ -532,6 +534,57 @@ class Store {
     return r.rows[0] || null;
   }
   async removeAllowedAddress(id) { return (await this.q('DELETE FROM allowed_addresses WHERE id = $1 RETURNING *', [id])).rows[0] || null; }
+
+  // ---- approved devices ----
+  // Every approved device, for the check on each request.
+  async approvedDevices() {
+    return (await this.q(`SELECT d.*, u.username, u.display_name FROM devices d LEFT JOIN users u ON u.id = d.user_id WHERE d.state = 'approved' ORDER BY d.brand, d.decided_at, d.id`)).rows;
+  }
+  // Requests waiting for a manager, a week at most.
+  async pendingDevices() {
+    return (await this.q(`SELECT d.id, d.user_id, d.token_hash, d.label, d.agent, d.asked_from, d.asked_at, u.username, u.display_name, u.role, u.brand, u.active
+      FROM devices d JOIN users u ON u.id = d.user_id
+      WHERE d.state = 'pending' AND d.asked_at > now() - interval '7 days' AND u.active ORDER BY d.asked_at, d.id`)).rows;
+  }
+  // A person asks for the browser they are on to be approved. One open
+  // request for one person on one browser; null when it is already waiting.
+  async askDevice({ userId, tokenHash, label = '', agent = '', from = '' }) {
+    const r = await this.q(`INSERT INTO devices (token_hash, user_id, label, agent, asked_from) VALUES ($1, $2, $3, $4, $5)
+      ON CONFLICT (token_hash, user_id) WHERE state = 'pending' DO NOTHING RETURNING *`,
+      [tokenHash, userId, String(label || '').trim().slice(0, 80), String(agent || '').slice(0, 120), String(from || '').slice(0, 60)]);
+    return r.rows[0] || null;
+  }
+  async devicePending(userId, tokenHash) {
+    return (await this.q("SELECT id FROM devices WHERE user_id = $1 AND token_hash = $2 AND state = 'pending' AND asked_at > now() - interval '7 days'", [userId, tokenHash])).rows[0] || null;
+  }
+  // The first person to press has it. null to anyone after.
+  async decideDevice(id, { approve, kind = '', brand = '', label, actor }) {
+    const by = actor ? (actor.display_name || actor.username) : '';
+    const r = approve
+      ? await this.q(`UPDATE devices SET state = 'approved', kind = $2, brand = $3, label = coalesce($4, label), decided_by = $5, decided_at = now() WHERE id = $1 AND state = 'pending' RETURNING *`,
+        [id, kind, kind === 'office' ? String(brand || '').slice(0, 40) : '', label == null ? null : String(label).trim().slice(0, 80), by])
+      : await this.q(`UPDATE devices SET state = 'refused', decided_by = $2, decided_at = now() WHERE id = $1 AND state = 'pending' RETURNING *`, [id, by]);
+    return r.rows[0] || null;
+  }
+  // The owner approves the computer they are sitting at, with no request.
+  // null when that browser is already an office computer for that company.
+  async addOfficeDevice({ tokenHash, brand = '', label = '', agent = '', from = '', actor }) {
+    const have = await this.q("SELECT id FROM devices WHERE token_hash = $1 AND state = 'approved' AND kind = 'office' AND brand = $2", [tokenHash, String(brand || '')]);
+    if (have.rows[0]) return null;
+    const r = await this.q(`INSERT INTO devices (token_hash, state, kind, brand, user_id, label, agent, asked_from, decided_by, decided_at)
+      VALUES ($1, 'approved', 'office', $2, $3, $4, $5, $6, $7, now()) RETURNING *`,
+      [tokenHash, String(brand || '').slice(0, 40), actor ? actor.id : null, String(label || '').trim().slice(0, 80), String(agent || '').slice(0, 120), String(from || '').slice(0, 60), actor ? (actor.display_name || actor.username) : '']);
+    return r.rows[0];
+  }
+  async removeDevice(id, actor) {
+    return (await this.q("UPDATE devices SET state = 'removed', decided_by = $2, decided_at = now() WHERE id = $1 AND state = 'approved' RETURNING *", [id, actor ? (actor.display_name || actor.username) : ''])).rows[0] || null;
+  }
+  async touchDevice(id) { await this.q('UPDATE devices SET last_seen_at = now() WHERE id = $1', [id]); }
+  // Moves whenever a request is made or dealt with.
+  async deviceStamp() {
+    const r = await this.q("SELECT count(*) FILTER (WHERE state = 'pending')::int AS open, coalesce(max(greatest(asked_at, coalesce(decided_at, asked_at))), 'epoch')::text AS latest FROM devices");
+    return `${r.rows[0].open}:${r.rows[0].latest}`;
+  }
 
   // ---- reports (managers and the owner) ----
   // What came in over the last N days and what happened to it, inside a

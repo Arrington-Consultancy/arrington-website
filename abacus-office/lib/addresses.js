@@ -89,33 +89,66 @@ function parseEntry(input) {
   return { key };
 }
 
+// Who is held to the firm's own offices. The owner never is, so there is
+// always somebody who can put a wrong list right. Anyone else is held or
+// free as the owner set it for that one person (Tom, 30 November 2026: "an
+// individual choice"); where nothing is set, operators are held and
+// managers are not.
+function isHeld(user) {
+  if (!user || user.role === 'owner') return false;
+  if (user.held === true) return true;
+  if (user.held === false) return false;
+  return user.role === 'operator';
+}
+
 // user: the signed-in person. address: where the request came from. list:
 // every listed address ({ brand, address }). brands: the firm's companies.
-function check({ user, address, list = [], brands = [] }) {
-  if (!user || user.role !== 'operator') return { locked: false, allowed: true, key: keyOf(address) };
+// devices: every approved device ({ id, kind, brand, user_id, token_hash });
+// an office device is a shared computer any held person of that company may
+// use, a person's device is theirs alone. deviceHash: the hash of the token
+// this browser carries, '' when it carries none.
+//
+// A company is locked once it has a listed address or an approved office
+// computer. A held person of a locked company gets in from a listed
+// address, from one of the company's office computers, or from a device
+// approved for them. A person's own device never locks anybody: it only
+// counts once the company is locked.
+function check({ user, address, list = [], brands = [], devices = [], deviceHash = '' }) {
+  const key = keyOf(address);
+  if (!isHeld(user)) return { locked: false, allowed: true, key };
   const known = new Set(brands.map((b) => b.id));
   const many = known.size > 1;
   const live = many ? list.filter((a) => known.has(a.brand)) : list;
+  const offices = devices.filter((d) => d.kind === 'office' && (!many || known.has(d.brand)));
   const oneCompany = many && user.brand && known.has(user.brand) ? user.brand : '';
   const mine = oneCompany ? live.filter((a) => a.brand === oneCompany) : live;
-  const key = keyOf(address);
-  if (!mine.length) return { locked: false, allowed: true, key };
-  const hit = isPublic(key) ? mine.find((a) => a.address === key) : null;
-  return { locked: true, allowed: Boolean(hit), key, company: oneCompany };
+  const myOffices = oneCompany ? offices.filter((d) => d.brand === oneCompany) : offices;
+  if (!mine.length && !myOffices.length) return { locked: false, allowed: true, key };
+  const out = { locked: true, allowed: false, key, company: oneCompany, byAddress: mine.length > 0, byDevice: myOffices.length > 0 };
+  if (isPublic(key) && mine.some((a) => a.address === key)) return { ...out, allowed: true, via: 'address' };
+  const token = /^[0-9a-f]{64}$/.test(String(deviceHash || '')) ? deviceHash : '';
+  if (token) {
+    const office = myOffices.find((d) => d.token_hash === token);
+    if (office) return { ...out, allowed: true, via: 'office', deviceId: office.id };
+    const own = devices.find((d) => d.kind === 'person' && user.id != null && d.user_id === user.id && d.token_hash === token);
+    if (own) return { ...out, allowed: true, via: 'person', deviceId: own.id };
+  }
+  return out;
 }
 
-// How many active operators each company's list holds, for the owner to see
-// before adding the first address. every: operators who see every company.
+// How many active held people each company's list holds, for the owner to
+// see before adding the first address or computer. every: held people who
+// see every company.
 function heldCounts(users, brands = []) {
   const known = new Set(brands.map((b) => b.id));
   const many = known.size > 1;
   const out = { every: 0, byBrand: {} };
   for (const u of users || []) {
-    if (u.role !== 'operator' || u.active === false) continue;
+    if (!isHeld(u) || u.active === false) continue;
     if (many && u.brand && known.has(u.brand)) out.byBrand[u.brand] = (out.byBrand[u.brand] || 0) + 1;
     else out.every += 1;
   }
   return out;
 }
 
-module.exports = { keyOf, isPublic, parseEntry, check, heldCounts };
+module.exports = { keyOf, isPublic, parseEntry, check, heldCounts, isHeld };

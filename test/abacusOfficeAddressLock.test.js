@@ -101,7 +101,7 @@ test('the office reads the visitor from the header Railway sets, and "where I am
   assert.match(app, /app\.post\('\/settings\/addresses\/:id\/remove', requireRole\('owner'\)/);
   // The check runs before a visit is recorded, and sign-out is always allowed.
   assert.ok(app.indexOf('if (where.locked && !where.allowed) return turnAway(req, res, req.user, where);') < app.indexOf('store.touchVisit(req.user, visits.describe'));
-  assert.match(app, /req\.method === 'POST' && req\.path === '\/logout'\)\) return next\(\)/);
+  assert.match(app, /req\.method === 'POST' && \(req\.path === '\/logout' \|\| req\.path === '\/device\/ask'\)\)\) return next\(\)/);
 });
 
 const DB = process.env.ABACUS_OFFICE_TEST_DATABASE_URL;

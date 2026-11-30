@@ -316,3 +316,26 @@ CREATE TABLE IF NOT EXISTS password_requests (
   outcome VARCHAR(20) NOT NULL DEFAULT ''
 );
 CREATE UNIQUE INDEX IF NOT EXISTS password_requests_one_open ON password_requests (user_id) WHERE done_at IS NULL;
+
+-- Approved devices (30 November 2026). A held person gets in from a listed
+-- address or from a browser the office has approved. The browser carries a
+-- random token in a cookie; only its SHA-256 is kept here. kind 'office' is
+-- a shared computer for one company (brand); kind 'person' is one person's
+-- own device (user_id). A pending row is a request waiting for a manager.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS held BOOLEAN;
+CREATE TABLE IF NOT EXISTS devices (
+  id SERIAL PRIMARY KEY,
+  token_hash CHAR(64) NOT NULL,
+  state VARCHAR(12) NOT NULL DEFAULT 'pending' CHECK (state IN ('pending', 'approved', 'refused', 'removed')),
+  kind VARCHAR(10) NOT NULL DEFAULT '' CHECK (kind IN ('', 'office', 'person')),
+  brand VARCHAR(40) NOT NULL DEFAULT '',
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  label VARCHAR(80) NOT NULL DEFAULT '',
+  agent VARCHAR(120) NOT NULL DEFAULT '',
+  asked_from VARCHAR(60) NOT NULL DEFAULT '',
+  asked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_by VARCHAR(120) NOT NULL DEFAULT '',
+  decided_at TIMESTAMPTZ,
+  last_seen_at TIMESTAMPTZ
+);
+CREATE UNIQUE INDEX IF NOT EXISTS devices_one_pending ON devices (token_hash, user_id) WHERE state = 'pending';
