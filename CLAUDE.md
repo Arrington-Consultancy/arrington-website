@@ -11415,6 +11415,50 @@ for the preview.
   ("Cannot set headers after they are sent") and passed alone twice and on
   the next full run: still not traced.
 
+### The office gets its own worker chat (30/11/2026): PROPOSED, starts when Tom starts it
+
+Tom, 30 November 2026: "I think we need a seperate chat worker for a2b
+staff", then "a new worker chat for creating it ... we would need either a
+brief for the new chat or the new project, your call". Dan cancelled that
+day's meeting, so the date staff start is not known.
+
+- **The call: a new chat on this same repository, not a new project.** The
+  office's code, tests, deploy file and shared files all live here. Its own
+  repository is a later planned job, on Tom's decision.
+- **The worker:** `A2B CORNWALL | STAFF OFFICE BUILDER`, a temporary client
+  project worker (name in the client template format, Tom's to change). It is
+  PROPOSED until Tom starts its chat with the start message in its brief.
+  Read before writing it: the Worker Creation Standard, the WORKER START
+  BLOCK, the Brain Index and the CLIENT AI BRAIN BUILDER ACTIVATION TEMPLATE
+  (a draft, used as method).
+- **Its records, in Drive, 04 Clients, folder A2B Cornwall**
+  (`10Egg7khRTGfs-ge-NHYSP1_tBTZnHtRP`): the brief
+  (`1BrVd2w934qjAPw5RhamOYOA3Vt1rIyQMZfL3HgLiabk`) and its own handoff
+  (`1GMK3-mXXAVo51LRQi1hJa5oCqjZBatPD2jNXueC9ayE`). Review request to
+  Governance & Assurance: `10o07jxg1FqS04jqIR3p3Nld4fT7r8FwfLVFCwn15t2k`.
+- **What it owns:** `abacus-office/**`, `test/abacusOffice*.test.js` and
+  their entries in `test/gatedSuites.test.js`, a new `abacus-office/CLAUDE.md`
+  (its code record from 30/11/2026; Claude Code loads it by itself when work
+  is done in that folder), its own branch, and the two office Railway
+  services within the brief's permissions.
+- **What stays with Website & Hosting:** the website, `lib/taxiOffice/**`,
+  `backup/`, `.github/workflows/deploy.yml`, `routes/officeNotice.js`, this
+  file, and the branch `claude/new-session-hbgp04`. The office worker tells
+  Tom before changing one of the shared files and leaves a one line note in
+  the Website & Hosting Handoff Log.
+- **From the day that chat starts, this chat makes no office change** and
+  adds no office section here; office state is read from its handoff. The
+  office sections above stay as the record up to 29/11/2026.
+- **Its first job** (nothing live): its own branch as main `b44567d` plus a
+  merge of `20aa88b`, tests run, `abacus-office/CLAUDE.md` created, and the
+  preview service pointed at that branch instead of this one. Until then
+  the preview still follows `claude/new-session-hbgp04`.
+- Every gate above carries over unchanged. Nothing in code, Railway or live
+  was changed in setting this up.
+- **Tom's fee note, from his own brief (28/11/2026):** £1,500 in total for
+  the three company workspace, not paid upfront; Dan's acceptance is not
+  confirmed and there is no written scope.
+
 ## Blog, fed from Holo (LIVE 18/11/2026)
 
 Tom signed up to Holo (an AI blog writer) and pasted its embed code
