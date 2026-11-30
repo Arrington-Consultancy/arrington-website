@@ -264,6 +264,14 @@ test('over HTTP: off until an address is added, then operators only from the lis
   await ownerAway.send(`/settings/addresses/${id}/remove`, {}, '/settings');
   assert.match(await flashOf(ownerAway), /already been removed/);
 
+  // Approved devices are unfinished: with nothing set on the server every
+  // device route is Not found, for the owner too, and nothing is stored.
+  for (const [p, f] of [['/device/ask', {}], ['/settings/devices', { brand: 'abacus' }], ['/settings/devices/1/remove', {}], ['/device-help/1/approve', { kind: 'office' }], ['/device-help/1/refuse', {}]]) assert.equal((await ownerAway.send(p, f, '/settings')).status, 404, p);
+  assert.equal((await pool.query('SELECT count(*)::int AS n FROM devices')).rows[0].n, 0);
+  const abbyId = (await pool.query("SELECT id FROM users WHERE username = 'abby'")).rows[0].id;
+  await ownerAway.send(`/users/${abbyId}`, { action: 'held', held: 'no' }, '/users');
+  assert.equal((await pool.query('SELECT held FROM users WHERE id = $1', [abbyId])).rows[0].held, null, 'who is held cannot be changed yet');
+
   // Every change is in Activity under the owner's name.
   const added = await events('address_added');
   assert.deepEqual(added.map((e) => e.actor_name), ['Owner', 'Owner']);

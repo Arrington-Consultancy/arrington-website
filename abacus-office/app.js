@@ -51,7 +51,7 @@ function assetVersion(rel) {
   try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'public', rel))).digest('hex').slice(0, 10); } catch { return 'dev'; }
 }
 
-function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, ''), fleetSource = fleetLib.sourceOf(process.env) }) {
+function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, ''), fleetSource = fleetLib.sourceOf(process.env), devicesOn = String(process.env.ABACUS_OFFICE_DEVICES || '').trim() === 'on' }) {
   if (!sessionSecret || sessionSecret.length < 16) throw new Error('SESSION_SECRET must be set (16 characters or more)');
   const store = new Store(pool);
   if (!dispatch) dispatch = createDispatch({ store, env: dispatchEnv, fetch: fetchImpl, prefix: String(firm.short || 'AB').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'AB' });
@@ -231,7 +231,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       res.locals.passwordAsks = req.passwordAsks;
       // Computers waiting to be approved that this person can deal with:
       // the same people who could give that person a password.
-      req.deviceAsks = req.user && atLeast(req.user, 'manager') ? passwordHelp.forHelper(req.user, await store.pendingDevices()) : [];
+      req.deviceAsks = devicesOn && req.user && atLeast(req.user, 'manager') ? passwordHelp.forHelper(req.user, await store.pendingDevices()) : [];
       res.locals.deviceAsks = req.deviceAsks;
       next();
     } catch (e) { next(e); }
@@ -254,6 +254,10 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // token in a cookie nothing on the page can read; the office keeps only
   // its SHA-256. The cookie is set when someone asks for a computer to be
   // approved, or when the owner approves the one they are sitting at.
+  // UNFINISHED (30 November 2026): the screens and tests are not written,
+  // so every device route answers Not found and no device counts unless the
+  // server says ABACUS_OFFICE_DEVICES=on. It is set nowhere.
+  const devicesOff = (req, res, next) => (devicesOn ? next() : res.status(404).type('text/plain').send('Not found'));
   const DEVICE_COOKIE = 'abacus.device';
   const deviceToken = (req) => { const t = String((req.cookies && req.cookies[DEVICE_COOKIE]) || ''); return /^[0-9a-f]{64}$/.test(t) ? t : ''; };
   const hashOf = (token) => (token ? crypto.createHash('sha256').update(token).digest('hex') : '');
@@ -294,7 +298,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     return atLeast(req.user, 'manager') ? `${stamp}|${await store.passwordStamp()}|${await store.deviceStamp()}` : stamp;
   };
   const whereIs = async (user, req) => {
-    const where = addresses.check({ user, address: addressOf(req), list: await listedAddresses(), brands: firm.brands || [], devices: await approvedDevices(), deviceHash: deviceHashOf(req) });
+    const where = addresses.check({ user, address: addressOf(req), list: await listedAddresses(), brands: firm.brands || [], devices: devicesOn ? await approvedDevices() : [], deviceHash: devicesOn ? deviceHashOf(req) : '' });
     if (where.allowed && where.deviceId) sawDevice(where.deviceId);
     return where;
   };
@@ -453,7 +457,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     keyGenerator: (req) => (typeof rateLimit.ipKeyGenerator === 'function' ? rateLimit.ipKeyGenerator(addressOf(req)) : addressOf(req)),
     handler: (req, res) => res.status(429).render('login', { title: 'Sign in', section: 'login', error: 'That is a lot of requests from one place. Wait an hour, or speak to a manager.', next: '/' })
   });
-  app.post('/device/ask', deviceAskLimiter, async (req, res, next) => {
+  app.post('/device/ask', devicesOff, deviceAskLimiter, async (req, res, next) => {
     try {
       const kept = req.session && req.session.deviceAsk;
       const user = req.user || (kept && Date.now() - kept.at < 15 * 60 * 1000 ? await store.userById(kept.userId) : null);
@@ -529,7 +533,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // for the office (any held person of that company may use it), for that
   // one person, or not at all. The first to press has it.
   const deviceAskFor = (req) => (req.deviceAsks || []).find((r) => r.id === Number(req.params.id));
-  app.post('/device-help/:id/approve', requireRole('manager'), wrap(async (req, res) => {
+  app.post('/device-help/:id/approve', devicesOff, requireRole('manager'), wrap(async (req, res) => {
     const ask = deviceAskFor(req);
     if (!ask) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
     const kind = req.body.kind === 'office' ? 'office' : req.body.kind === 'person' ? 'person' : '';
@@ -556,7 +560,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     flash(req, 'ok', `Approved ${what}. ${name} can sign in on it now.`);
     res.redirect('/');
   }));
-  app.post('/device-help/:id/refuse', requireRole('manager'), wrap(async (req, res) => {
+  app.post('/device-help/:id/refuse', devicesOff, requireRole('manager'), wrap(async (req, res) => {
     const ask = deviceAskFor(req);
     if (!ask) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
     const done = await store.decideDevice(ask.id, { approve: false, actor: req.user });
@@ -1003,7 +1007,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       if (req.body.role === 'owner' && target.brand) await store.setUserBrand(target.id, '');
       await store.addEvent(null, { actor: req.user, kind: 'user_role', detail: `${target.username} is now ${req.body.role}` });
     }
-    else if (action === 'held') {
+    else if (action === 'held' && devicesOn) {
       // Held to the firm's offices, free to sign in anywhere, or the usual
       // rule for their level. The owner is never held.
       if (target.role === 'owner') { flash(req, 'warn', 'The owner can always sign in from anywhere.'); return res.redirect('/users'); }
@@ -1051,7 +1055,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // The owner approves the computer they are sitting at as an office
   // computer for one company, with no request needed. This is how a company
   // with no fixed address is locked for the first time.
-  app.post('/settings/devices', requireRole('owner'), wrap(async (req, res) => {
+  app.post('/settings/devices', devicesOff, requireRole('owner'), wrap(async (req, res) => {
     const back = (tone, message) => { flash(req, tone, message); res.redirect('/settings#addresses'); };
     const all = firm.brands || [];
     const many = all.length > 1;
@@ -1065,7 +1069,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     console.log(`Abacus office devices: ${req.user.username} approved the computer they are at (device ${row.id}) for ${name}`);
     back('ok', `This computer is approved for ${name}. Anyone at ${name} who is held to the firm's offices can now use the office only from its approved computers and listed addresses.`);
   }));
-  app.post('/settings/devices/:id/remove', requireRole('owner'), wrap(async (req, res) => {
+  app.post('/settings/devices/:id/remove', devicesOff, requireRole('owner'), wrap(async (req, res) => {
     const row = await store.removeDevice(Number(req.params.id) || 0, req.user);
     forgetDevices();
     if (!row) { flash(req, 'warn', 'That computer had already been removed.'); return res.redirect('/settings#addresses'); }
