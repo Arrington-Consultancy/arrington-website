@@ -76,6 +76,22 @@ const COUNCIL_REPLY = [
 ].join('\n');
 
 const councilRecord = require('./councilRecord');
+const { REQUIRED } = require('./dispatch');
+
+// What a booking needs, from the one list the inbox worker and the booking
+// form use (Tom, 30 November 2026: "AI should know that you need phone
+// number destination phone number etc"). Without this Write asked for "a
+// few more details" and named none.
+const BOOKINGS = [
+  'WHEN THE EMAIL IS ABOUT A TAXI BOOKING OR A JOURNEY',
+  `- A booking needs all of: ${REQUIRED.map(([, , ask]) => ask).join('; ')}; and the flight number when the pickup is an airport.`,
+  '- Work out which of those the customer\'s email, or what staff told you, already gives. Ask for every one that is missing, by name, in the one email, in plain words, so the customer can answer in one go.',
+  '- Never write "a few details", "some information" or "the missing details" without saying exactly which.',
+  '- If you cannot tell what has been given, because staff gave you no email and no details, ask for the whole list.',
+  '- Repeat back what the customer did give (the day, the time, where from and where to), so they can see it was read.',
+  '- Do not say the car is booked or confirmed unless staff said it is. Say the office will confirm once it has the rest.',
+  '- Never ask for something already given.'
+].join('\n');
 
 function firmLines(f) {
   const lines = ['WHAT YOU MAY SAY ABOUT THE COMPANY (rely on these and nothing else)'];
@@ -111,6 +127,7 @@ function composeSystem(today, f, { kind, relationship, company, staffName }) {
     WRITING,
     '',
     EMAIL_TRACK,
+    !council && kind !== 'outreach' ? `\n${BOOKINGS}` : '',
     kind === 'outreach' ? `\n${OUTREACH}` : '',
     council ? `\n${COUNCIL}` : '',
     kind === 'council_reply' ? COUNCIL_REPLY : '',
@@ -159,4 +176,4 @@ async function redraft(c, today, f, { staffName, notes }) {
   return clean(data, opts);
 }
 
-module.exports = { KINDS, COUNCIL_KINDS, ALL_KINDS, isCouncilKind, isKind, COUNCIL, COUNCIL_REPLY, RELATIONSHIPS, EMAIL_TRACK, OUTREACH, composeSystem, signoff, clean, draft, redraft, briefText };
+module.exports = { BOOKINGS, KINDS, COUNCIL_KINDS, ALL_KINDS, isCouncilKind, isKind, COUNCIL, COUNCIL_REPLY, RELATIONSHIPS, EMAIL_TRACK, OUTREACH, composeSystem, signoff, clean, draft, redraft, briefText };

@@ -199,3 +199,26 @@ test('over HTTP: staff draft with a prompt, guide it, approve it into the mailbo
   assert.equal(c.source, 'none');
   assert.match(c.body, /^Hello,\n[\s\S]*Cheers,\nSam\nCoastline Travel$/);
 });
+
+// Tom, 30 November 2026, on a Write draft that said "we need a few more
+// details" and named none: "AI should know that you need phone number
+// destination phone number etc". Write is told what a booking needs, from
+// the one list the inbox worker and the booking form use.
+test('writing about a booking: every missing item is asked for by name, from the office\'s one list', () => {
+  const composeLib = require('../abacus-office/lib/compose');
+  const { REQUIRED } = require('../abacus-office/lib/dispatch');
+  const f = { name: 'Cornwall Taxis', short: 'Cornwall', town: 'Falmouth', county: 'Cornwall', phone: '', signature: 'Cornwall Taxis', facts: [], fixedPrices: [] };
+  for (const kind of ['new', 'reply']) {
+    const sys = composeLib.composeSystem('2026-11-30', f, { kind, relationship: 'new', company: 'A2B Cornwall', staffName: 'Sam' });
+    assert.match(sys, /WHEN THE EMAIL IS ABOUT A TAXI BOOKING OR A JOURNEY/);
+    for (const [, , ask] of REQUIRED) assert.ok(sys.includes(ask), `${kind}: asks for ${ask}`);
+    assert.match(sys, /the flight number when the pickup is an airport/);
+    assert.match(sys, /Ask for every one that is missing, by name/);
+    assert.match(sys, /Never write "a few details"/);
+    assert.match(sys, /ask for the whole list/);
+    assert.match(sys, /Do not say the car is booked or confirmed unless staff said it is/);
+    assert.match(sys, /Never ask for something already given/);
+  }
+  // A letter to the council is not a booking.
+  assert.doesNotMatch(composeLib.composeSystem('2026-11-30', f, { kind: 'council_new', relationship: 'formal', company: 'A2B Cornwall', staffName: 'Meg' }), /ABOUT A TAXI BOOKING/);
+});
