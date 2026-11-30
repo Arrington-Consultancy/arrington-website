@@ -99,6 +99,12 @@ async function main() {
       console.log(`Abacus office: fare card ${wantedCard}: ${loaded.length ? `loaded for ${loaded.join(', ')}` : 'every company already has a tariff, nothing changed'}`);
     }
   }
+  // Where staff can sign in from: say at every start who is held to a list,
+  // so a release shows it and a lock nobody meant is seen at once.
+  const listed = await store.allowedAddresses();
+  const byCompany = f.brands.map((b) => ({ name: b.name, n: listed.filter((a) => f.brands.length < 2 || a.brand === b.id).length })).filter((x) => x.n);
+  console.log(`Abacus office addresses: ${byCompany.length ? `operators are held to listed addresses for ${byCompany.map((x) => `${x.name} (${x.n})`).join(', ')}; managers and the owner sign in from anywhere` : 'none listed, so nobody is held to an address'}${String(process.env.ABACUS_OFFICE_ADDRESS_LOG || '').trim() === 'true' ? '; ABACUS_OFFICE_ADDRESS_LOG is on' : ''}`);
+  console.log(`Abacus office fleet: ${require('./lib/fleet').sourceOf(process.env) === 'example' ? 'EXAMPLE cars are shown on the Council page, labelled as examples (ABACUS_OFFICE_FLEET=example); they are made up and are never given to the AI' : 'no fleet list (it comes from iCabbi once connected)'}`);
   const prunedVisits = await store.pruneVisits();
   if (prunedVisits) console.log(`Abacus office: ${prunedVisits} visit(s) older than 90 days deleted`);
   const mailbox = createMailbox(process.env, { store });

@@ -1,0 +1,24 @@
+<%- include('partials/top', { title: 'New logins' }) %>
+<%
+  var seesOf = function (p) { if (p.role === 'owner' || !p.brand) return 'All companies'; var b = brands.filter(function (x) { return x.id === p.brand; })[0]; return b ? b.name + ' only' : 'All companies'; };
+  var sheet = ['Name\tUsername\tOne off password\tLevel' + (manyBrands ? '\tSees' : '')].concat(people.map(function (p) { return [p.name, p.username, p.password, p.role].concat(manyBrands ? [seesOf(p)] : []).join('\t'); })).join('\n');
+%>
+<section class="to-section-head"><h1><%= people.length %> new <%= people.length === 1 ? 'login' : 'logins' %></h1><p class="to-small">Each person signs in at <strong><%= signInAt %></strong> with their username and one off password, and is asked to choose their own password straight away.</p></section>
+<p class="to-note to-note-warn" role="alert"><strong>These passwords are shown once.</strong> Print this page or copy the list now. Once you leave this page they cannot be shown again. Anyone who loses theirs can be given another with Reset on the Users page.</p>
+<p class="to-added-actions to-noprint"><button type="button" class="to-btn to-btn-primary" data-print>Print</button> <button type="button" class="to-btn" data-copy="<%= sheet %>">Copy the list</button> <a class="to-btn to-btn-quiet" href="/users">Back to Users</a></p>
+<div class="to-table-wrap"><table class="to-table to-added">
+  <thead><tr><th scope="col">Name</th><th scope="col">Username</th><th scope="col">One off password</th><th scope="col">Level</th><% if (manyBrands) { %><th scope="col">Sees</th><% } %></tr></thead>
+  <tbody>
+  <% people.forEach(function (p) { %>
+    <tr>
+      <td data-label="Name"><%= p.name %></td>
+      <td data-label="Username"><strong><%= p.username %></strong></td>
+      <td data-label="One off password"><code class="to-pass"><%= p.password %></code></td>
+      <td data-label="Level"><%= p.role %></td>
+      <% if (manyBrands) { %><td data-label="Sees"><%= seesOf(p) %></td><% } %>
+    </tr>
+  <% }) %>
+  </tbody>
+</table></div>
+<p class="to-small">The passwords are all small letters, with no spaces. Hand each person theirs in person.</p>
+<%- include('partials/bottom') %>

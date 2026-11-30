@@ -1,0 +1,22 @@
+<%- include('partials/top', { title: title }) %>
+<div class="to-login">
+  <p class="to-eyebrow"><%= firm.name %> office</p>
+  <h1>Forgotten your password</h1>
+  <% if (asked) { %>
+  <p class="to-note to-note-ok" role="status">A manager has been told, if that username is one of ours.</p>
+  <p><strong>Now speak to a manager.</strong> They will check it is you and give you a new password, in person or by phone. You choose your own the next time you sign in.</p>
+  <p class="to-small">Nothing is sent to you by email, and your password has not been changed yet.</p>
+  <a class="to-btn" href="/login">Back to sign in</a>
+  <% } else { %>
+  <% if (error) { %><p class="to-note to-note-bad" role="alert"><%= error %></p><% } %>
+  <p>Type your username and a manager will be told. They give you a new password, in person or by phone.</p>
+  <form method="post" action="/forgot" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="to-field"><span>Username</span><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required autofocus></label>
+    <button type="submit" class="to-btn to-btn-primary">Tell a manager</button>
+  </form>
+  <p class="to-small">Not sure of your username? Ask a manager. It is usually your first name and surname with a full stop between them.</p>
+  <p class="to-small"><a href="/login">Back to sign in</a></p>
+  <% } %>
+</div>
+<%- include('partials/bottom') %>

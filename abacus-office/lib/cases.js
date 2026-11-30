@@ -171,13 +171,19 @@ class Office {
 
   // The firm as the AI may describe it for this case: the configured facts,
   // the fixed prices and the standard replies set for the case's company.
-  async firmFor(kase) {
+  // council: also the council record for that company (lib/councilRecord.js),
+  // asked for only when the draft is to the council, so no customer reply
+  // is ever written with it in front of the AI.
+  async firmFor(kase, { council = false } = {}) {
     const brand = kase && kase.brand ? kase.brand : '';
-    const [prices, replies] = await Promise.all([
+    const [prices, replies, notes] = await Promise.all([
       this.store.fixedPrices(brand || undefined).catch(() => []),
-      this.store.standardRepliesFor(brand).catch(() => [])
+      this.store.standardRepliesFor(brand).catch(() => []),
+      council ? this.store.councilNotes(brand) : Promise.resolve(null)
     ]);
-    return { ...this.firm, fixedPrices: prices, standardReplies: replies };
+    const f = { ...this.firm, fixedPrices: prices, standardReplies: replies };
+    if (council) f.councilNotes = notes;
+    return f;
   }
 
   emailOf(kase) {
@@ -236,7 +242,7 @@ class Office {
           // reading made of it.
           if (isLogged(kase)) reading = { ...reading, intent: 'complaint', reply: '' };
           if (reading.intent === 'complaint') complaint = await ai.draftComplaint({ email: this.emailOf(kase), notes: [] }, this.today(), f);
-          if (reading.intent === 'council') council = await ai.draftCouncil({ email: this.emailOf(kase), notes: [] }, this.today(), f);
+          if (reading.intent === 'council') council = await ai.draftCouncil({ email: this.emailOf(kase), notes: [] }, this.today(), await this.firmFor(kase, { council: true }));
         } catch (e) {
           note = `The AI could not read this email (${e.code || e.status || 'error'}). `;
         }
@@ -322,7 +328,7 @@ class Office {
       await this.store.addEvent(kase.id, { actor: user, kind: 'guided', detail: `${t} (the AI is off, so the draft was not rewritten)` });
       return { rewritten: false };
     }
-    const out = await ai.redraft({ email: this.emailOf(kase), draft: kase.draft, notes, council: kase.kind === 'licensing' }, this.today(), await this.firmFor(kase));
+    const out = await ai.redraft({ email: this.emailOf(kase), draft: kase.draft, notes, council: kase.kind === 'licensing' }, this.today(), await this.firmFor(kase, { council: kase.kind === 'licensing' }));
     await this.store.updateCase(kase.id, { guidance: notes, draft: out.reply, ai_draft: out.reply || '', held_back: out.held_back, approved_at: null, approved_by: null, mailbox_state: '', mailbox_state_at: null, sent_at: null, sent_by: null, sent_state: '' });
     await this.store.addEvent(kase.id, { actor: user, kind: 'guided', detail: t + (out.held_back ? ` (held back: ${out.held_back})` : '') });
     return { rewritten: true, heldBack: out.held_back };

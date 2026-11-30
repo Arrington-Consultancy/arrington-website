@@ -600,3 +600,97 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 /* "Show what I typed" on the sign-in and password pages (29 November 2026). */
 .to-show-row { margin: 0; }
 .to-show-row .to-btn { font-size: 0.9rem; }
+
+/* ---- Adding many staff at once, and the page of new logins (29 November 2026) ---- */
+#add-many { margin-top: 1rem; }
+.to-pdf-form { margin: 0.9rem 0 1.1rem; padding: 0.9rem 1rem; border: 1px dashed var(--line); border-radius: var(--radius); }
+.to-pdf-form input[type="file"] { font: inherit; max-width: 100%; }
+.to-pdf-say:empty { display: none; }
+.to-bulk-problems { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.to-bulk-problems li { margin: 0.25rem 0; overflow-wrap: anywhere; }
+#add-many textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; line-height: 1.5; }
+.to-added-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1rem; }
+.to-pass { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: 0.08em; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0.15rem 0.45rem; white-space: nowrap; }
+@media (max-width: 47.99rem) {
+  .to-table.to-added { min-width: 0; }
+  .to-added thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .to-added, .to-added tbody, .to-added tr, .to-added td { display: block; }
+  .to-added tr { padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .to-table.to-added td { border: 0; padding: 0.2rem 0; display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.2rem 0.7rem; align-items: center; }
+  .to-added td::before { content: attr(data-label); font-size: 0.875rem; font-weight: 700; color: var(--ink-2); }
+  .to-added td > * { justify-self: start; }
+}
+@media print {
+  .to-bar, .to-foot, .to-skip, .to-ribbon, .to-noprint, .to-flash { display: none !important; }
+  body.to { background: #fff; }
+  .to-table-wrap { overflow: visible; border: 0; }
+  .to-added tr { break-inside: avoid; }
+  .to-pass { border: 0; padding: 0; font-size: 1.1rem; }
+}
+
+/* Where staff can sign in from, and the page an operator sees when they are
+   somewhere else (29 November 2026). */
+.to-pill-quiet { background: var(--neutral-bg); color: var(--ink-2); }
+.to-addr-group { border-top: 1px solid var(--line); padding-top: 0.9rem; margin-top: 0.9rem; }
+.to-addr-group h3 { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0 0 0.2rem; }
+.to-addr-group .to-small { margin: 0 0 0.5rem; }
+.to-addr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.to-addr-list li { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem 1rem; flex-wrap: wrap; padding: 0.6rem 0.8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.to-addr-list li .to-small { margin: 0; }
+.to-addr-what { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-weight: 600; }
+.to-addr-what code, #addresses code, .to-elsewhere code { overflow-wrap: anywhere; font-size: 0.95em; }
+#addresses h3 { margin-top: 1.4rem; }
+#addresses .to-addr-group h3 { margin-top: 0; }
+.to-elsewhere { max-width: 32rem; }
+.to-elsewhere-facts { margin: 1rem 0; }
+.to-elsewhere-facts div { display: flex; gap: 0.8rem; align-items: baseline; flex-wrap: wrap; }
+.to-elsewhere-facts dt { font-weight: 700; }
+.to-elsewhere-facts dd { margin: 0; font-size: 1.15rem; font-weight: 700; }
+
+/* Forgotten passwords: the link on sign in, the manager's list on Today and
+   the page a new password is shown on (29 November 2026). */
+.to-forgot { margin: 1rem 0 0.4rem; }
+.to-forgot a { font-weight: 700; }
+.to-askbar { margin-bottom: 1rem; }
+.to-asks { border-color: var(--warn); }
+.to-ask-list { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.to-ask-list li { display: grid; gap: 0.35rem; padding: 0.8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.to-ask-list li .to-small { margin: 0; }
+.to-ask-who { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.to-ask-acts { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.3rem; }
+.to-ask-list code, .to-given code { overflow-wrap: anywhere; }
+.to-given { margin: 1rem 0; display: grid; gap: 0.5rem; }
+.to-given div { display: flex; gap: 0.8rem; align-items: baseline; flex-wrap: wrap; }
+.to-given dt { min-width: 9rem; font-weight: 700; }
+.to-given dd { margin: 0; }
+.to-given .to-pass { font-size: 1.3rem; }
+
+/* The council record: notes of meetings, minutes and calls (30 November 2026). */
+.to-record { list-style: none; margin: 0.8rem 0 1.2rem; padding: 0; display: grid; gap: 0.5rem; }
+.to-record li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.to-record summary { cursor: pointer; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.to-record summary time { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.to-record-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.7rem 0 0.4rem; }
+
+/* Cars coming up for MOT and plate, on the Council page (30 November 2026).
+   One slim row a car: Tom found cards far too big. */
+.to-fleet-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
+.to-fleet-car { display: grid; grid-template-columns: 11.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.3fr); gap: 0.2rem 0.9rem; align-items: baseline; padding: 0.3rem 0.7rem; background: var(--paper); border: 1px solid var(--line); border-left-width: 5px; border-radius: 6px; font-size: 0.92rem; }
+.to-car-bad { border-color: var(--bad); background: var(--bad-bg); }
+.to-car-warn { border-color: #C99700; background: var(--warn-bg); }
+.to-car-soon { border-left-color: var(--teal); }
+.to-fleet-head { display: flex; align-items: baseline; gap: 0.5rem; }
+.to-fleet-head strong { font-size: 1rem; }
+.to-fleet-head .to-pill { font-size: 0.875rem; padding: 0.05rem 0.45rem; }
+.to-fleet-car > .to-small { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.to-fleet-line { display: flex; gap: 0.4rem; align-items: baseline; flex-wrap: wrap; }
+.to-fleet-line > span:first-child { font-weight: 700; color: var(--ink-2); }
+.to-fleet-line.is-bad strong { color: var(--bad); }
+.to-fleet-line.is-warn strong { color: var(--warn); }
+@media (max-width: 47.99rem) {
+  .to-fleet-car { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .to-fleet-car > .to-small { text-align: right; }
+  .to-fleet-head { flex-wrap: nowrap; white-space: nowrap; }
+  .to-fleet-line { flex-wrap: nowrap; white-space: nowrap; font-size: 0.875rem; }
+  .to-fleet-line .to-small { display: none; }
+}

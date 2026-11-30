@@ -27,6 +27,11 @@ const { Store, ROLES } = require('./lib/store');
 const { Office, canApprove, canReassign, canSee, scopeFor, caseScope, canSwitchPortal, portalFor, seesEveryCompany, seesCouncil, needsManager, atLeast, label, brandName } = require('./lib/cases');
 const ai = require('./lib/ai');
 const visits = require('./lib/visits');
+const addresses = require('./lib/addresses');
+const passwordHelp = require('./lib/passwordHelp');
+const councilRecord = require('./lib/councilRecord');
+const fleetLib = require('./lib/fleet');
+const bulkUsersLib = require('./lib/bulkUsers');
 const { CHANNELS, isLogged } = require('./lib/channels');
 const notify = require('./lib/notify');
 const alerts = require('./lib/alerts');
@@ -46,7 +51,7 @@ function assetVersion(rel) {
   try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'public', rel))).digest('hex').slice(0, 10); } catch { return 'dev'; }
 }
 
-function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, '') }) {
+function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, ''), fleetSource = fleetLib.sourceOf(process.env), devicesOn = String(process.env.ABACUS_OFFICE_DEVICES || '').trim() === 'on' }) {
   if (!sessionSecret || sessionSecret.length < 16) throw new Error('SESSION_SECRET must be set (16 characters or more)');
   const store = new Store(pool);
   if (!dispatch) dispatch = createDispatch({ store, env: dispatchEnv, fetch: fetchImpl, prefix: String(firm.short || 'AB').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'AB' });
@@ -161,6 +166,9 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.get(['/favicon.ico', '/favicon-32.png'], icon('favicon-32.png', 'image/png'));
   app.get(['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], icon('apple-touch-icon.png', 'image/png'));
 
+  // The one form that carries a file: a staff list as a PDF, sent by the
+  // page as text. Everything else keeps the small limit.
+  app.use('/users/bulk/read', express.urlencoded({ extended: false, limit: '6mb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(cookieParser());
   app.use(session({
@@ -208,6 +216,125 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       res.locals.defaultBrand = req.portal || firm.mailboxBrand || '';
       if (req.session.flash) { res.locals.flash = req.session.flash; delete req.session.flash; }
       res.locals.counts = req.user ? await store.counts(caseScope(req.user, req.portal)) : null;
+      // Forgotten passwords this person can deal with (lib/passwordHelp.js):
+      // a line under the menu on every page, and the list on Today.
+      req.passwordAsks = req.user && atLeast(req.user, 'manager') ? passwordHelp.forHelper(req.user, await store.openPasswordRequests()) : [];
+      // Where each was asked from, against the company's listed addresses,
+      // as one more thing for the manager to weigh.
+      if (req.passwordAsks.length) {
+        const list = await listedAddresses();
+        req.passwordAsks.forEach((r) => {
+          const w = addresses.check({ user: { role: r.role, brand: r.brand }, address: r.asked_from, list, brands: firm.brands || [] });
+          r.fromNote = r.asked_from && w.locked ? (w.allowed ? 'an office address on the list' : 'not an office address on the list') : '';
+        });
+      }
+      res.locals.passwordAsks = req.passwordAsks;
+      // Computers waiting to be approved that this person can deal with:
+      // the same people who could give that person a password.
+      req.deviceAsks = devicesOn && req.user && atLeast(req.user, 'manager') ? passwordHelp.forHelper(req.user, await store.pendingDevices()) : [];
+      res.locals.deviceAsks = req.deviceAsks;
+      next();
+    } catch (e) { next(e); }
+  });
+
+  // Where staff can use the office from (lib/addresses.js; Tom, 29 November
+  // 2026). The visitor's own address is the X-Real-IP header, which
+  // Railway's edge sets on every request. req.ip is no use here: it is the
+  // edge's own address, the same for everybody who comes through it (read
+  // from the live log on 29 November 2026).
+  const addressOf = (req) => String(req.get('x-real-ip') || '').trim() || String(req.ip || '');
+  let addressCache = { at: 0, rows: [] };
+  const listedAddresses = async () => {
+    if (Date.now() - addressCache.at > 15000) addressCache = { at: Date.now(), rows: await store.allowedAddresses() };
+    return addressCache.rows;
+  };
+  const forgetAddresses = () => { addressCache = { at: 0, rows: [] }; };
+  // Approved devices (Tom, 30 November 2026: approved devices as well as a
+  // fixed address where an office has one). A browser carries a random
+  // token in a cookie nothing on the page can read; the office keeps only
+  // its SHA-256. The cookie is set when someone asks for a computer to be
+  // approved, or when the owner approves the one they are sitting at.
+  // UNFINISHED (30 November 2026): the screens and tests are not written,
+  // so every device route answers Not found and no device counts unless the
+  // server says ABACUS_OFFICE_DEVICES=on. It is set nowhere.
+  const devicesOff = (req, res, next) => (devicesOn ? next() : res.status(404).type('text/plain').send('Not found'));
+  const DEVICE_COOKIE = 'abacus.device';
+  const deviceToken = (req) => { const t = String((req.cookies && req.cookies[DEVICE_COOKIE]) || ''); return /^[0-9a-f]{64}$/.test(t) ? t : ''; };
+  const hashOf = (token) => (token ? crypto.createHash('sha256').update(token).digest('hex') : '');
+  const deviceHashOf = (req) => hashOf(deviceToken(req));
+  // The token this browser carries, making one if it has none.
+  const ensureDevice = (req, res) => {
+    let token = deviceToken(req);
+    if (!token) {
+      token = crypto.randomBytes(32).toString('hex');
+      res.cookie(DEVICE_COOKIE, token, { httpOnly: true, secure: production, sameSite: 'lax', path: '/', maxAge: 400 * 24 * 60 * 60 * 1000 });
+      req.cookies = { ...(req.cookies || {}), [DEVICE_COOKIE]: token };
+    }
+    return hashOf(token);
+  };
+  const agentOf = (req) => {
+    const ua = String(req.get('user-agent') || '');
+    const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'A browser';
+    const on = /iPhone/.test(ua) ? 'an iPhone' : /iPad/.test(ua) ? 'an iPad' : /Android/.test(ua) ? 'an Android phone or tablet' : /Windows/.test(ua) ? 'a Windows computer' : /Macintosh/.test(ua) ? 'a Mac' : /Linux/.test(ua) ? 'a Linux computer' : 'a device the office could not name';
+    return `${browser} on ${on}`;
+  };
+  let deviceCache = { at: 0, rows: [] };
+  const approvedDevices = async () => {
+    if (Date.now() - deviceCache.at > 15000) deviceCache = { at: Date.now(), rows: await store.approvedDevices() };
+    return deviceCache.rows;
+  };
+  const forgetDevices = () => { deviceCache = { at: 0, rows: [] }; };
+  const seenAt = new Map();
+  const sawDevice = (id) => {
+    if (!id || Date.now() - (seenAt.get(id) || 0) < 10 * 60 * 1000) return;
+    if (seenAt.size > 5000) seenAt.clear();
+    seenAt.set(id, Date.now());
+    store.touchDevice(id).catch(() => {});
+  };
+  // What a list page compares to know something changed. For a manager it
+  // also moves when someone asks for a password, so Today refreshes.
+  const stampFor = async (req, scope) => {
+    const stamp = await store.liveStamp(scope);
+    return atLeast(req.user, 'manager') ? `${stamp}|${await store.passwordStamp()}|${await store.deviceStamp()}` : stamp;
+  };
+  const whereIs = async (user, req) => {
+    const where = addresses.check({ user, address: addressOf(req), list: await listedAddresses(), brands: firm.brands || [], devices: devicesOn ? await approvedDevices() : [], deviceHash: devicesOn ? deviceHashOf(req) : '' });
+    if (where.allowed && where.deviceId) sawDevice(where.deviceId);
+    return where;
+  };
+  // Turned away: a page that says so and shows the address they are at, so
+  // it can be read out to the owner. Recorded in Activity, at most once in
+  // half an hour for one person at one address.
+  const turnedAwayAt = new Map();
+  const turnAway = async (req, res, user, where, more = {}) => {
+    const key = `${user.id}|${where.key}`;
+    if (Date.now() - (turnedAwayAt.get(key) || 0) > 30 * 60 * 1000) {
+      if (turnedAwayAt.size > 2000) turnedAwayAt.clear();
+      turnedAwayAt.set(key, Date.now());
+      const list = where.company ? `${brandName(firm, where.company)}'s list` : 'the list';
+      console.log(`Abacus office addresses: ${user.username} turned away at ${where.key || 'an address that could not be read'}, not on ${list}`);
+      store.addEvent(null, { actor: null, kind: 'address_refused', detail: `${user.display_name || user.username} (${user.username}) was turned away at ${where.key || 'an address that could not be read'}, which is not on ${list}` }).catch(() => {});
+    }
+    if (/\.json$/.test(req.path)) return res.status(403).json({ error: 'not from here' });
+    const signedIn = Boolean(req.user);
+    // Somebody who gave the right password may ask for this computer to be
+    // approved. Signed out, that is remembered on this browser's session for
+    // a quarter of an hour and nothing else is.
+    if (!signedIn && req.session) req.session.deviceAsk = { userId: user.id, at: Date.now() };
+    const token = deviceHashOf(req);
+    const waiting = more.waiting !== undefined ? more.waiting : Boolean(token && await store.devicePending(user.id, token));
+    res.locals.user = null; res.locals.counts = null; res.locals.canSwitchPortal = false; res.locals.passwordAsks = []; res.locals.deviceAsks = [];
+    res.status(more.status || 403).render('elsewhere', { title: 'Not from here', section: 'login', who: user, where, signedIn, waiting, justAsked: Boolean(more.justAsked), companyName: where.company ? brandName(firm, where.company) : firm.name });
+  };
+  const addressLog = String(process.env.ABACUS_OFFICE_ADDRESS_LOG || '').trim() === 'true';
+  app.use(async (req, res, next) => {
+    try {
+      // Support only, off unless set: what the office is told about where a
+      // sign-in page was asked for from.
+      if (addressLog && req.method === 'GET' && req.path === '/login') console.log(`Abacus office address check: real-ip="${String(req.get('x-real-ip') || '').slice(0, 80)}" forwarded="${String(req.get('x-forwarded-for') || '').slice(0, 160)}" ip="${req.ip}" probe="${String(req.query.probe || '').slice(0, 40)}"`);
+      if (!req.user || (req.method === 'POST' && (req.path === '/logout' || req.path === '/device/ask'))) return next();
+      const where = await whereIs(req.user, req);
+      if (where.locked && !where.allowed) return turnAway(req, res, req.user, where);
       next();
     } catch (e) { next(e); }
   });
@@ -241,7 +368,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, max: 10, standardHeaders: true, legacyHeaders: false, skipSuccessfulRequests: true,
     keyGenerator: (req) => `${ipOf(req)}|${String((req.body && req.body.username) || '').trim().toLowerCase().slice(0, 80)}`,
-    handler: (req, res) => res.status(429).render('login', { title: 'Sign in', section: 'login', error: 'Too many wrong tries for that username. Wait 15 minutes, or ask the owner to reset the password.', next: safeNext(req.body && req.body.next) })
+    handler: (req, res) => res.status(429).render('login', { title: 'Sign in', section: 'login', error: 'Too many wrong tries for that username. Wait 15 minutes, or press Forgotten your password and a manager will be told.', next: safeNext(req.body && req.body.next) })
   });
   // A wide ceiling on one address, against a machine trying many names.
   const loginFlood = rateLimit({ windowMs: 15 * 60 * 1000, max: 300, standardHeaders: true, legacyHeaders: false, skipSuccessfulRequests: true, keyGenerator: (req) => ipOf(req) });
@@ -257,6 +384,10 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       const user = await store.userByName(username);
       const ok = user && user.active ? await bcrypt.compare(password, user.password_hash) : (await bcrypt.compare(password, DUMMY_HASH), false);
       if (!ok) return res.status(401).render('login', { title: 'Sign in', section: 'login', error: 'That username and password do not match.', next: safeNext(req.body.next) });
+      // An operator held to their company's addresses is told so here, with
+      // the right password and nothing else: no session, no visit.
+      const where = await whereIs(user, req);
+      if (where.locked && !where.allowed) return turnAway(req, res, user, where);
       // The visit opens before the redirect, so the first page after it
       // lands on this visit rather than racing it.
       console.log(`Abacus office: ${user.username} signed in`);
@@ -266,6 +397,8 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
         if (err) return next(err);
         req.session.userId = user.id;
         store.touchLogin(user.id).catch(() => {});
+        // They remembered it after all: nothing for a manager to do.
+        store.closePasswordRequests(user.id, 'signed_in').catch(() => {});
         // Save before redirecting. express-session writes a redirect's
         // headers before its save finishes, and a fast browser then asks
         // for the next page before the login exists in the store.
@@ -279,6 +412,67 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   app.post('/logout', async (req, res) => {
     if (req.user) await store.endVisit(req.user, 'signed out').then(logVisits).catch((e) => console.error('Abacus office: visit not recorded', e.message));
     req.session.destroy(() => res.redirect('/login'));
+  });
+
+  // Forgotten your password (lib/passwordHelp.js). The page takes a
+  // username and tells a manager. It says the same thing whether or not the
+  // username is one of ours, changes no password, and sends the person
+  // nothing: a manager gives the new one in person or by phone.
+  const forgotLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, max: 10, standardHeaders: true, legacyHeaders: false,
+    keyGenerator: (req) => (typeof rateLimit.ipKeyGenerator === 'function' ? rateLimit.ipKeyGenerator(addressOf(req)) : addressOf(req)),
+    handler: (req, res) => res.status(429).render('forgot', { title: 'Forgotten your password', section: 'login', asked: false, error: 'That is a lot of requests from one place. Wait an hour, or speak to a manager.' })
+  });
+  app.get('/forgot', (req, res) => {
+    if (req.user) return res.redirect('/');
+    res.render('forgot', { title: 'Forgotten your password', section: 'login', asked: false, error: null });
+  });
+  app.post('/forgot', forgotLimiter, async (req, res, next) => {
+    try {
+      const username = String(req.body.username || '').trim().toLowerCase().slice(0, 80);
+      if (!username) return res.status(400).render('forgot', { title: 'Forgotten your password', section: 'login', asked: false, error: 'Type your username.' });
+      const user = await store.userByName(username);
+      if (user && user.active && user.role !== 'owner') {
+        const from = addresses.keyOf(addressOf(req));
+        const row = await store.askForPassword(user.id, from);
+        if (row) {
+          const name = user.display_name || user.username;
+          console.log(`Abacus office: ${user.username} asked for a new password from ${from || 'an address that could not be read'}`);
+          await store.addEvent(null, { actor: null, kind: 'password_asked', detail: `${name} (${user.username}) has forgotten their password and asked for a manager${from ? `, from ${from}` : ''}` });
+          // An operator's goes to their company's manager address when alert
+          // email is set up. A manager's is the owner's, on screen.
+          if (user.role === 'operator') alerts.sendPasswordAsk({ name, username: user.username, brand: user.brand || firm.mailboxBrand || '', baseUrl, firmName: firm.name }, alertsEnv).catch((e) => console.error('Abacus office: the manager was not emailed about a forgotten password:', e.message));
+        }
+      }
+      res.render('forgot', { title: 'Forgotten your password', section: 'login', asked: true, error: null });
+    } catch (e) { next(e); }
+  });
+
+  // "Ask for this computer to be approved", from the turned-away page. Only
+  // for somebody who has just given the right password (or is signed in)
+  // and is being turned away. It lets nobody in: a manager or the owner
+  // sees the request on Today and decides.
+  const deviceAskLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000, max: 10, standardHeaders: true, legacyHeaders: false,
+    keyGenerator: (req) => (typeof rateLimit.ipKeyGenerator === 'function' ? rateLimit.ipKeyGenerator(addressOf(req)) : addressOf(req)),
+    handler: (req, res) => res.status(429).render('login', { title: 'Sign in', section: 'login', error: 'That is a lot of requests from one place. Wait an hour, or speak to a manager.', next: '/' })
+  });
+  app.post('/device/ask', devicesOff, deviceAskLimiter, async (req, res, next) => {
+    try {
+      const kept = req.session && req.session.deviceAsk;
+      const user = req.user || (kept && Date.now() - kept.at < 15 * 60 * 1000 ? await store.userById(kept.userId) : null);
+      if (!user || !user.active) return res.redirect('/login');
+      const where = await whereIs(user, req);
+      if (!where.locked || where.allowed) return res.redirect('/');
+      const tokenHash = ensureDevice(req, res);
+      const row = await store.askDevice({ userId: user.id, tokenHash, label: req.body.label, agent: agentOf(req), from: where.key });
+      if (row) {
+        const name = user.display_name || user.username;
+        console.log(`Abacus office devices: ${user.username} asked for ${row.agent} to be approved, at ${where.key || 'an address that could not be read'}`);
+        await store.addEvent(null, { actor: null, kind: 'device_asked', detail: `${name} (${user.username}) asked for ${row.agent}${row.label ? ` (${row.label})` : ''} to be approved${where.key ? `, at ${where.key}` : ''}` });
+      }
+      await turnAway(req, res, user, where, { waiting: true, justAsked: true, status: 200 });
+    } catch (e) { next(e); }
   });
 
   const requireUser = (req, res, next) => {
@@ -309,6 +503,72 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     next(e);
   });
   app.use(requireUser);
+
+  // A manager deals with a forgotten password: gives a new one-off password,
+  // shown once on the page this returns and kept nowhere else, or sets the
+  // request aside. The first person to press has it; a second is told so.
+  const askFor = (req) => (req.passwordAsks || []).find((r) => r.id === Number(req.params.id));
+  app.post('/password-help/:id/give', requireRole('manager'), wrap(async (req, res) => {
+    const ask = askFor(req);
+    if (!ask) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
+    const claimed = await store.claimPasswordRequest(ask.id, 'reset', req.user);
+    if (!claimed) { flash(req, 'warn', 'Somebody else has just dealt with that request.'); return res.redirect('/'); }
+    const password = bulkUsersLib.temporaryPassword();
+    try { await store.setPassword(ask.user_id, password, true); } catch (e) { await store.reopenPasswordRequest(ask.id); throw e; }
+    await store.addEvent(null, { actor: req.user, kind: 'user_password_reset', detail: `${ask.username}, after they said they had forgotten it` });
+    console.log(`Abacus office: ${req.user.username} gave ${ask.username} a new one-off password`);
+    res.locals.passwordAsks = (req.passwordAsks || []).filter((r) => r.id !== ask.id);
+    res.render('password-given', { title: 'New password', section: 'today', person: ask, password, signInAt: baseUrl || `${req.protocol}://${req.get('host')}` });
+  }));
+  app.post('/password-help/:id/dismiss', requireRole('manager'), wrap(async (req, res) => {
+    const ask = askFor(req);
+    const claimed = ask ? await store.claimPasswordRequest(ask.id, 'dismissed', req.user) : null;
+    if (!claimed) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
+    await store.addEvent(null, { actor: req.user, kind: 'password_ask_dismissed', detail: `${ask.username}: request for a new password set aside, nothing changed` });
+    flash(req, 'ok', `Set aside. ${ask.display_name || ask.username}'s password has not been changed.`);
+    res.redirect('/');
+  }));
+
+  // A manager or the owner deals with a computer waiting to be approved:
+  // for the office (any held person of that company may use it), for that
+  // one person, or not at all. The first to press has it.
+  const deviceAskFor = (req) => (req.deviceAsks || []).find((r) => r.id === Number(req.params.id));
+  app.post('/device-help/:id/approve', devicesOff, requireRole('manager'), wrap(async (req, res) => {
+    const ask = deviceAskFor(req);
+    if (!ask) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
+    const kind = req.body.kind === 'office' ? 'office' : req.body.kind === 'person' ? 'person' : '';
+    if (!kind) { flash(req, 'warn', 'Choose whether it is an office computer or their own device. Nothing was approved.'); return res.redirect('/#device-help'); }
+    const all = firm.brands || [];
+    const many = all.length > 1;
+    let brand = '';
+    if (kind === 'office') {
+      // A person of one company: that company's office. Somebody who sees
+      // every company: the approver says which, and a manager set to one
+      // company can only say their own.
+      brand = many ? (ask.brand && all.some((b) => b.id === ask.brand) ? ask.brand : String(req.body.brand || '')) : ((all[0] || {}).id || '');
+      if (many && !all.some((b) => b.id === brand)) { flash(req, 'warn', 'Choose which company that office computer belongs to. Nothing was approved.'); return res.redirect('/#device-help'); }
+      if (many && req.user.role !== 'owner' && req.user.brand && req.user.brand !== brand) { flash(req, 'warn', 'You can only approve an office computer for your own company. Nothing was approved.'); return res.redirect('/#device-help'); }
+    }
+    const label = String(req.body.label || '').trim().slice(0, 80);
+    const done = await store.decideDevice(ask.id, { approve: true, kind, brand, label: label || null, actor: req.user });
+    if (!done) { flash(req, 'warn', 'Somebody else has just dealt with that request.'); return res.redirect('/'); }
+    forgetDevices();
+    const name = ask.display_name || ask.username;
+    const what = kind === 'office' ? `as an office computer for ${brandName(firm, brand) || firm.name}` : `for ${name} only`;
+    await store.addEvent(null, { actor: req.user, kind: 'device_approved', detail: `${done.agent}${done.label ? ` (${done.label})` : ''}, asked for by ${name} (${ask.username}), approved ${what}` });
+    console.log(`Abacus office devices: ${req.user.username} approved device ${done.id} ${what}`);
+    flash(req, 'ok', `Approved ${what}. ${name} can sign in on it now.`);
+    res.redirect('/');
+  }));
+  app.post('/device-help/:id/refuse', devicesOff, requireRole('manager'), wrap(async (req, res) => {
+    const ask = deviceAskFor(req);
+    if (!ask) { flash(req, 'warn', 'That request has already been dealt with.'); return res.redirect('/'); }
+    const done = await store.decideDevice(ask.id, { approve: false, actor: req.user });
+    if (!done) { flash(req, 'warn', 'Somebody else has just dealt with that request.'); return res.redirect('/'); }
+    await store.addEvent(null, { actor: req.user, kind: 'device_refused', detail: `${done.agent}${done.label ? ` (${done.label})` : ''}, asked for by ${ask.display_name || ask.username} (${ask.username}), not approved` });
+    flash(req, 'ok', 'Not approved. Nothing changed.');
+    res.redirect('/');
+  }));
 
   // Switch portal from the bar's company menu. Only for someone who sees
   // every company; an operator of one company has no menu and this changes
@@ -368,7 +628,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // the case count plus the latest change, scoped to what this user sees.
   app.get('/live.json', wrap(async (req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.json({ stamp: await store.liveStamp(caseScope(req.user, req.portal)), checkedAt: lastSync, syncing: syncing });
+    res.json({ stamp: await stampFor(req, caseScope(req.user, req.portal)), checkedAt: lastSync, syncing: syncing });
   }));
 
   app.get('/', wrap(async (req, res) => {
@@ -379,7 +639,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       store.listCases({ ownerId: req.user.id, open: true, brand: scope, limit: 20 }),
       store.listCases({ open: true, brand: scope, limit: 50 }),
       store.recentEvents(12, scope),
-      store.liveStamp(scope),
+      stampFor(req, scope),
       store.listCases({ unsent: true, brand: scope, limit: 20 })
     ]);
     const showPassedUp = atLeast(req.user, 'manager') ? passedUp : [];
@@ -401,7 +661,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     // status, rather than only the open ones.
     const q = String(req.query.q || '').replace(/\s+/g, ' ').trim().slice(0, 100);
     const cases = q ? await store.searchCases(q, scope, 100) : await store.listCases({ ...filter, brand: scope, limit: 200 });
-    res.render('inbox', { title: q ? `Search: ${q}` : 'Inbox', section: 'inbox', cases, show: q ? '' : show, q, liveStamp: await store.liveStamp(scope), lastSync });
+    res.render('inbox', { title: q ? `Search: ${q}` : 'Inbox', section: 'inbox', cases, show: q ? '' : show, q, liveStamp: await stampFor(req, scope), lastSync });
   }));
   app.post('/inbox/sync', wrap(async (req, res) => {
     await room.ready();
@@ -427,7 +687,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     cases.sort((a, b) => (order[a.seriousness] - order[b.seriousness]) || (new Date(a.received_at) - new Date(b.received_at)));
     const logDraft = req.session.logDraft || null;
     if (logDraft) delete req.session.logDraft;
-    res.render('complaints', { title: 'Complaints', section: 'complaints', logDraft, cases, showAll: req.query.show === 'all', liveStamp: await store.liveStamp(scope), lastSync, nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), channels: CHANNELS, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), logId: require('crypto').randomUUID() });
+    res.render('complaints', { title: 'Complaints', section: 'complaints', logDraft, cases, showAll: req.query.show === 'all', liveStamp: await stampFor(req, scope), lastSync, nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), channels: CHANNELS, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), logId: require('crypto').randomUUID() });
   }));
   // A complaint that came in another way: a Google review, a Facebook
   // comment, a phone call (Tom, 10 November 2026). Staff type or paste it
@@ -460,7 +720,15 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const due = (c) => (c.council && c.council.deadline) || '9999-12-31';
     cases.sort((a, b) => due(a).localeCompare(due(b)) || (new Date(a.received_at) - new Date(b.received_at)));
     const drafts = await store.compositions({ council: true, brand: req.portal || undefined });
-    res.render('council', { title: 'Council', section: 'council', cases, showAll, liveStamp: await store.liveStamp(scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
+    const record = await store.councilNotes(scopeFor(req.user) || req.portal || undefined);
+    const noteDraft = req.session.councilNoteDraft || null; delete req.session.councilNoteDraft;
+    // Cars coming up for MOT and plate (lib/fleet.js). Example cars only
+    // where the server says so; otherwise there is no list.
+    // The fleet is the whole group's (Tom, 30 November 2026: "cars for the
+    // whole company ... only for the managers and owners to see"), so every
+    // manager and owner sees every car, whichever company they are set to.
+    const fleet = fleetSource === 'example' ? fleetLib.comingUp(fleetLib.exampleFleet(office.today(), firm.brands || []), office.today()) : null;
+    res.render('council', { fleet, fleetExample: fleetSource === 'example', record, noteDraft, noteKinds: councilRecord.KINDS, noteMax: councilRecord.MAX_BODY, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), title: 'Council', section: 'council', cases, showAll, liveStamp: await stampFor(req, scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
   }));
 
   const loadCase = wrap(async (req, res, next) => {
@@ -662,9 +930,12 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     res.send(`\ufeff${lines.join('\r\n')}\r\n`);
   }));
 
-  app.get('/users', requireRole('owner'), wrap(async (req, res) => {
-    res.render('users', { title: 'Users', section: 'users', users: await store.users(), roles: ROLES, brands: firm.brands || [], error: null });
-  }));
+  const bulkUsers = require('./lib/bulkUsers');
+  const usersPage = async (req, res, { status = 200, error = null, bulk = {} } = {}) => res.status(status).render('users', {
+    title: 'Users', section: 'users', users: await store.users(), roles: ROLES, brands: firm.brands || [], error,
+    bulk: { text: '', problems: [], note: '', fromPdf: false, ...bulk }, batchId: crypto.randomUUID(), maxPeople: bulkUsers.MAX_PEOPLE
+  });
+  app.get('/users', requireRole('owner'), wrap(async (req, res) => usersPage(req, res)));
   app.post('/users', requireRole('owner'), wrap(async (req, res) => {
     try {
       const brand = req.body.role !== 'owner' && (firm.brands || []).some((b) => b.id === String(req.body.brand || '')) ? String(req.body.brand) : '';
@@ -673,8 +944,54 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       flash(req, 'ok', `${String(req.body.username).trim()} added. They will be asked to choose their own password when they first sign in.`);
       res.redirect('/users');
     } catch (e) {
-      res.status(400).render('users', { title: 'Users', section: 'users', users: await store.users(), roles: ROLES, brands: firm.brands || [], error: e.code === '23505' ? 'That username is taken.' : e.message });
+      await usersPage(req, res, { status: 400, error: e.code === '23505' ? 'That username is taken.' : e.message });
     }
+  }));
+
+  // Many members of staff at once (Tom, 29 November 2026). Two steps, and
+  // only the second adds anyone. Reading a PDF puts its names and roles in
+  // the box for the owner to check; "Add everyone on the list" makes the
+  // logins, each with a one-off password shown on the next page and never
+  // again. Each person chooses their own at first sign in.
+  app.post('/users/bulk/read', requireRole('owner'), wrap(async (req, res) => {
+    const kept = String(req.body.people || '').slice(0, 20000);
+    const back = (error) => usersPage(req, res, { status: 400, bulk: { text: kept, problems: [{ line: 0, text: '', what: error }] } });
+    if (!aiOn()) return back('The AI is switched off, so the office cannot read a PDF. Copy the list out of the PDF and paste it into the box.');
+    const data = String(req.body.pdf || '').replace(/^data:application\/pdf;base64,/, '').replace(/\s+/g, '');
+    if (!data) return back('Choose the PDF first, then press Read the PDF.');
+    if (!/^[A-Za-z0-9+/]+=*$/.test(data)) return back('That file could not be read. Choose a PDF.');
+    const bytes = Buffer.from(data, 'base64');
+    if (bytes.length > 3 * 1024 * 1024) return back('That PDF is bigger than 3MB. Paste the list into the box instead.');
+    if (bytes.subarray(0, 5).toString('latin1') !== '%PDF-') return back('That file is not a PDF. Choose a PDF, or paste the list into the box.');
+    let read;
+    try { read = await ai.readStaffList({ pdfBase64: bytes.toString('base64') }); }
+    catch (e) {
+      console.error('Abacus office: staff list PDF could not be read:', e.message);
+      return back('The AI could not read that PDF. Try again, or copy the list out of the PDF and paste it into the box.');
+    }
+    if (!read.people.length) return back('No names were found in that PDF. If it is a scan or a photo, type the list into the box instead.');
+    await store.addEvent(null, { actor: req.user, kind: 'users_list_read', detail: `${read.people.length} name${read.people.length === 1 ? '' : 's'} read from a PDF staff list. Nobody added yet.` });
+    await usersPage(req, res, { bulk: { text: bulkUsers.asLines(read.people), note: read.note, fromPdf: true, count: read.people.length } });
+  }));
+  app.post('/users/bulk', requireRole('owner'), wrap(async (req, res) => {
+    const text = String(req.body.people || '').slice(0, 20000);
+    const batchId = String(req.body.batch_id || '');
+    if (!/^[0-9a-f-]{36}$/.test(batchId)) return usersPage(req, res, { status: 400, bulk: { text, problems: [{ line: 0, text: '', what: 'This page had been open too long. Press the button again.' }] } });
+    const { people, problems } = bulkUsers.readList(text, { brands: firm.brands || [], existing: await store.users() });
+    if (problems.length) return usersPage(req, res, { status: 400, bulk: { text, problems } });
+    const withPasswords = people.map((p) => ({ ...p, password: bulkUsers.temporaryPassword() }));
+    let made;
+    try { made = await store.createUsers(batchId, withPasswords); }
+    catch (e) {
+      if (e.code !== '23505') throw e;
+      return usersPage(req, res, { status: 400, bulk: { text, problems: [{ line: 0, text: '', what: 'Someone on the list was added by somebody else a moment ago. Nobody on this list was added. Look at the users above, take them off the list and send it again.' }] } });
+    }
+    if (!made) { flash(req, 'warn', 'That list has already been added. The one-off passwords were shown once. Anyone who needs another can be given one with Reset.'); return res.redirect('/users'); }
+    await store.addEvent(null, { actor: req.user, kind: 'users_bulk', detail: `${made.length} ${made.length === 1 ? 'person' : 'people'} added from a list: ${made.map((u) => `${u.username} (${u.role})`).join(', ')}` });
+    res.render('users-added', {
+      title: 'New logins', section: 'users', brands: firm.brands || [],
+      people: withPasswords, signInAt: baseUrl || `${req.protocol}://${req.get('host')}`
+    });
   }));
   app.post('/users/:id', requireRole('owner'), wrap(async (req, res) => {
     const target = await store.userById(Number(req.params.id));
@@ -690,6 +1007,14 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       if (req.body.role === 'owner' && target.brand) await store.setUserBrand(target.id, '');
       await store.addEvent(null, { actor: req.user, kind: 'user_role', detail: `${target.username} is now ${req.body.role}` });
     }
+    else if (action === 'held' && devicesOn) {
+      // Held to the firm's offices, free to sign in anywhere, or the usual
+      // rule for their level. The owner is never held.
+      if (target.role === 'owner') { flash(req, 'warn', 'The owner can always sign in from anywhere.'); return res.redirect('/users'); }
+      const v = req.body.held === 'yes' ? true : req.body.held === 'no' ? false : null;
+      await store.setUserHeld(target.id, v);
+      await store.addEvent(null, { actor: req.user, kind: 'user_held', detail: `${target.username} ${v === true ? 'can now sign in only from the firm\'s offices and approved devices' : v === false ? 'can now sign in from anywhere' : `now follows the usual rule for ${target.role}s`}` });
+    }
     else if (action === 'brand') {
       if (target.role === 'owner') { flash(req, 'warn', 'The owner always sees every company.'); return res.redirect('/users'); }
       const brand = (firm.brands || []).some((b) => b.id === String(req.body.brand || '')) ? String(req.body.brand) : '';
@@ -697,14 +1022,77 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       await store.addEvent(null, { actor: req.user, kind: 'user_brand', detail: `${target.username} now sees ${brand ? `${brandName(firm, brand)} only` : 'every company'}` });
     }
     else if (action === 'reset') {
-      try { await store.setPassword(target.id, String(req.body.password || ''), true); await store.addEvent(null, { actor: req.user, kind: 'user_password_reset', detail: target.username }); flash(req, 'ok', `${target.username} has a temporary password and will choose a new one at sign in.`); }
+      try { await store.setPassword(target.id, String(req.body.password || ''), true); await store.closePasswordRequests(target.id, 'reset', req.user); await store.addEvent(null, { actor: req.user, kind: 'user_password_reset', detail: target.username }); flash(req, 'ok', `${target.username} has a temporary password and will choose a new one at sign in.`); }
       catch (e) { flash(req, 'warn', e.message); }
     }
     res.redirect('/users');
   }));
 
+  // Where staff can sign in from: the owner's list (lib/addresses.js).
+  const addressLocals = async (req) => {
+    if (!atLeast(req.user, 'owner')) return { listed: null };
+    const key = addresses.keyOf(addressOf(req));
+    return { listed: await store.allowedAddresses(), myAddress: { key, isPublic: addresses.isPublic(key) }, held: addresses.heldCounts(await store.users(), firm.brands || []), devices: await store.approvedDevices(), thisDevice: deviceHashOf(req), thisAgent: agentOf(req) };
+  };
+  app.post('/settings/addresses', requireRole('owner'), wrap(async (req, res) => {
+    const back = (tone, message) => { flash(req, tone, message); res.redirect('/settings#addresses'); };
+    const all = firm.brands || [];
+    const many = all.length > 1;
+    const brand = many ? String(req.body.brand || '') : ((all[0] || {}).id || '');
+    if (many && !all.some((b) => b.id === brand)) return back('warn', 'Choose the company this address is for. Nothing was added.');
+    // "The address I am at now" is read from the request itself, never from
+    // the form, so a page cannot be made to add a different one.
+    const parsed = addresses.parseEntry(req.body.here === '1' ? addressOf(req) : req.body.address);
+    if (parsed.error) return back('warn', `${parsed.error} Nothing was added.`);
+    const row = await store.addAllowedAddress({ brand, address: parsed.key, label: req.body.label, actor: req.user });
+    forgetAddresses();
+    const name = brandName(firm, brand);
+    if (!row) return back('warn', `${parsed.key} is already on the list for ${name}.`);
+    await store.addEvent(null, { actor: req.user, kind: 'address_added', detail: `${parsed.key}${row.label ? ` (${row.label})` : ''} added to the addresses ${name} operators can sign in from` });
+    console.log(`Abacus office addresses: ${parsed.key} added for ${name} by ${req.user.username}`);
+    back('ok', `${parsed.key} added. ${name} operators can now use the office only from the addresses on its list.`);
+  }));
+  // The owner approves the computer they are sitting at as an office
+  // computer for one company, with no request needed. This is how a company
+  // with no fixed address is locked for the first time.
+  app.post('/settings/devices', devicesOff, requireRole('owner'), wrap(async (req, res) => {
+    const back = (tone, message) => { flash(req, tone, message); res.redirect('/settings#addresses'); };
+    const all = firm.brands || [];
+    const many = all.length > 1;
+    const brand = many ? String(req.body.brand || '') : ((all[0] || {}).id || '');
+    if (many && !all.some((b) => b.id === brand)) return back('warn', 'Choose the company this computer is for. Nothing was approved.');
+    const row = await store.addOfficeDevice({ tokenHash: ensureDevice(req, res), brand, label: req.body.label, agent: agentOf(req), from: addresses.keyOf(addressOf(req)), actor: req.user });
+    const name = brandName(firm, brand) || firm.name;
+    if (!row) return back('warn', `This computer is already an office computer for ${name}.`);
+    forgetDevices();
+    await store.addEvent(null, { actor: req.user, kind: 'device_approved', detail: `${row.agent}${row.label ? ` (${row.label})` : ''} approved as an office computer for ${name}` });
+    console.log(`Abacus office devices: ${req.user.username} approved the computer they are at (device ${row.id}) for ${name}`);
+    back('ok', `This computer is approved for ${name}. Anyone at ${name} who is held to the firm's offices can now use the office only from its approved computers and listed addresses.`);
+  }));
+  app.post('/settings/devices/:id/remove', devicesOff, requireRole('owner'), wrap(async (req, res) => {
+    const row = await store.removeDevice(Number(req.params.id) || 0, req.user);
+    forgetDevices();
+    if (!row) { flash(req, 'warn', 'That computer had already been removed.'); return res.redirect('/settings#addresses'); }
+    const whose = row.kind === 'office' ? `the office computers of ${brandName(firm, row.brand) || firm.name}` : 'that person\'s own devices';
+    await store.addEvent(null, { actor: req.user, kind: 'device_removed', detail: `${row.agent}${row.label ? ` (${row.label})` : ''} removed from ${whose}` });
+    console.log(`Abacus office devices: ${req.user.username} removed device ${row.id}`);
+    flash(req, 'ok', `Removed. That ${row.kind === 'office' ? 'computer' : 'device'} no longer opens the office for anyone held to the firm's offices.`);
+    res.redirect('/settings#addresses');
+  }));
+  app.post('/settings/addresses/:id/remove', requireRole('owner'), wrap(async (req, res) => {
+    const row = await store.removeAllowedAddress(Number(req.params.id) || 0);
+    forgetAddresses();
+    if (!row) { flash(req, 'warn', 'That address had already been removed.'); return res.redirect('/settings#addresses'); }
+    const name = brandName(firm, row.brand);
+    const left = (await store.allowedAddresses()).filter((a) => a.brand === row.brand).length;
+    await store.addEvent(null, { actor: req.user, kind: 'address_removed', detail: `${row.address}${row.label ? ` (${row.label})` : ''} removed from the addresses ${name} operators can sign in from${left ? '' : '; none are left, so they are no longer locked'}` });
+    console.log(`Abacus office addresses: ${row.address} removed for ${name} by ${req.user.username}; ${left} left`);
+    flash(req, 'ok', left ? `${row.address} removed. ${name} operators can still sign in from the ${left === 1 ? 'other address' : `other ${left} addresses`} on its list.` : `${row.address} removed. ${name} has no addresses listed now, so its operators can sign in from anywhere.`);
+    res.redirect('/settings#addresses');
+  }));
+
   app.get('/settings', requireRole('manager'), wrap(async (req, res) => {
-    res.render('settings', { baseUrl: baseUrl || `${req.protocol}://${req.get('host')}`, title: 'Settings', section: 'settings', hours: await store.escalationHours(), nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), prices: await store.fixedPrices(scopeFor(req.user) || req.portal || undefined), tariffBrand: companyChoice(req, req.query.tariff), tariff: await store.tariff(companyChoice(req, req.query.tariff)), fareDefaults: require('./lib/fares').DEFAULT_TARIFF, fareCards: Object.values(require('./lib/fares').FARE_CARDS), fareCard: require('./lib/fares').cardFor(await store.tariff(companyChoice(req, req.query.tariff))), fareLib: require('./lib/fares'), holidaysUntil: require('./lib/fares').HOLIDAYS_KNOWN_UNTIL, replies: (scopeFor(req.user) || req.portal) ? await store.standardRepliesFor(scopeFor(req.user) || req.portal) : await store.standardReplies(), ownBrand: scopeFor(req.user) || '', brands: firm.brands || [], alertStatus: alerts.describeAlertStatus(alertsEnv), mailStatus: mailboxLib.describeMailStatus(mailEnv, mailbox), mailConnect: connectState(), mailAdded: await addedState(), aiStatus: ai.describeAiStatus(), dispatchStatus: require('./lib/dispatch').describeDispatchStatus() });
+    res.render('settings', { baseUrl: baseUrl || `${req.protocol}://${req.get('host')}`, title: 'Settings', section: 'settings', hours: await store.escalationHours(), nudgeHours: await store.complaintNudgeHours(), seriousHours: await store.complaintSeriousHours(), prices: await store.fixedPrices(scopeFor(req.user) || req.portal || undefined), tariffBrand: companyChoice(req, req.query.tariff), tariff: await store.tariff(companyChoice(req, req.query.tariff)), fareDefaults: require('./lib/fares').DEFAULT_TARIFF, fareCards: Object.values(require('./lib/fares').FARE_CARDS), fareCard: require('./lib/fares').cardFor(await store.tariff(companyChoice(req, req.query.tariff))), fareLib: require('./lib/fares'), holidaysUntil: require('./lib/fares').HOLIDAYS_KNOWN_UNTIL, replies: (scopeFor(req.user) || req.portal) ? await store.standardRepliesFor(scopeFor(req.user) || req.portal) : await store.standardReplies(), ownBrand: scopeFor(req.user) || '', brands: firm.brands || [], alertStatus: alerts.describeAlertStatus(alertsEnv), mailStatus: mailboxLib.describeMailStatus(mailEnv, mailbox), mailConnect: connectState(), mailAdded: await addedState(), aiStatus: ai.describeAiStatus(), dispatchStatus: require('./lib/dispatch').describeDispatchStatus(), ...(await addressLocals(req)) });
   }));
   app.post('/settings', requireRole('owner'), wrap(async (req, res) => {
     const n = Number(req.body.escalation_hours);
@@ -795,6 +1183,40 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const result = asked ? fares.fare(tariff, input) : null;
     res.render('fares', { title: 'Fares', section: 'fares', brand, tariff, card: fares.cardFor(tariff), fares, input, result, fixed, vehicles: fares.VEHICLES, money: fares.money, brands: firm.brands || [], ownBrand: scopeFor(req.user) || '' });
   }));
+  // The council record (lib/councilRecord.js): managers and the owner keep
+  // what was said with the council, and the AI is given it whenever it
+  // drafts to the council. A manager set to one company keeps and sees that
+  // company's notes and the shared ones; only someone who sees every
+  // company can add or remove a shared one.
+  app.post('/council/notes', requireRole('manager'), wrap(async (req, res) => {
+    const own = scopeFor(req.user);
+    const brand = own || String(req.body.brand || '');
+    const got = councilRecord.clean({ ...req.body, brand }, { today: office.today(), brands: firm.brands || [] });
+    if (got.error) {
+      req.session.councilNoteDraft = { kind: String(req.body.kind || ''), held_on: String(req.body.held_on || '').slice(0, 10), title: String(req.body.title || '').slice(0, 160), body: String(req.body.body || '').slice(0, councilRecord.MAX_BODY + 2000), brand };
+      flash(req, 'warn', `${got.error} Nothing was added.`);
+      return res.redirect('/council#council-record');
+    }
+    const row = await store.addCouncilNote(got.note, req.user);
+    await store.addEvent(null, { actor: req.user, kind: 'council_note_added', detail: `${councilRecord.KINDS[got.note.kind]} of ${councilRecord.longDate(got.note.held_on)} added to the council record${(firm.brands || []).length > 1 ? ` for ${got.note.brand ? brandName(firm, got.note.brand) : 'every company'}` : ''}: ${got.note.title}` });
+    console.log(`Abacus office council record: note ${row.id} added by ${req.user.username}`);
+    flash(req, 'ok', 'Added to the council record. The AI is given it from now on whenever it drafts to the council.');
+    res.redirect('/council#council-record');
+  }));
+  app.post('/council/notes/:id/remove', requireRole('manager'), wrap(async (req, res) => {
+    const note = await store.councilNote(Number(req.params.id) || 0);
+    const own = scopeFor(req.user);
+    // Another company's note does not exist for a manager set to one company.
+    if (!note || (own && note.brand && note.brand !== own)) return res.status(404).render('missing', { title: 'Not found' });
+    if (own && !note.brand) { flash(req, 'warn', 'That note is for every company, so only someone who sees every company can remove it.'); return res.redirect('/council#council-record'); }
+    const gone = await store.removeCouncilNote(note.id, req.user);
+    if (gone) {
+      await store.addEvent(null, { actor: req.user, kind: 'council_note_removed', detail: `${councilRecord.KINDS[note.kind] || 'Note'} of ${councilRecord.longDate(note.held_on)} removed from the council record: ${note.title}` });
+      flash(req, 'ok', 'Removed from the council record. The AI is no longer given it.');
+    } else flash(req, 'warn', 'That note had already been removed.');
+    res.redirect('/council#council-record');
+  }));
+
   // A council fare card for a company, in place of a simple tariff. Only a
   // card the office holds can be chosen: the figures are never typed in.
   app.post('/settings/tariff/card', requireRole('manager'), wrap(async (req, res) => {
@@ -869,7 +1291,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const row = { brand, kind, relationship, to_name: toName, to_address: toAddress, prompt, quoted, company_name: companyOf(brand) };
     let drafted = null; let note = '';
     if (aiOn()) {
-      try { drafted = await compose.draft(row, office.today(), await office.firmFor({ brand }), { staffName: staffName(req.user) }); } catch (e) {
+      try { drafted = await compose.draft(row, office.today(), await office.firmFor({ brand }, { council }), { staffName: staffName(req.user) }); } catch (e) {
         console.error('Abacus office: Write worker failed', e.message);
         note = 'The AI could not draft it just now, so it is here to write by hand. Try Guide the AI in a minute.';
       }
@@ -912,7 +1334,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const notes = [...(req.draft.guidance || []), text].slice(-6);
     const current = { ...req.draft, ...f, company_name: companyOf(req.draft.brand) };
     let out;
-    try { out = await compose.redraft(current, office.today(), await office.firmFor({ brand: req.draft.brand }), { staffName: req.draft.created_by_name || staffName(req.user), notes }); } catch (e) {
+    try { out = await compose.redraft(current, office.today(), await office.firmFor({ brand: req.draft.brand }, { council: compose.isCouncilKind(req.draft.kind) }), { staffName: req.draft.created_by_name || staffName(req.user), notes }); } catch (e) {
       await store.updateComposition(req.draft.id, f);
       flash(req, 'warn', 'The AI could not redraft it just now. Your edits are saved; try again in a minute.');
       return;
