@@ -1,8 +1,22 @@
 <%- include('partials/top', { title: title }) %>
 <div class="to-login to-elsewhere">
-  <p class="to-eyebrow"><%= firm.name %> office</p>
+  <p class="to-eyebrow"><%= companyName %> office</p>
   <h1>The office does not open from here</h1>
-  <p class="to-note to-note-warn" role="alert"><%= who.display_name || who.username %>, your password is right, but <%= companyName %> staff can only use the office from the firm's own offices.</p>
+  <p class="to-note to-note-warn" role="alert"><%= who.display_name || who.username %>, your password is right, but <%= companyName %> staff can only use the office from the firm's own offices<%= devicesOn && where.byDevice ? ' and approved computers' : '' %>.</p>
+  <% if (devicesOn) { %>
+    <% if (waiting) { %>
+    <p class="to-note to-note-ok" role="status"><strong><%= justAsked ? 'A manager has been told.' : 'This computer is waiting to be approved.' %></strong> Speak to a manager or the owner. Once they approve it, sign in again on this same computer and browser.</p>
+    <% } else { %>
+    <h2 class="to-elsewhere-h">Is this an office computer, or your own?</h2>
+    <p>Ask for it to be approved. A manager or the owner is told and decides. Asking lets nobody in.</p>
+    <form method="post" action="/device/ask" class="to-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label class="to-field"><span>Which computer is this (optional)</span><input name="label" maxlength="80" placeholder="Front desk, or my laptop"></label>
+      <button type="submit" class="to-btn to-btn-primary">Ask for this computer to be approved</button>
+    </form>
+    <p class="to-small">It will show to them as <%= thisAgent %>. The approval is kept in this browser, so a private window, a different browser or clearing your browsing data means asking again.</p>
+    <% } %>
+  <% } %>
   <dl class="to-elsewhere-facts">
     <div><dt>You are at</dt><dd><code><%= where.key || 'an address the office could not read' %></code></dd></div>
   </dl>

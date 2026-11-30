@@ -258,12 +258,13 @@
 <% if (atLeast(user, 'owner') && typeof listed !== 'undefined' && listed) { %>
 <section class="to-panel" id="addresses">
   <h2>Where staff can sign in from</h2>
-  <p>List an office's internet address here and that company's operators can only use the office from it. Managers and the owner can sign in from anywhere. A company with no address listed is not locked.</p>
+  <% if (devicesOn) { %><p>Hold staff to the firm's own offices. A company is locked once it has an approved office computer or a listed internet address, and its held staff can then use the office only from those, or from a device approved for them alone. Operators are held unless you say otherwise on the Users page, managers are not unless you say so there, and the owner can always sign in from anywhere. A company with nothing listed is not locked.</p><% } else { %><p>List an office's internet address here and that company's operators can only use the office from it. Managers and the owner can sign in from anywhere. A company with no address listed is not locked.</p><% } %>
   <p class="to-note to-note-warn">Only add an address the broadband provider has confirmed is fixed (a "static IP"). If it changes, operators there are turned away until the new one is added. Anyone turned away is shown the address they are at, and it is recorded in Activity.</p>
   <% var _groups = manyBrands ? brands : [{ id: (brands[0] || {}).id || '', name: firm.name }]; %>
-  <% _groups.forEach(function (b) { var rows = manyBrands ? listed.filter(function (a) { return a.brand === b.id; }) : listed; var n = manyBrands ? (held.byBrand[b.id] || 0) : held.every; %>
+  <% var _devs = devicesOn && typeof devices !== 'undefined' && devices ? devices : []; %>
+  <% _groups.forEach(function (b) { var rows = manyBrands ? listed.filter(function (a) { return a.brand === b.id; }) : listed; var n = manyBrands ? (held.byBrand[b.id] || 0) : held.every; var offs = _devs.filter(function (d) { return d.kind === 'office' && (!manyBrands || d.brand === b.id); }); var _lock = [rows.length ? rows.length + (rows.length === 1 ? ' address' : ' addresses') : '', offs.length ? offs.length + (offs.length === 1 ? ' computer' : ' computers') : ''].filter(Boolean).join(' and '); %>
   <div class="to-addr-group">
-    <h3><%= b.name %> <span class="to-pill <%= rows.length ? 'to-pill-warn' : 'to-pill-quiet' %>"><%= rows.length ? 'Locked to ' + rows.length + (rows.length === 1 ? ' address' : ' addresses') : 'Not locked' %></span></h3>
+    <h3><%= b.name %> <span class="to-pill <%= _lock ? 'to-pill-warn' : 'to-pill-quiet' %>"><%= _lock ? 'Locked to ' + _lock : 'Not locked' %></span></h3>
     <p class="to-small"><%= n === 1 ? '1 operator is' : n + ' operators are' %> set to <%= manyBrands ? b.name + ' only' : 'this office' %>.</p>
     <% if (rows.length) { %>
     <ul class="to-addr-list">
@@ -276,8 +277,47 @@
       <% }) %>
     </ul>
     <% } %>
+    <% if (offs.length) { %>
+    <ul class="to-addr-list">
+      <% offs.forEach(function (d) { %>
+      <li>
+        <span class="to-addr-what"><span><%= d.label || 'Office computer' %></span> <span class="to-small"><%= d.agent %></span><% if (thisDevice && thisDevice === d.token_hash) { %> <span class="to-pill to-pill-ok">This computer</span><% } %></span>
+        <span class="to-small">Approved by <%= d.decided_by || 'the office' %>, <%= new Date(d.decided_at).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' }) %><%= d.last_seen_at ? '. Last used ' + new Date(d.last_seen_at).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short' }) : '. Not used yet' %></span>
+        <form method="post" action="/settings/devices/<%= d.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Remove this computer from <%= b.name %>?<%= rows.length + offs.length === 1 ? ' It is the only way in listed, so ' + b.name + ' staff will be able to sign in from anywhere.' : '' %>" aria-label="Remove <%= d.label || 'office computer' %> from <%= b.name %>">Remove</button></form>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
   </div>
   <% }) %>
+  <% var _own = _devs.filter(function (d) { return d.kind === 'person'; }); %>
+  <% if (_own.length) { %>
+  <div class="to-addr-group">
+    <h3>People's own devices</h3>
+    <p class="to-small">Each of these opens the office for that one person only.</p>
+    <ul class="to-addr-list">
+      <% _own.forEach(function (d) { %>
+      <li>
+        <span class="to-addr-what"><span><%= d.display_name || d.username || 'Someone no longer here' %></span> <span class="to-small"><%= d.label ? d.label + ', ' : '' %><%= d.agent %></span></span>
+        <span class="to-small">Approved by <%= d.decided_by || 'the office' %>, <%= new Date(d.decided_at).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' }) %><%= d.last_seen_at ? '. Last used ' + new Date(d.last_seen_at).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short' }) : '. Not used yet' %></span>
+        <form method="post" action="/settings/devices/<%= d.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Remove this device? <%= d.display_name || d.username || 'They' %> will have to ask again to use it.">Remove</button></form>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
+  <% } %>
+  <% if (devicesOn) { %>
+  <h3>Approve this computer</h3>
+  <p>For an office with no fixed internet address. Do this on the office computer itself. You are on <%= thisAgent %>. Once a company has an approved computer or a listed address, its held staff can use the office only from those.</p>
+  <form method="post" action="/settings/devices" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="to-field-row">
+      <% if (manyBrands) { %><label class="to-field"><span>Company</span><select name="brand" required><option value="">Choose</option><% brands.forEach(function (b) { %><option value="<%= b.id %>"<% if (b.id === portal) { %> selected<% } %>><%= b.name %></option><% }) %></select></label><% } %>
+      <label class="to-field"><span>What to call it</span><input name="label" maxlength="80" placeholder="Falmouth front desk"></label>
+    </div>
+    <button type="submit" class="to-btn to-btn-primary" data-confirm="Approve this computer as an office computer? Held staff of that company will only be able to use the office from its approved computers and listed addresses.">Approve the computer I am on</button>
+  </form>
+  <% } %>
   <% if (manyBrands && held.every) { %><p class="to-small"><%= held.every === 1 ? '1 operator sees' : held.every + ' operators see' %> every company. Once any company has an address, <%= held.every === 1 ? 'that operator' : 'they' %> must be at an address on one of these lists.</p><% } %>
 
   <h3>Add an address</h3>

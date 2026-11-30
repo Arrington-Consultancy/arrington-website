@@ -39,7 +39,7 @@ test('a long word cannot push a phone sideways, and every Users control has a na
   assert.match(polish, /\.to-case-meta > span \{ min-width: 0; \}/);
   assert.match(polish, /\.to-case-meta > span,[^{]*\{ overflow-wrap: anywhere; \}/);
   const users = read('views/users.ejs');
-  assert.equal((users.match(/data-label="/g) || []).length, 6, 'each cell is labelled for the phone layout');
+  assert.equal((users.match(/data-label="/g) || []).length, 7, 'each cell is labelled for the phone layout, the Signs in from cell included');
   assert.match(users, /aria-label="Level for <%= u.username %>"/);
   assert.match(users, /aria-label="Temporary password for <%= u.username %>"/);
   assert.match(polish, /\.to-users td::before \{ content: attr\(data-label\)/);
