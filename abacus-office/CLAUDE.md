@@ -90,7 +90,7 @@ with company limits, complaints from any channel, Write, Council, fares
 sign-in that asks only for the new password.
 
 **On this worker's branch, not on main (merge `21eae16` = main `b44567d`
-plus `20aa88b`):**
+plus `20aa88b`, then the work of 30 November on top):**
 
 1. Adding many staff at once from a pasted list or a PDF (`a7fa9a0`):
    Users, owner only. `lib/bulkUsers.js` reads the list in plain code and
@@ -109,6 +109,40 @@ plus `20aa88b`):**
    (`views/password-given.ejs`). The owner's own password is reset only
    from Railway by Tom. `test/abacusOfficeForgotPassword.test.js`.
 
+4. The council record (30 November 2026): `lib/councilRecord.js` (pure),
+   table `council_notes`, a "Council record" panel on the Council page,
+   `POST /council/notes` and `/council/notes/:id/remove` (managers and the
+   owner). Notes of meetings, minutes, calls and letters, per company or
+   for every company. The AI is given the record whenever it drafts to the
+   council (`firmFor(kase, { council: true })`, then `forPrompt` in
+   `ai.councilSystem`, `ai.councilRedraftSystem` and the council kinds in
+   `compose.composeSystem`), newest first, 40,000 characters at most, and
+   is told how many older notes did not fit or that there are none. Never
+   given for a customer email. A manager set to one company sees that
+   company's notes and the shared ones. A removed note is kept, marked
+   removed. Notes are typed or pasted; reading a PDF of minutes is not
+   built. `test/abacusOfficeCouncilRecord.test.js` (three planted faults
+   each turned a test red).
+5. Cars coming up for MOT and plate (30 November 2026): `lib/fleet.js`
+   (pure), a slim list at the top of the Council page. A car comes on 28
+   days before its MOT, nearest MOT first, red under 7 days or overdue,
+   yellow under 14. **Example cars only**: ten made-up cars, labelled on
+   the page as examples, shown only where `ABACUS_OFFICE_FLEET=example`
+   (set on the preview, never on live), and never given to the AI. The
+   real dates are to come from iCabbi; nothing reads iCabbi for them yet.
+   `test/abacusOfficeFleet.test.js` (two planted faults watched red).
+6. Approved devices, UNFINISHED (commit `fff1a5f`): Tom's decision that
+   sign in is held by approved devices as well as a fixed address, with
+   who is held set per person. Written: the rule (`addresses.isHeld`,
+   `check` with `devices` and `deviceHash`), the `devices` table,
+   `users.held`, the store, and the routes (`/device/ask`,
+   `/device-help/:id/approve|refuse`, `/settings/devices`, the `held`
+   action on Users). NOT written: every screen (the ask button on the
+   turned-away page, the list on Today, Settings, the Users setting) and
+   its own tests. With no device approved the check behaves as before.
+   Paused on Tom's instruction. A CSS class name to avoid: `.to-fleet-soon`
+   already exists from the Tidewell office; the car list uses `.to-car-*`.
+
 The merge kept both sides in `public/office.css` and
 `test/gatedSuites.test.js`. It does not contain `2836569` and changes no
 root `CLAUDE.md`. Releasing it is a merge of this branch into main, on
@@ -126,6 +160,7 @@ node --test test/abacusOffice*.test.js test/gatedSuites.test.js \
 ```
 
 - 30 November 2026, on merge `21eae16`: 200 tests, 200 pass, 0 fail.
+  With the council record and the car list (`67a0d0f`): 210 of 210.
   (29 November: 183 on main, 198 at `20aa88b`.)
 - The AI is stood in for; no key is used locally.
 - Each fix or feature needs a test that was watched failing without it.
