@@ -287,3 +287,32 @@ ALTER TABLE cases ADD COLUMN IF NOT EXISTS mailbox_address VARCHAR(200) NOT NULL
 ALTER TABLE cases ADD COLUMN IF NOT EXISTS sent_to TEXT NOT NULL DEFAULT '';
 -- Which mailbox an approved Write email was saved in.
 ALTER TABLE compositions ADD COLUMN IF NOT EXISTS mailbox_id INTEGER;
+-- Where staff can use the office from (29 November 2026). The owner lists
+-- each office's internet address against its company; an operator of a
+-- company with any address listed can only use the office from one of
+-- them. An IPv4 address as written, or the first half of an IPv6 address
+-- ("2a02:c7f:1234:5678::/64"). No rows: nobody is locked.
+CREATE TABLE IF NOT EXISTS allowed_addresses (
+  id SERIAL PRIMARY KEY,
+  brand VARCHAR(40) NOT NULL DEFAULT '',
+  address VARCHAR(60) NOT NULL,
+  label VARCHAR(80) NOT NULL DEFAULT '',
+  added_by VARCHAR(120) NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (brand, address)
+);
+-- A forgotten password (29 November 2026). The sign-in page records that a
+-- person asked; a manager gives them a new one. One open request a person
+-- at a time; it closes when a new password is given, when it is set aside,
+-- when the person signs in after all, or after 24 hours. No password is
+-- ever kept here.
+CREATE TABLE IF NOT EXISTS password_requests (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  asked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  asked_from VARCHAR(60) NOT NULL DEFAULT '',
+  done_at TIMESTAMPTZ,
+  done_by VARCHAR(120) NOT NULL DEFAULT '',
+  outcome VARCHAR(20) NOT NULL DEFAULT ''
+);
+CREATE UNIQUE INDEX IF NOT EXISTS password_requests_one_open ON password_requests (user_id) WHERE done_at IS NULL;

@@ -1,0 +1,18 @@
+<%- include('partials/top', { title: title }) %>
+<div class="to-login to-elsewhere">
+  <p class="to-eyebrow"><%= firm.name %> office</p>
+  <h1>The office does not open from here</h1>
+  <p class="to-note to-note-warn" role="alert"><%= who.display_name || who.username %>, your password is right, but <%= companyName %> staff can only use the office from the firm's own offices.</p>
+  <dl class="to-elsewhere-facts">
+    <div><dt>You are at</dt><dd><code><%= where.key || 'an address the office could not read' %></code></dd></div>
+  </dl>
+  <p>If you are in the office, read that address out to the owner or a manager. The office's internet address may have changed, and the owner can add the new one in Settings.</p>
+  <p class="to-small">On an iPhone, iPad or Mac, iCloud Private Relay hides the office's address. So does a VPN. Use an office computer, or turn those off for this site.</p>
+  <% if (signedIn) { %>
+  <form method="post" action="/logout" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit" class="to-btn">Sign out</button>
+  </form>
+  <% } else { %><a class="to-btn" href="/login">Back to sign in</a><% } %>
+</div>
+<%- include('partials/bottom') %>

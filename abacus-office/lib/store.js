@@ -91,6 +91,41 @@ class Store {
     const r = await this.q('INSERT INTO users (username, display_name, password_hash, role, brand, must_change_password) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, username, display_name, role, brand, active', [name, String(displayName || '').trim().slice(0, 120), hash, role, String(brand || '').trim().toLowerCase().slice(0, 40), mustChange]);
     return r.rows[0];
   }
+  // Many members of staff in one go. Everyone is added or nobody is, and a
+  // list is added once: the form's own id is claimed in the same
+  // transaction, so a second send of the same page (a refresh, a double
+  // press) adds nobody and is told so. Returns null when it was a repeat.
+  async createUsers(batchId, people) {
+    const rows = [];
+    // Hashing is the slow part, so it is done before the transaction opens,
+    // four at a time.
+    for (let i = 0; i < people.length; i += 4) {
+      rows.push(...await Promise.all(people.slice(i, i + 4).map(async (p) => {
+        if (!ROLES.includes(p.role)) throw new Error('bad role');
+        if (!/^[a-z0-9][a-z0-9._-]{1,39}$/.test(p.username)) throw new Error('bad username');
+        if (String(p.password || '').length < 10) throw new Error('A password needs at least 10 characters.');
+        return { ...p, hash: await bcrypt.hash(p.password, 12) };
+      })));
+    }
+    const client = await this.pool.connect();
+    try {
+      await client.query('BEGIN');
+      const claim = await client.query('INSERT INTO settings (key, value, updated_at) VALUES ($1, $2, now()) ON CONFLICT (key) DO NOTHING RETURNING key', [`bulk:${batchId}`, String(rows.length)]);
+      if (!claim.rows.length) { await client.query('ROLLBACK'); return null; }
+      const made = [];
+      for (const p of rows) {
+        const r = await client.query('INSERT INTO users (username, display_name, password_hash, role, brand, must_change_password) VALUES ($1, $2, $3, $4, $5, true) RETURNING id, username, display_name, role, brand', [p.username, String(p.name || '').trim().slice(0, 120), p.hash, p.role, String(p.brand || '').trim().toLowerCase().slice(0, 40)]);
+        made.push(r.rows[0]);
+      }
+      await client.query('COMMIT');
+      return made;
+    } catch (e) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw e;
+    } finally {
+      client.release();
+    }
+  }
   async setPassword(id, password, mustChange = false) {
     if (String(password || '').length < 10) throw new Error('A password needs at least 10 characters.');
     const hash = await bcrypt.hash(password, 12);
@@ -460,6 +495,43 @@ class Store {
     return r.rows[0];
   }
   async deleteFixedPrice(id) { await this.q('DELETE FROM fixed_prices WHERE id = $1', [id]); }
+
+  // ---- forgotten passwords ----
+  // Records that a person asked. null when they already have a request open.
+  async askForPassword(userId, from = '') {
+    await this.q("UPDATE password_requests SET done_at = now(), outcome = 'expired' WHERE user_id = $1 AND done_at IS NULL AND asked_at < now() - interval '24 hours'", [userId]);
+    const r = await this.q('INSERT INTO password_requests (user_id, asked_from) VALUES ($1, $2) ON CONFLICT (user_id) WHERE done_at IS NULL DO NOTHING RETURNING *', [userId, String(from || '').slice(0, 60)]);
+    return r.rows[0] || null;
+  }
+  async openPasswordRequests() {
+    return (await this.q(`SELECT r.id, r.user_id, r.asked_at, r.asked_from, u.username, u.display_name, u.role, u.brand, u.active
+      FROM password_requests r JOIN users u ON u.id = r.user_id
+      WHERE r.done_at IS NULL AND r.asked_at > now() - interval '24 hours' AND u.active ORDER BY r.asked_at, r.id`)).rows;
+  }
+  // One person deals with a request: the first to press. null to the rest.
+  async claimPasswordRequest(id, outcome, actor) {
+    const r = await this.q('UPDATE password_requests SET done_at = now(), outcome = $2, done_by = $3 WHERE id = $1 AND done_at IS NULL RETURNING *', [id, outcome, actor ? (actor.display_name || actor.username) : '']);
+    return r.rows[0] || null;
+  }
+  async reopenPasswordRequest(id) { await this.q("UPDATE password_requests SET done_at = NULL, outcome = '', done_by = '' WHERE id = $1", [id]); }
+  async closePasswordRequests(userId, outcome, actor) {
+    return (await this.q('UPDATE password_requests SET done_at = now(), outcome = $2, done_by = $3 WHERE user_id = $1 AND done_at IS NULL', [userId, outcome, actor ? (actor.display_name || actor.username) : ''])).rowCount;
+  }
+  // Changes whenever a request is made or dealt with, so a manager's page refreshes.
+  async passwordStamp() {
+    const r = await this.q("SELECT count(*) FILTER (WHERE done_at IS NULL)::int AS open, coalesce(max(greatest(asked_at, coalesce(done_at, asked_at))), 'epoch')::text AS latest FROM password_requests");
+    return `${r.rows[0].open}:${r.rows[0].latest}`;
+  }
+
+  // ---- where staff can use the office from ----
+  async allowedAddresses() { return (await this.q('SELECT * FROM allowed_addresses ORDER BY brand, created_at, id')).rows; }
+  // null when that address is already on that company's list.
+  async addAllowedAddress({ brand = '', address, label = '', actor }) {
+    const r = await this.q('INSERT INTO allowed_addresses (brand, address, label, added_by) VALUES ($1, $2, $3, $4) ON CONFLICT (brand, address) DO NOTHING RETURNING *',
+      [String(brand || '').slice(0, 40), String(address).slice(0, 60), String(label || '').trim().slice(0, 80), actor ? (actor.display_name || actor.username) : '']);
+    return r.rows[0] || null;
+  }
+  async removeAllowedAddress(id) { return (await this.q('DELETE FROM allowed_addresses WHERE id = $1 RETURNING *', [id])).rows[0] || null; }
 
   // ---- reports (managers and the owner) ----
   // What came in over the last N days and what happened to it, inside a

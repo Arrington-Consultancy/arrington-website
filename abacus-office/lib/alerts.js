@@ -108,4 +108,26 @@ async function sendNudge({ cases, baseUrl, firmName, by = '' }, env = process.en
   });
 }
 
-module.exports = { smtpConfig, recipientFor, describeAlertStatus, sendEscalation, sendNudge, __setTransportFactoryForTests };
+// Someone has forgotten their password and pressed the button on the
+// sign-in page: their company's manager address is told. No password is in
+// the email, and none is given until a manager does it in the office.
+async function sendPasswordAsk({ name, username, brand, baseUrl, firmName }, env = process.env) {
+  const c = smtpConfig(env);
+  if (!c.ready) return { sent: false, reason: 'not configured' };
+  const to = recipientFor(c, brand);
+  if (!to) return { sent: false, reason: 'no manager address' };
+  await transportFactory(c).sendMail({
+    from: c.from, to,
+    subject: `${firmName} office: ${name} has forgotten their password`,
+    text: [
+      `${name} (${username}) has forgotten their password for the ${firmName} office and asked for a manager.`,
+      '',
+      `Check it is really them, in person or on a number you know. Then sign in${baseUrl ? ` at ${baseUrl}` : ''}, open Today and give them a new password. They choose their own the next time they sign in.`,
+      '',
+      'Nothing has been changed yet, and no password is in this email.'
+    ].join('\n')
+  });
+  return { sent: true };
+}
+
+module.exports = { smtpConfig, recipientFor, describeAlertStatus, sendEscalation, sendNudge, sendPasswordAsk, __setTransportFactoryForTests };

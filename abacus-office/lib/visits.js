@@ -28,7 +28,7 @@ const ACTIONS = {
 };
 const POSTS = {
   '/settings': 'changed the escalation times', '/settings/prices': 'added a fixed price', '/settings/replies': 'added a standard reply',
-  '/settings/tariff': 'saved the tariff', '/settings/tariff/card': 'chose a council fare card', '/complaints/log': 'logged a complaint from another channel', '/users': 'added a user'
+  '/settings/tariff': 'saved the tariff', '/settings/tariff/card': 'chose a council fare card', '/complaints/log': 'logged a complaint from another channel', '/users': 'added a user', '/users/bulk': 'added staff from a list', '/users/bulk/read': 'read a staff list from a PDF', '/settings/addresses': 'added an address staff can sign in from'
 };
 
 // The background requests a page makes on its own. They are not a person
@@ -54,6 +54,9 @@ function describe(method, path, query = {}) {
   if (p === '/write') return 'asked the AI to draft an email';
   if (POSTS[p]) return POSTS[p];
   if (/^\/settings\/(prices|replies)\/\d+\/delete$/.test(p)) return p.includes('prices') ? 'removed a fixed price' : 'removed a standard reply';
+  if (/^\/settings\/addresses\/\d+\/remove$/.test(p)) return 'removed an address staff can sign in from';
+  if (/^\/password-help\/\d+\/give$/.test(p)) return 'gave someone a new password';
+  if (/^\/password-help\/\d+\/dismiss$/.test(p)) return 'set a password request aside';
   if (/^\/users\/\d+$/.test(p)) return 'changed a user';
   if (p === '/inbox/sync') return 'checked the mailbox';
   if (p === '/portal') return 'switched company';

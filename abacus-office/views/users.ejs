@@ -1,6 +1,8 @@
 <%- include('partials/top', { title: 'Users' }) %>
 <section class="to-section-head"><h1>Users</h1><p class="to-small">Three levels. An <strong>operator</strong> reads, drafts, guides the AI, approves replies, passes a complaint up and books jobs after signing them off. A <strong>manager</strong> also approves a complaint that was passed up or is a safety matter, reassigns cases, sees Activity and Reports, and keeps the fixed prices, standard replies and tariff. The <strong>owner</strong> also manages users, the escalation times and the mailbox connection. Council emails go to managers and the owner only.<% if (manyBrands) { %> Under Sees, choose what each operator and manager sees: one company, or all companies, with a menu in the top bar to switch between them. The owner always sees all companies.<% } %></p></section>
 <% if (error) { %><p class="to-note to-note-bad" role="alert"><%= error %></p><% } %>
+<% if (bulk.problems.length) { %><p class="to-note to-note-bad" role="alert">Nobody was added. <a href="#add-many">See what needs putting right in the list.</a></p><% } %>
+<% if (bulk.fromPdf) { %><p class="to-note to-note-ok" role="status"><%= bulk.count %> <%= bulk.count === 1 ? 'name' : 'names' %> read from the PDF. Nobody has been added yet. <a href="#add-many">Check the list, then add them.</a></p><% } %>
 <div class="to-table-wrap"><table class="to-table to-users">
   <thead><tr><th scope="col">Username</th><th scope="col">Name</th><th scope="col">Level</th><% if (manyBrands) { %><th scope="col">Sees</th><% } %><th scope="col">Last sign in</th><th scope="col">Actions</th></tr></thead>
   <tbody>
@@ -20,6 +22,34 @@
   <% }) %>
   </tbody>
 </table></div>
+<section class="to-panel" id="add-many">
+  <h2>Add many at once</h2>
+  <p class="to-small">Put one person on each line: name, level<% if (manyBrands) { %>, company<% } %>. The level is operator, manager or owner. Leave it out and they are an operator.<% if (manyBrands) { %> The company is <%= brands.map(function (b) { return b.name; }).join(', ') %>, or all. Leave it out and they see all companies.<% } %></p>
+  <p class="to-small">Each person gets a username made from their name, like jo.bloggs, and a one off password. The passwords are shown to you once, on the next page, to print or copy. Each person chooses their own password the first time they sign in. If any line cannot be read, nobody is added.</p>
+  <form method="post" action="/users/bulk/read" class="to-form to-pdf-form" data-pdf-form>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="pdf" value="">
+    <label class="to-field"><span>Have the list as a PDF? Choose it and the AI copies the names and roles into the box below for you to check.</span><input type="file" accept="application/pdf,.pdf" data-pdf-file></label>
+    <p class="to-small to-pdf-say" data-pdf-say role="status"></p>
+    <button type="submit" class="to-btn" data-busy-pdf="Reading the PDF...">Read the PDF</button>
+  </form>
+  <form method="post" action="/users/bulk" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="batch_id" value="<%= batchId %>">
+    <% if (bulk.fromPdf) { %><p class="to-note to-note-warn">The AI copied these lines out of the PDF. Check every one against the PDF and correct anything that is wrong before you add them.<% if (bulk.note) { %> <%= bulk.note %><% } %></p><% } %>
+    <% if (bulk.problems.length) { %>
+    <div class="to-note to-note-bad" role="alert">
+      <p><strong>Nobody was added.</strong> Put these right and send the list again.</p>
+      <ul class="to-bulk-problems">
+        <% bulk.problems.forEach(function (x) { %><li><% if (x.line) { %><strong>Line <%= x.line %></strong><% if (x.text) { %> (<%= x.text %>)<% } %>: <% } %><%= x.what %></li><% }) %>
+      </ul>
+    </div>
+    <% } %>
+    <label class="to-field"><span>The list, one person on each line</span><textarea name="people" rows="10" maxlength="20000" spellcheck="false" autocomplete="off" placeholder="Jo Bloggs, manager<%= manyBrands ? ', ' + brands[0].name : '' %>&#10;Sam Carter, operator<%= manyBrands ? ', all' : '' %>&#10;Pat Lee" required><%= bulk.text %></textarea></label>
+    <button type="submit" class="to-btn to-btn-primary" data-confirm="Add everyone on this list and make their logins?" data-busy="Adding them...">Add everyone on the list</button>
+    <p class="to-small"><%= maxPeople %> people at most in one go.</p>
+  </form>
+</section>
 <section class="to-panel">
   <h2>Add a member of staff</h2>
   <form method="post" action="/users" class="to-form">

@@ -255,6 +255,61 @@
   </details>
   <% } %>
 </section>
+<% if (atLeast(user, 'owner') && typeof listed !== 'undefined' && listed) { %>
+<section class="to-panel" id="addresses">
+  <h2>Where staff can sign in from</h2>
+  <p>List an office's internet address here and that company's operators can only use the office from it. Managers and the owner can sign in from anywhere. A company with no address listed is not locked.</p>
+  <p class="to-note to-note-warn">Only add an address the broadband provider has confirmed is fixed (a "static IP"). If it changes, operators there are turned away until the new one is added. Anyone turned away is shown the address they are at, and it is recorded in Activity.</p>
+  <% var _groups = manyBrands ? brands : [{ id: (brands[0] || {}).id || '', name: firm.name }]; %>
+  <% _groups.forEach(function (b) { var rows = manyBrands ? listed.filter(function (a) { return a.brand === b.id; }) : listed; var n = manyBrands ? (held.byBrand[b.id] || 0) : held.every; %>
+  <div class="to-addr-group">
+    <h3><%= b.name %> <span class="to-pill <%= rows.length ? 'to-pill-warn' : 'to-pill-quiet' %>"><%= rows.length ? 'Locked to ' + rows.length + (rows.length === 1 ? ' address' : ' addresses') : 'Not locked' %></span></h3>
+    <p class="to-small"><%= n === 1 ? '1 operator is' : n + ' operators are' %> set to <%= manyBrands ? b.name + ' only' : 'this office' %>.</p>
+    <% if (rows.length) { %>
+    <ul class="to-addr-list">
+      <% rows.forEach(function (a) { %>
+      <li>
+        <span class="to-addr-what"><code><%= a.address %></code><% if (a.label) { %> <span><%= a.label %></span><% } %><% if (myAddress.key === a.address) { %> <span class="to-pill to-pill-ok">You are here</span><% } %></span>
+        <span class="to-small">Added by <%= a.added_by || 'the office' %>, <%= new Date(a.created_at).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+        <form method="post" action="/settings/addresses/<%= a.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Remove <%= a.address %> from <%= b.name %>?<%= rows.length === 1 ? ' It is the only one, so ' + b.name + ' operators will be able to sign in from anywhere.' : '' %>" aria-label="Remove <%= a.address %> from <%= b.name %>">Remove</button></form>
+      </li>
+      <% }) %>
+    </ul>
+    <% } %>
+  </div>
+  <% }) %>
+  <% if (manyBrands && held.every) { %><p class="to-small"><%= held.every === 1 ? '1 operator sees' : held.every + ' operators see' %> every company. Once any company has an address, <%= held.every === 1 ? 'that operator' : 'they' %> must be at an address on one of these lists.</p><% } %>
+
+  <h3>Add an address</h3>
+  <% if (myAddress.isPublic) { %>
+  <p>You are at <code><%= myAddress.key %></code> now. If you are on an office computer, that is the office's address.</p>
+  <p class="to-small">On a phone using mobile data, or with iCloud Private Relay or a VPN on, it is not the office's address. Add it from an office computer.</p>
+  <form method="post" action="/settings/addresses" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="here" value="1">
+    <div class="to-field-row">
+      <% if (manyBrands) { %><label class="to-field"><span>Company</span><select name="brand" required><option value="">Choose</option><% brands.forEach(function (b) { %><option value="<%= b.id %>"<% if (b.id === portal) { %> selected<% } %>><%= b.name %></option><% }) %></select></label><% } %>
+      <label class="to-field"><span>Which office (optional)</span><input name="label" maxlength="80" placeholder="Falmouth office"></label>
+    </div>
+    <button type="submit" class="to-btn to-btn-primary" data-confirm="Add <%= myAddress.key %>? Operators of that company will only be able to use the office from the addresses on its list.">Add the address I am at now</button>
+  </form>
+  <% } else { %>
+  <p class="to-note to-note-warn">The office cannot tell which address you are at just now<%= myAddress.key ? ' (it sees ' + myAddress.key + ')' : '' %>, so it cannot be added with one press. Type the office's address below.</p>
+  <% } %>
+  <details class="to-details">
+    <summary>Type an address instead</summary>
+    <form method="post" action="/settings/addresses" class="to-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="to-field-row">
+        <label class="to-field"><span>Internet address</span><input name="address" maxlength="60" required placeholder="81.2.69.160" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <% if (manyBrands) { %><label class="to-field"><span>Company</span><select name="brand" required><option value="">Choose</option><% brands.forEach(function (b) { %><option value="<%= b.id %>"<% if (b.id === portal) { %> selected<% } %>><%= b.name %></option><% }) %></select></label><% } %>
+      </div>
+      <label class="to-field"><span>Which office (optional)</span><input name="label" maxlength="80" placeholder="Truro office"></label>
+      <button type="submit" class="to-btn" data-confirm="Add this address? Operators of that company will only be able to use the office from the addresses on its list.">Add this address</button>
+    </form>
+  </details>
+</section>
+<% } %>
 <section class="to-panel">
   <h2>Connections</h2>
   <p class="to-small">What the office is connected to. These are set up by Arrington, not from this page.</p>
