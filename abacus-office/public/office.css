@@ -664,3 +664,33 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 .to-given dt { min-width: 9rem; font-weight: 700; }
 .to-given dd { margin: 0; }
 .to-given .to-pass { font-size: 1.3rem; }
+
+/* The council record: notes of meetings, minutes and calls (30 November 2026). */
+.to-record { list-style: none; margin: 0.8rem 0 1.2rem; padding: 0; display: grid; gap: 0.5rem; }
+.to-record li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.to-record summary { cursor: pointer; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.to-record summary time { font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.to-record-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.7rem 0 0.4rem; }
+
+/* Cars coming up for MOT and plate, on the Council page (30 November 2026).
+   One slim row a car: Tom found cards far too big. */
+.to-fleet-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.2rem; }
+.to-fleet-car { display: grid; grid-template-columns: 11.5rem minmax(0, 1.1fr) minmax(0, 1.3fr) minmax(0, 1.3fr); gap: 0.2rem 0.9rem; align-items: baseline; padding: 0.3rem 0.7rem; background: var(--paper); border: 1px solid var(--line); border-left-width: 5px; border-radius: 6px; font-size: 0.92rem; }
+.to-car-bad { border-color: var(--bad); background: var(--bad-bg); }
+.to-car-warn { border-color: #C99700; background: var(--warn-bg); }
+.to-car-soon { border-left-color: var(--teal); }
+.to-fleet-head { display: flex; align-items: baseline; gap: 0.5rem; }
+.to-fleet-head strong { font-size: 1rem; }
+.to-fleet-head .to-pill { font-size: 0.72rem; padding: 0.05rem 0.45rem; }
+.to-fleet-car > .to-small { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.to-fleet-line { display: flex; gap: 0.4rem; align-items: baseline; flex-wrap: wrap; }
+.to-fleet-line > span:first-child { font-weight: 700; color: var(--ink-2); }
+.to-fleet-line.is-bad strong { color: var(--bad); }
+.to-fleet-line.is-warn strong { color: var(--warn); }
+@media (max-width: 47.99rem) {
+  .to-fleet-car { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .to-fleet-car > .to-small { text-align: right; }
+  .to-fleet-head { flex-wrap: nowrap; white-space: nowrap; }
+  .to-fleet-line { flex-wrap: nowrap; white-space: nowrap; font-size: 0.86rem; }
+  .to-fleet-line .to-small { display: none; }
+}

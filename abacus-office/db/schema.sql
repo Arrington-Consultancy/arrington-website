@@ -339,3 +339,22 @@ CREATE TABLE IF NOT EXISTS devices (
   last_seen_at TIMESTAMPTZ
 );
 CREATE UNIQUE INDEX IF NOT EXISTS devices_one_pending ON devices (token_hash, user_id) WHERE state = 'pending';
+
+-- The council record (30 November 2026): what the office has kept of its
+-- dealings with the council, for managers and the owner, and given to the
+-- AI when it drafts to the council. brand '' is every company. A removed
+-- note is kept with who removed it, never deleted.
+CREATE TABLE IF NOT EXISTS council_notes (
+  id SERIAL PRIMARY KEY,
+  brand VARCHAR(40) NOT NULL DEFAULT '',
+  kind VARCHAR(20) NOT NULL DEFAULT 'note',
+  held_on DATE NOT NULL,
+  title VARCHAR(160) NOT NULL,
+  body TEXT NOT NULL,
+  added_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  added_by_name VARCHAR(120) NOT NULL DEFAULT '',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  removed_at TIMESTAMPTZ,
+  removed_by_name VARCHAR(120) NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS council_notes_live ON council_notes (held_on DESC, id DESC) WHERE removed_at IS NULL;

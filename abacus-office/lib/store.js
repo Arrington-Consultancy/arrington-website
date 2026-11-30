@@ -535,6 +535,27 @@ class Store {
   }
   async removeAllowedAddress(id) { return (await this.q('DELETE FROM allowed_addresses WHERE id = $1 RETURNING *', [id])).rows[0] || null; }
 
+  // ---- the council record ----
+  // Every note still kept, newest first. brand: one company's and the
+  // shared ones; undefined: all of them.
+  async councilNotes(brand) {
+    const one = brand !== undefined && brand !== null;
+    return (await this.q(`SELECT id, brand, kind, to_char(held_on, 'YYYY-MM-DD') AS held_on, title, body, added_by, added_by_name, created_at FROM council_notes
+      WHERE removed_at IS NULL${one ? " AND (brand = '' OR brand = $1)" : ''} ORDER BY held_on DESC, id DESC`, one ? [String(brand)] : [])).rows;
+  }
+  async councilNote(id) {
+    return (await this.q(`SELECT id, brand, kind, to_char(held_on, 'YYYY-MM-DD') AS held_on, title, body, added_by_name FROM council_notes WHERE id = $1 AND removed_at IS NULL`, [id])).rows[0] || null;
+  }
+  async addCouncilNote(note, actor) {
+    const r = await this.q('INSERT INTO council_notes (brand, kind, held_on, title, body, added_by, added_by_name) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id',
+      [note.brand || '', note.kind, note.held_on, note.title, note.body, actor ? actor.id : null, actor ? (actor.display_name || actor.username) : '']);
+    return r.rows[0];
+  }
+  // null when somebody else has already removed it.
+  async removeCouncilNote(id, actor) {
+    return (await this.q('UPDATE council_notes SET removed_at = now(), removed_by_name = $2 WHERE id = $1 AND removed_at IS NULL RETURNING id, title, brand', [id, actor ? (actor.display_name || actor.username) : ''])).rows[0] || null;
+  }
+
   // ---- approved devices ----
   // Every approved device, for the check on each request.
   async approvedDevices() {

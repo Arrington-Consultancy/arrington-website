@@ -29,6 +29,8 @@ const ai = require('./lib/ai');
 const visits = require('./lib/visits');
 const addresses = require('./lib/addresses');
 const passwordHelp = require('./lib/passwordHelp');
+const councilRecord = require('./lib/councilRecord');
+const fleetLib = require('./lib/fleet');
 const bulkUsersLib = require('./lib/bulkUsers');
 const { CHANNELS, isLogged } = require('./lib/channels');
 const notify = require('./lib/notify');
@@ -49,7 +51,7 @@ function assetVersion(rel) {
   try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'public', rel))).digest('hex').slice(0, 10); } catch { return 'dev'; }
 }
 
-function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, '') }) {
+function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, ''), fleetSource = fleetLib.sourceOf(process.env) }) {
   if (!sessionSecret || sessionSecret.length < 16) throw new Error('SESSION_SECRET must be set (16 characters or more)');
   const store = new Store(pool);
   if (!dispatch) dispatch = createDispatch({ store, env: dispatchEnv, fetch: fetchImpl, prefix: String(firm.short || 'AB').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'AB' });
@@ -714,7 +716,13 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const due = (c) => (c.council && c.council.deadline) || '9999-12-31';
     cases.sort((a, b) => due(a).localeCompare(due(b)) || (new Date(a.received_at) - new Date(b.received_at)));
     const drafts = await store.compositions({ council: true, brand: req.portal || undefined });
-    res.render('council', { title: 'Council', section: 'council', cases, showAll, liveStamp: await stampFor(req, scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
+    const record = await store.councilNotes(scopeFor(req.user) || req.portal || undefined);
+    const noteDraft = req.session.councilNoteDraft || null; delete req.session.councilNoteDraft;
+    // Cars coming up for MOT and plate (lib/fleet.js). Example cars only
+    // where the server says so; otherwise there is no list.
+    const fleetBrand = scopeFor(req.user) || req.portal || '';
+    const fleet = fleetSource === 'example' ? fleetLib.comingUp(fleetLib.exampleFleet(office.today(), firm.brands || []), office.today(), { brand: fleetBrand }) : null;
+    res.render('council', { fleet, fleetExample: fleetSource === 'example', record, noteDraft, noteKinds: councilRecord.KINDS, noteMax: councilRecord.MAX_BODY, ownBrand: scopeFor(req.user) || '', todayYmd: office.today(), title: 'Council', section: 'council', cases, showAll, liveStamp: await stampFor(req, scope), lastSync, drafts, councilKinds: require('./lib/compose').COUNCIL_KINDS, mailboxCanHold: mailboxCanHold() });
   }));
 
   const loadCase = wrap(async (req, res, next) => {
@@ -1169,6 +1177,40 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const result = asked ? fares.fare(tariff, input) : null;
     res.render('fares', { title: 'Fares', section: 'fares', brand, tariff, card: fares.cardFor(tariff), fares, input, result, fixed, vehicles: fares.VEHICLES, money: fares.money, brands: firm.brands || [], ownBrand: scopeFor(req.user) || '' });
   }));
+  // The council record (lib/councilRecord.js): managers and the owner keep
+  // what was said with the council, and the AI is given it whenever it
+  // drafts to the council. A manager set to one company keeps and sees that
+  // company's notes and the shared ones; only someone who sees every
+  // company can add or remove a shared one.
+  app.post('/council/notes', requireRole('manager'), wrap(async (req, res) => {
+    const own = scopeFor(req.user);
+    const brand = own || String(req.body.brand || '');
+    const got = councilRecord.clean({ ...req.body, brand }, { today: office.today(), brands: firm.brands || [] });
+    if (got.error) {
+      req.session.councilNoteDraft = { kind: String(req.body.kind || ''), held_on: String(req.body.held_on || '').slice(0, 10), title: String(req.body.title || '').slice(0, 160), body: String(req.body.body || '').slice(0, councilRecord.MAX_BODY + 2000), brand };
+      flash(req, 'warn', `${got.error} Nothing was added.`);
+      return res.redirect('/council#council-record');
+    }
+    const row = await store.addCouncilNote(got.note, req.user);
+    await store.addEvent(null, { actor: req.user, kind: 'council_note_added', detail: `${councilRecord.KINDS[got.note.kind]} of ${councilRecord.longDate(got.note.held_on)} added to the council record${(firm.brands || []).length > 1 ? ` for ${got.note.brand ? brandName(firm, got.note.brand) : 'every company'}` : ''}: ${got.note.title}` });
+    console.log(`Abacus office council record: note ${row.id} added by ${req.user.username}`);
+    flash(req, 'ok', 'Added to the council record. The AI is given it from now on whenever it drafts to the council.');
+    res.redirect('/council#council-record');
+  }));
+  app.post('/council/notes/:id/remove', requireRole('manager'), wrap(async (req, res) => {
+    const note = await store.councilNote(Number(req.params.id) || 0);
+    const own = scopeFor(req.user);
+    // Another company's note does not exist for a manager set to one company.
+    if (!note || (own && note.brand && note.brand !== own)) return res.status(404).render('missing', { title: 'Not found' });
+    if (own && !note.brand) { flash(req, 'warn', 'That note is for every company, so only someone who sees every company can remove it.'); return res.redirect('/council#council-record'); }
+    const gone = await store.removeCouncilNote(note.id, req.user);
+    if (gone) {
+      await store.addEvent(null, { actor: req.user, kind: 'council_note_removed', detail: `${councilRecord.KINDS[note.kind] || 'Note'} of ${councilRecord.longDate(note.held_on)} removed from the council record: ${note.title}` });
+      flash(req, 'ok', 'Removed from the council record. The AI is no longer given it.');
+    } else flash(req, 'warn', 'That note had already been removed.');
+    res.redirect('/council#council-record');
+  }));
+
   // A council fare card for a company, in place of a simple tariff. Only a
   // card the office holds can be chosen: the figures are never typed in.
   app.post('/settings/tariff/card', requireRole('manager'), wrap(async (req, res) => {
@@ -1243,7 +1285,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const row = { brand, kind, relationship, to_name: toName, to_address: toAddress, prompt, quoted, company_name: companyOf(brand) };
     let drafted = null; let note = '';
     if (aiOn()) {
-      try { drafted = await compose.draft(row, office.today(), await office.firmFor({ brand }), { staffName: staffName(req.user) }); } catch (e) {
+      try { drafted = await compose.draft(row, office.today(), await office.firmFor({ brand }, { council }), { staffName: staffName(req.user) }); } catch (e) {
         console.error('Abacus office: Write worker failed', e.message);
         note = 'The AI could not draft it just now, so it is here to write by hand. Try Guide the AI in a minute.';
       }
@@ -1286,7 +1328,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const notes = [...(req.draft.guidance || []), text].slice(-6);
     const current = { ...req.draft, ...f, company_name: companyOf(req.draft.brand) };
     let out;
-    try { out = await compose.redraft(current, office.today(), await office.firmFor({ brand: req.draft.brand }), { staffName: req.draft.created_by_name || staffName(req.user), notes }); } catch (e) {
+    try { out = await compose.redraft(current, office.today(), await office.firmFor({ brand: req.draft.brand }, { council: compose.isCouncilKind(req.draft.kind) }), { staffName: req.draft.created_by_name || staffName(req.user), notes }); } catch (e) {
       await store.updateComposition(req.draft.id, f);
       flash(req, 'warn', 'The AI could not redraft it just now. Your edits are saved; try again in a minute.');
       return;

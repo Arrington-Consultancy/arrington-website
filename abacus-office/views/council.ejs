@@ -3,6 +3,25 @@
   <h1><%- include('partials/worker-icon', { id: 'licensing', tile: true }) %> Council</h1>
   <p class="to-small">Every email from a council or its licensing team, soonest deadline first. Only managers and owners see these. The AI sets out what the council is asking for and by when, and drafts the firm's reply; a manager or owner checks it, guides it if needed, and approves it. <%= mailboxNone ? 'No mailbox is connected yet, so you copy an approved reply into your own email to send it.' : 'Approving saves it as a draft in the mailbox for a person to send.' %> Nothing goes to the council from here.</p>
 </section>
+<% if (fleet) { %>
+<section class="to-panel to-fleet" id="fleet">
+  <h2>Cars coming up for MOT and plate</h2>
+  <% if (fleetExample) { %><p class="to-note to-note-warn"><strong>These are example cars, not your fleet.</strong> They are made up to show how this list looks. Your own cars and dates come from iCabbi once it is connected.</p><% } %>
+  <p class="to-small">A car comes onto this list 28 days before its MOT, with its plate date beside it. The nearest MOT is at the top. Red is under 7 days or overdue, yellow is under 14.<%= fleet.length ? ' ' + (fleet.length === 1 ? '1 car' : fleet.length + ' cars') + '.' : '' %></p>
+  <% if (fleet.length) { %>
+  <ul class="to-fleet-list">
+    <% fleet.forEach(function (v) { var d = function (s) { return new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' }); }; %>
+    <li class="to-fleet-car to-car-<%= v.urgency.key %>">
+      <span class="to-fleet-head"><strong>Car <%= v.number %></strong> <span class="to-pill to-pill-<%= v.urgency.key %>"><%= v.urgency.label %></span></span>
+      <span class="to-small"><%= v.type %><%= manyBrands && v.brand ? ', ' + brandName(v.brand) : '' %></span>
+      <span class="to-fleet-line is-<%= v.motUrgency %>"><span>MOT</span> <strong><%= v.motWords %></strong> <span class="to-small"><%= d(v.mot_due) %></span></span>
+      <span class="to-fleet-line is-<%= v.plateUrgency %>"><span>Plate</span> <strong><%= v.plateWords %></strong> <span class="to-small"><%= d(v.plate_due) %></span></span>
+    </li>
+    <% }) %>
+  </ul>
+  <% } else { %><p class="to-empty">No car has an MOT due in the next 28 days.</p><% } %>
+</section>
+<% } %>
 <p class="to-live-line to-small" data-live-url="/live.json" data-live-stamp="<%= liveStamp %>"><span id="live-status"><%= mailboxNone ? 'No mailbox is connected, so no emails arrive here yet. This page refreshes when someone in the office changes something.' : 'This page checks the mailbox itself every couple of minutes and refreshes when something changes.' %></span></p>
 <ul class="to-filter-bar">
   <li><a href="/council"<% if (!showAll) { %> aria-current="page"<% } %>>Open</a></li>
@@ -11,6 +30,42 @@
 <% if (cases.length) { %>
 <ul class="to-cases"><% cases.forEach(function (c) { %><%- include('partials/case-row', { c: c }) %><% }) %></ul>
 <% } else { %><p class="to-empty">Nothing from the council waiting.</p><% } %>
+<section class="to-panel" id="council-record">
+  <h2>Council record</h2>
+  <p>What the office has kept of its dealings with the council: meetings, minutes, phone calls, letters and decisions. <strong>The AI is given this record every time it drafts to the council</strong>, so a reply can rest on what was said or agreed before without you typing it again. It uses a note as the office's own account, never as a council rule.</p>
+  <p class="to-small"><%= record.length ? (record.length === 1 ? '1 note is kept' : record.length + ' notes are kept') + (ownBrand && manyBrands ? ' for ' + brandName(ownBrand) + ' and every company' : '') + '.' : 'Nothing is kept yet. Until there is, the AI drafts from the council\'s email and what you tell it, and is told there is no history.' %> Only managers and owners see this.</p>
+  <% if (record.length) { %>
+  <ul class="to-record">
+    <% record.forEach(function (n) { %>
+    <li>
+      <details class="to-details">
+        <summary><time datetime="<%= n.held_on %>"><%= new Date(n.held_on + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }) %></time> <span class="to-pill to-pill-quiet"><%= noteKinds[n.kind] || 'Note' %></span> <strong><%= n.title %></strong><% if (manyBrands) { %> <span class="to-small"><%= n.brand ? brandName(n.brand) : 'Every company' %></span><% } %></summary>
+        <p class="to-record-body"><%= n.body %></p>
+        <p class="to-small">Added by <%= n.added_by_name || 'the office' %>, <%= new Date(n.created_at).toLocaleDateString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric' }) %>.</p>
+        <% if (!(ownBrand && !n.brand)) { %><form method="post" action="/council/notes/<%= n.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Remove this note from the council record? The AI will no longer be given it.">Remove this note</button></form><% } %>
+      </details>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+  <h3>Add a note</h3>
+  <% var _nd = noteDraft || {}; %>
+  <form method="post" action="/council/notes" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="to-field-row is-two">
+      <label class="to-field"><span>What it is</span><select name="kind" required><% Object.keys(noteKinds).forEach(function (k) { %><option value="<%= k %>"<% if ((_nd.kind || 'meeting') === k) { %> selected<% } %>><%= noteKinds[k] %></option><% }) %></select></label>
+      <label class="to-field"><span>The date it happened</span><input type="date" name="held_on" required max="<%= todayYmd %>" value="<%= _nd.held_on || todayYmd %>"></label>
+    </div>
+    <div class="to-field-row is-two">
+      <label class="to-field"><span>Title</span><input name="title" maxlength="160" required value="<%= _nd.title || '' %>" placeholder="Licensing meeting with Ms Hart"></label>
+      <% if (manyBrands && !ownBrand) { %>
+      <label class="to-field"><span>Which company it is about</span><select name="brand"><option value=""<% if (!(_nd.brand || portal)) { %> selected<% } %>>Every company</option><% firm.brands.forEach(function (b) { %><option value="<%= b.id %>"<% if ((_nd.brand || portal) === b.id) { %> selected<% } %>><%= b.name %></option><% }) %></select></label>
+      <% } %>
+    </div>
+    <label class="to-field"><span>What was said. Type it, or paste the minutes.</span><textarea name="body" rows="8" maxlength="<%= noteMax %>" required placeholder="Who was there, what the council asked for, what was agreed and by when."><%= _nd.body || '' %></textarea></label>
+    <button type="submit" class="to-btn to-btn-primary">Add to the council record</button>
+  </form>
+</section>
 <section class="to-panel" id="write-to-council">
   <h2>Write to the council</h2>
   <p class="to-small">Start a new email to the licensing team, or paste an email they sent and the AI drafts the answer. Say what it should say; you then check it, guide it and approve it. <%= mailboxCanHold ? 'Approving saves it as a draft in the mailbox for a person to send.' : 'No mailbox is connected yet, so you copy an approved email into your own email to send it.' %></p>
