@@ -28,6 +28,7 @@ const startUpReview = require('./routes/startUpReview');
 const taxiOperators = require('./routes/taxiOperators');
 const taxiWebsites = require('./routes/taxiWebsites');
 const taxiWorkspace = require('./routes/taxiWorkspace');
+const taxiOfficeCheck = require('./routes/taxiOfficeCheck');
 const blogRoutes = require('./routes/blog');
 const holoBlog = require('./lib/holoBlog');
 const { legacyRedirect } = require('./lib/legacyRedirect');
@@ -986,6 +987,14 @@ taxiWebsites.mountPageRoute(app, generateCsrfToken);
 // routes/taxiWorkspace.js and test/taxiWorkspacePage.test.js.
 taxiWorkspace.mountPageRoute(app, generateCsrfToken);
 
+// Taxi Office Check (1 December 2026): a two minute check for taxi operators,
+// built as the page an advert or outreach email points at. HIDDEN until Tom
+// releases it: noindex, not in the navigation or sitemap.xml, linked from
+// nowhere. Its one POST records an anonymous completion. See
+// routes/taxiOfficeCheck.js and test/taxiOfficeCheck.test.js.
+taxiOfficeCheck.mountPageRoute(app, generateCsrfToken);
+app.use(taxiOfficeCheck.router);
+
 // The blog, fed from Holo: /blog and /blog/<slug> (routes/blog.js,
 // lib/holoBlog.js). Ahead of the /:slug catch-all. With HOLO_BLOG_EMBED_ID
 // unset, or nothing published in Holo, these fall through to the ordinary 404.
@@ -1551,6 +1560,7 @@ loadPermissions().then(() => {
     console.log(require('./lib/scott/gapNotifier').describeLoginAlerts());
     console.log(officeNoticeRoutes.describeOfficeNotices());
     console.log(guestVisits.describeGuestVisits());
+    taxiOfficeCheck.describeCompletions().then((line) => console.log(line));
     guestVisits.startSweeping();
     // The taxi office's AI workers: which switch is set, and one tiny call
     // so the deploy log says whether the model answers on this key.

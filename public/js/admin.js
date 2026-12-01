@@ -941,6 +941,7 @@
                     : lead.kind === 'product_guide' ? 'Product Guide'
                     : lead.kind === 'market_ready_test' ? 'Market Ready Test'
                     : lead.kind === 'commercial_gaps' ? 'Commercial Gaps Review'
+                    : lead.kind === 'taxi_office_check' ? 'Taxi Office Check'
                     : 'Contact / booking';
                 const parts = [`<span class="log-action">${escapeHtml(kindLabel)}</span><br>`];
                 // Screened as a sales pitch: stored and emailed, but never

@@ -33,6 +33,7 @@ const GATED = [
   { file: 'waiSeedMode.test.js', name: 'two-pass seed', arms: 'WAI_SEED_TEST_DATABASE_URL' },
   { file: 'quizNotifications.test.js', name: 'one email per quiz completion over HTTP', arms: 'QUIZ_TEST_DATABASE_URL (a throwaway database; the suite seeds it and starts its own server)' },
   { file: 'marketReadyNotifications.test.js', name: 'one email per Market Ready Test submission over HTTP', arms: 'QUIZ_TEST_DATABASE_URL (same throwaway database; its own port)' },
+  { file: 'taxiOfficeCheck.test.js', name: 'Taxi Office Check over HTTP: served hidden, one anonymous row per completion', arms: 'QUIZ_TEST_DATABASE_URL (same throwaway database; its own port)' },
   { file: 'driveBackup.test.js', name: 'weekly database backup to Drive, the real script against a mock Drive', arms: 'BACKUP_TEST_DATABASE_URL (any seeded database; the suite only reads it) plus pg_dump, curl and jq on the PATH' },
   { file: 'abacusOffice.test.js', name: 'the Abacus office over HTTP, model and mailbox stubbed', arms: 'ABACUS_OFFICE_TEST_DATABASE_URL (a throwaway database; the suite drops and recreates its tables)' },
   { file: 'abacusOfficeWrite.test.js', name: 'the Write worker over HTTP, model and mailbox stubbed', arms: 'ABACUS_OFFICE_TEST_DATABASE_URL (works in a schema of its own)' },
