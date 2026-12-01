@@ -11417,6 +11417,16 @@ for the preview.
 
 ### The office gets its own worker chat (30/11/2026): PROPOSED, starts when Tom starts it
 
+**Started (seen 1 December 2026).** Main now carries that worker's own
+releases of 30 November and 1 December 2026 (`940544c` to `5fc8160`), which
+include the three features that were waiting (`a7fa9a0`, `37b67ae`,
+`20aa88b`). So from here this chat changes no office file. The branch
+`claude/new-session-hbgp04` is BEHIND main on the office and does not merge
+with it cleanly (`abacus-office/public/office.css`, `test/gatedSuites.test.js`),
+and it still holds `2836569`. **Never merge this branch into main.** Website
+work is built on a branch cut from `origin/main` and brought here by
+cherry-pick; it is released by cherry-picking that one commit onto main.
+
 Tom, 30 November 2026: "I think we need a seperate chat worker for a2b
 staff", then "a new worker chat for creating it ... we would need either a
 brief for the new chat or the new project, your call". Dan cancelled that
@@ -11949,3 +11959,81 @@ work with us". Leave the marker row in place.
   `15GYPhHKkyjfptbnkoR4HRbqNNqNSpxamYHyWD0Hz6xY`); a check on a real phone;
   the `/thank-you` wording.
 - The first mock-up Tom saw is on branch `mockup/home-apply` (not for main).
+
+
+## Taxi Office Check: a scorecard for taxi operators (BUILT 01/12/2026, NOT LIVE)
+
+Tom, 1 December 2026: "score card marketing? would it help?" This worker's
+answer: not as a general build, because three scorecards already exist and
+are parked, and a scorecard turns visitors into leads without creating any;
+it earns its place only as the page an advert or outreach email points at,
+for one audience. Recommended trying that first with the existing Owner
+Dependency Quiz. Tom chose "taxi". Brand OS (22 October 2026), 01 and the
+Handoff Log were read first. Proposal with every word of the page, for
+Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
+
+- **What it is:** `/taxi-and-private-hire-operators/office-check`
+  (`lib/taxiOfficeCheck.js`, `routes/taxiOfficeCheck.js`,
+  `views/taxi-office-check.ejs`, `test/taxiOfficeCheck.test.js`). Eight
+  questions, one at a time, about two minutes. No name, email or
+  verification screen. The result shows at once: "N of 8 covered", each area
+  marked Covered, Depends on who is in or Rests on memory with the
+  operator's own answer, and for an area that is not covered one line on
+  what the office workspace does.
+- **Every word of the questions and the result lives in the lib**, and the
+  page gets it as data. Each "what helps" line is a claim the office
+  workspace page already makes, in its words; the proof paragraph is that
+  page's sentence about Tom's firm; question 8 leans on the taxi operators
+  page ("our Commercial Review starts"). The test ties each to its page and
+  fails if one drifts or claims more. No price, no figure of any kind in the
+  rules (no lost bookings, money or error rate), no banned wording, no "AI",
+  and nothing that tells an operator their office is badly run. The
+  questions and answers themselves are this worker's wording and are Tom's
+  to change.
+- **The heading follows the figure:** bands are by areas covered (6 to 8,
+  3 to 5, 0 to 2). The first build banded on the total score and headed a
+  "2 of 8 covered" result "Most of it works"; found in the browser, pinned
+  by test.
+- **Call to action:** the existing enquiry form with the workspace page's
+  wording (`TAXI_WORKSPACE_CONTACT`, "Book a 15 minute walk through"), so
+  the Contact conversion on `/thank-you` is unchanged. The result is put in
+  the form's message box, where the visitor sees it, and never over words
+  they typed themselves. Links to the workspace page and the public demo
+  staff portal page, never the office login.
+- **Hidden like the start-up page:** noindex as a tag and an
+  `X-Robots-Tag` header, out of the sitemap, the menu and the footer, and no
+  other file under `views`, `lib`, `routes`, `db`, `public/js` or
+  `taxi-demo/lib` may name the path. Not robots-disallowed, so an advert's
+  crawler can fetch it.
+- **What is recorded:** `POST /api/taxi-office-check/complete` writes one
+  anonymous row per completion id to `taxi_office_check_completions`
+  (answers, score worked out on the server, attribution) and one `leads` row
+  of kind `taxi_office_check` with no name or email and the one line result
+  (shown as "Taxi Office Check" in the Leads panel). No email is sent for a
+  completion. A retry or double tap counts once. 20 an hour per address.
+  The boot log prints `Taxi Office Check: N completed in the last 7 days, N
+  in the last 30, N in all`, so the count can be read from a deploy log.
+  GA4 events `taxi_office_check_start`, `_question_answered`, `_complete`,
+  `_cta_click`. The Privacy page already covers "your answers to a website
+  tool", so it was not changed.
+- **Tests:** 18 in `test/taxiOfficeCheck.test.js` (the HTTP half gated on
+  `QUIZ_TEST_DATABASE_URL`, port 3975, declared in gatedSuites); four
+  planted faults each turned one red (banding on the wrong figure, the
+  noindex header removed, the score taken from the browser, a help line
+  claiming more than the workspace page). Full suite on a fresh database:
+  2,075 tests, 2,036 pass, 37 skipped, 2 fail, both the known date-sensitive
+  ones. Chromium at desktop and iPhone 13 with five sets of answers, and at
+  320, 360, 768 and 1024 pixels: the screen matched the rules, no sideways
+  scroll, no page errors, the Start button on the first screen. Not tested:
+  a real phone, real operators, anything live.
+- **Where the code is:** built on `feature/taxi-office-check` from
+  `origin/main` `5fc8160` (local only) and cherry-picked onto
+  `claude/new-session-hbgp04` as `017a53b`. **To release: cherry-pick
+  `017a53b` onto main. Do not merge the working branch** (see "The office
+  gets its own worker chat").
+- **Waiting on Tom, one at a time:** the wording; then whether it goes
+  live, hidden; then what points at it. An advert is the Google Ads
+  worker's job (the Meta taxi campaign could send people here in place of
+  the taxi websites page) and an email to operators is the Opportunity
+  Builder's; this worker changes neither. The name "Taxi Office Check" is
+  this worker's suggestion.
