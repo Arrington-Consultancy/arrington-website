@@ -117,6 +117,12 @@ async function main() {
   app.listen(PORT, () => console.log(`Abacus office running on port ${PORT}`));
 
   if (ai.aiEnabled()) ai.probe().then((r) => console.log(`Abacus office AI probe: ${r.ok ? 'ok, ' : 'FAILED, '}${r.message}`)).catch(() => {});
+  // A one-off look at what the real AI writes (lib/writeCheck.js). Does
+  // nothing unless ABACUS_OFFICE_WRITE_CHECK is set, and only with the AI on.
+  if (ai.aiEnabled() && require('./lib/writeCheck').labelOf()) {
+    const wcBrand = (f.brands || []).find((b) => b.id === 'a2b') || (f.brands || [])[0];
+    office.firmFor({ brand: wcBrand ? wcBrand.id : '' }).then((firmFor) => require('./lib/writeCheck').run({ today: office.today(), firm: firmFor, company: wcBrand ? wcBrand.name : f.name })).catch(() => {});
+  }
 
   const baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, '');
   const guarded = (name, fn) => async () => { try { await fn(); } catch (e) { console.error(`Abacus office: ${name} failed`, e.message); } };
