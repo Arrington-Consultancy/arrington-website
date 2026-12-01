@@ -218,6 +218,17 @@ test('writing about a booking: every missing item is asked for by name, from the
     assert.match(sys, /ask for the whole list/);
     assert.match(sys, /Do not say the car is booked or confirmed unless staff said it is/);
     assert.match(sys, /Never ask for something already given/);
+    // Tom, 1 December 2026: luggage is a pointless question on a run to a
+    // hospital. It is asked only for airports, ports and trips to a station.
+    assert.match(sys, /ask whether there is any large luggage only when the journey is to or from an airport/);
+    assert.match(sys, /do not mention luggage at all/);
+    assert.ok(!REQUIRED.some(([, , ask]) => /luggage/i.test(ask)), 'luggage is not on the list every booking is asked for');
+  }
+  {
+    const aiLib = require('../abacus-office/lib/ai');
+    const src = require('fs').readFileSync(require.resolve('../abacus-office/lib/ai'), 'utf8');
+    assert.ok(aiLib && /do not mention luggage at all/.test(src), 'the inbox worker has the same luggage rule');
+    assert.ok(!/whether there is much luggage/.test(src));
   }
   // A letter to the council is not a booking.
   assert.doesNotMatch(composeLib.composeSystem('2026-11-30', f, { kind: 'council_new', relationship: 'formal', company: 'A2B Cornwall', staffName: 'Meg' }), /ABOUT A TAXI BOOKING/);
