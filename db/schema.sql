@@ -120,6 +120,20 @@ CREATE TABLE IF NOT EXISTS quiz_completions (
 );
 CREATE INDEX IF NOT EXISTS idx_quiz_completions_created ON quiz_completions (created_at);
 
+-- Taxi Office Check (1 December 2026, routes/taxiOfficeCheck.js): one row
+-- per completed check, keyed by the id the browser mints when the first
+-- question is shown. Anonymous: the eight option indexes, the score worked
+-- out on the server and where the visit came from. No name, email or phone.
+-- The primary key is what makes a retry or a double tap count once.
+CREATE TABLE IF NOT EXISTS taxi_office_check_completions (
+    completion_id VARCHAR(64) PRIMARY KEY,
+    score INTEGER NOT NULL,
+    answers JSONB NOT NULL DEFAULT '[]'::jsonb,
+    attribution JSONB NOT NULL DEFAULT '{}'::jsonb,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS idx_taxi_office_check_created_at ON taxi_office_check_completions (created_at DESC);
+
 -- Market Ready Test — standalone, unpublished tool (not part of the
 -- pages/content CMS). Holds the business details, the ten multiple-choice
 -- answers, the optional free-text context, and the deterministically

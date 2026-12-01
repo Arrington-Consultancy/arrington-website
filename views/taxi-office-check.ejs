@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <%- include('partials/google-tag') %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxi Office Check | Arrington Consultancy</title>
+    <%# HIDDEN PAGE (1 December 2026) until Tom releases it. noindex here and
+        as an X-Robots-Tag header from the route. Not in the sitemap, the
+        navigation or the footer, and linked from no other page. Every word a
+        visitor reads in the questions and the result comes from
+        lib/taxiOfficeCheck.js; see routes/taxiOfficeCheck.js for the rules. %>
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for.">
+    <link rel="canonical" href="https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Taxi Office Check | Arrington Consultancy">
+    <meta property="og:description" content="Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for.">
+    <meta property="og:url" content="https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check">
+    <meta property="og:image" content="https://www.arringtonconsultancy.com/img/logo">
+    <meta name="csrf-token" content="<%= csrfToken %>">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <style nonce="<%= nonce %>">
+        :root {
+            <% for (const [prop, val] of Object.entries(theme.vars)) { %>
+            <%= prop %>: <%= val %>;
+            <% } %>
+            --tc-covered: #5fa783;
+            --tc-covered-bg: rgba(74,143,106,0.14);
+            --tc-depends: #d49a4c;
+            --tc-depends-bg: rgba(201,138,62,0.14);
+            --tc-memory: #d4756d;
+            --tc-memory-bg: rgba(192,82,74,0.14);
+        }
+        * { box-sizing: border-box; }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+        body { margin: 0; font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--text); line-height: 1.6; }
+        <%- include('partials/site-chrome-styles') %>
+
+        h1, h2, h3 { font-family: 'Poppins', 'DM Sans', sans-serif; font-weight: 600; color: var(--text-bright); line-height: 1.2; margin: 0; }
+        p { color: var(--text); margin: 0 0 1.2rem; }
+        [hidden] { display: none !important; }
+
+        .btn { display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 600; padding: 0.75rem 1.6rem; border-radius: 3px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+        .btn-primary { background: var(--accent); color: var(--black); border-color: var(--accent); }
+        .btn-primary:hover, .btn-primary:focus-visible { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+        main { padding: calc(var(--site-chrome) + 2.75rem) 0 4.5rem; min-height: 78vh; }
+        .tc-wrap { max-width: 660px; margin: 0 auto; padding: 0 1.5rem; }
+        .tc-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--accent); margin-bottom: 1rem; display: block; }
+        .tc-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); padding-bottom: 2px; }
+        .tc-link:hover, .tc-link:focus-visible { border-bottom-color: var(--accent); }
+        .tc-screen:focus { outline: none; }
+
+        /* INTRO */
+        h1 { font-size: clamp(1.75rem, 5.2vw, 2.5rem); margin-bottom: 1.1rem; text-wrap: balance; }
+        .tc-lede { font-size: 1.12rem; color: var(--text-bright); margin-bottom: 1rem; }
+        .tc-proof { font-size: 0.97rem; color: var(--text-muted); margin-bottom: 1.8rem; }
+        .tc-facts { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; font-size: 0.9rem; color: var(--text-muted); }
+        .tc-facts li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 0.55rem; vertical-align: middle; }
+
+        /* QUESTIONS */
+        .tc-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+        .tc-progress-text { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .tc-progress progress { flex: 1; height: 4px; border: 0; border-radius: 2px; overflow: hidden; background: var(--charcoal); appearance: none; -webkit-appearance: none; }
+        .tc-progress progress::-webkit-progress-bar { background: var(--charcoal); }
+        .tc-progress progress::-webkit-progress-value { background: var(--accent); }
+        .tc-progress progress::-moz-progress-bar { background: var(--accent); }
+        .tc-question { font-size: clamp(1.3rem, 4.2vw, 1.65rem); margin-bottom: 1.6rem; text-wrap: balance; }
+        .tc-options { display: flex; flex-direction: column; gap: 0.7rem; margin: 0; padding: 0; list-style: none; }
+        .tc-option { width: 100%; text-align: left; font-family: 'DM Sans', sans-serif; font-size: 1.02rem; line-height: 1.45; color: var(--text-bright); background: var(--near-black); border: 1px solid var(--mid-grey); border-radius: 6px; padding: 1rem 1.15rem; cursor: pointer; min-height: 56px; transition: border-color 0.15s, background 0.15s; }
+        .tc-option:hover, .tc-option:focus-visible { border-color: var(--accent); background: var(--dark-grey); outline: none; }
+        .tc-option[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--near-black)); }
+        .tc-back { margin-top: 1.6rem; background: none; border: 0; padding: 0.4rem 0; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; color: var(--text-muted); cursor: pointer; }
+        .tc-back:hover, .tc-back:focus-visible { color: var(--text-bright); outline: none; text-decoration: underline; }
+
+        /* RESULT */
+        .tc-result-head { margin-bottom: 2rem; }
+        .tc-figure { font-family: 'Poppins', 'DM Sans', sans-serif; font-weight: 600; color: var(--accent); font-size: clamp(2.3rem, 9vw, 3.4rem); line-height: 1; margin: 0 0 0.9rem; font-variant-numeric: tabular-nums; }
+        .tc-figure small { font-size: 0.36em; font-weight: 500; color: var(--text-muted); letter-spacing: 0.02em; margin-left: 0.35em; }
+        .tc-early { margin: 0; font-size: 0.97rem; }
+        .tc-result-head h2 { font-size: clamp(1.3rem, 4.2vw, 1.6rem); margin-bottom: 0.9rem; text-wrap: balance; }
+        .tc-rows { list-style: none; margin: 0 0 2.2rem; padding: 0; border: 1px solid var(--mid-grey); border-radius: 6px; background: var(--near-black); }
+        .tc-row { padding: 1.05rem 1.15rem; border-top: 1px solid var(--border); }
+        .tc-row:first-child { border-top: 0; }
+        .tc-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem 1rem; flex-wrap: wrap; margin-bottom: 0.3rem; }
+        .tc-row-area { font-weight: 700; color: var(--text-bright); }
+        .tc-pill { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.22rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+        .tc-pill-covered { color: var(--tc-covered); background: var(--tc-covered-bg); }
+        .tc-pill-depends { color: var(--tc-depends); background: var(--tc-depends-bg); }
+        .tc-pill-memory { color: var(--tc-memory); background: var(--tc-memory-bg); }
+        .tc-row-answer { font-size: 0.95rem; color: var(--text-muted); margin: 0; }
+        .tc-row-help { font-size: 0.97rem; color: var(--text); margin: 0.55rem 0 0; }
+        .tc-proof-para { border-left: 2px solid var(--accent); padding-left: 1.1rem; margin-bottom: 2.2rem; color: var(--text-bright); }
+        .tc-next h2 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+        .tc-next-links { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.7rem 1.8rem; font-size: 0.97rem; }
+        .tc-next-note { font-size: 0.9rem; color: var(--text-muted); margin: 1.2rem 0 0; }
+        .tc-again { margin-top: 2.4rem; }
+
+        @media (max-width: 600px) {
+            main { padding-top: calc(var(--site-chrome) + 1.75rem); }
+            .tc-wrap { padding: 0 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+    <%- include('partials/site-header', { currentPage: { slug: 'taxi-and-private-hire-operators/office-check' }, navPages, canEdit: false, content, pageContact }) %>
+
+    <main>
+        <div class="tc-wrap">
+
+            <%# INTRO: what a visitor sees with no script and before they start. %>
+            <section class="tc-screen" id="tc-intro" tabindex="-1" data-screen="intro">
+                <span class="tc-label"><%= check.name %></span>
+                <h1>Where do mistakes get through in your office?</h1>
+                <p class="tc-lede">Eight questions about how your office handles bookings, complaints and licensing dates. You see straight away what is covered and what rests on somebody remembering.</p>
+                <p class="tc-proof">Written by Tom Arrington, who owned and ran Abacus and Falmouth Taxis in Cornwall for nearly twenty years.</p>
+                <button type="button" class="btn btn-primary" id="tc-start">Start the check</button>
+                <noscript><p class="tc-next-note">The check needs JavaScript switched on. You can also tell us about your office using the form at the bottom of this page.</p></noscript>
+                <ul class="tc-facts">
+                    <li>Eight questions</li>
+                    <li>About two minutes</li>
+                    <li>No email asked for</li>
+                </ul>
+            </section>
+
+            <%# QUESTIONS: one at a time, filled in by the script below. %>
+            <section class="tc-screen" id="tc-quiz" tabindex="-1" data-screen="quiz" hidden>
+                <div class="tc-progress">
+                    <span class="tc-progress-text" id="tc-progress-text"></span>
+                    <progress id="tc-progress-bar" max="<%= check.questions.length %>" value="0" aria-hidden="true"></progress>
+                </div>
+                <span class="tc-label" id="tc-area"></span>
+                <h2 class="tc-question" id="tc-question"></h2>
+                <ul class="tc-options" id="tc-options"></ul>
+                <button type="button" class="tc-back" id="tc-back">Back</button>
+            </section>
+
+            <%# RESULT: worked out from the answers by fixed rules. %>
+            <section class="tc-screen" id="tc-result" tabindex="-1" data-screen="result" hidden>
+                <div class="tc-result-head">
+                    <span class="tc-label">Your result</span>
+                    <p class="tc-figure" id="tc-figure"></p>
+                    <h2 id="tc-heading"></h2>
+                    <p id="tc-text"></p>
+                    <p class="tc-early"><a class="tc-link" href="#conversation" id="tc-cta-early">Book a 15 minute walk through</a></p>
+                </div>
+                <ul class="tc-rows" id="tc-rows"></ul>
+                <p class="tc-proof-para" data-proof><%= proof %></p>
+                <div class="tc-next">
+                    <h2>See how it would work in your office</h2>
+                    <p>We can take you through the office workspace in 15 minutes, using the parts your answers point to.</p>
+                    <a href="#conversation" class="btn btn-primary" id="tc-cta">Book a 15 minute walk through</a>
+                    <p class="tc-next-note" id="tc-message-note" hidden>Your result is in the message box below, so it arrives with your enquiry. Change it or take it out if you like.</p>
+                    <p class="tc-next-links">
+                        <a class="tc-link" href="<%= workspacePath %>" data-workspace-link>See the office workspace</a>
+                        <a class="tc-link" href="<%= staffPortalPath %>" data-demo-link>See it working in our demo office</a>
+                    </p>
+                </div>
+                <button type="button" class="tc-back tc-again" id="tc-again">Start again</button>
+            </section>
+
+        </div>
+    </main>
+
+    <%- include('partials/site-footer', { canEdit: false, pageContact, content }) %>
+    <script type="application/json" id="tc-data"><%- JSON.stringify({ check, completePath }).replace(/</g, '\\u003c') %></script>
+    <script nonce="<%= nonce %>">
+        <%- include('partials/site-chrome-script') %>
+    </script>
+    <script nonce="<%= nonce %>">
+    (function () {
+        var raw = document.getElementById('tc-data');
+        if (!raw) return;
+        var data = JSON.parse(raw.textContent);
+        var check = data.check;
+        var Q = check.questions;
+        var answers = [];
+        var current = 0;
+        var completionId = '';
+        var lastPrefill = '';
+
+        var screens = {
+            intro: document.getElementById('tc-intro'),
+            quiz: document.getElementById('tc-quiz'),
+            result: document.getElementById('tc-result')
+        };
+        var optionsEl = document.getElementById('tc-options');
+
+        function track(name, params) {
+            if (typeof gtag === 'function') {
+                var p = params || {};
+                p.event_category = 'tool';
+                gtag('event', name, p);
+            }
+        }
+
+        function show(name) {
+            Object.keys(screens).forEach(function (k) { screens[k].hidden = k !== name; });
+            var el = screens[name];
+            var top = el.getBoundingClientRect().top + window.pageYOffset - 150;
+            window.scrollTo(0, top < 0 ? 0 : top);
+            el.focus({ preventScroll: true });
+        }
+
+        function newId() {
+            var bytes = new Uint8Array(16);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+            } else {
+                for (var i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            return Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        }
+
+        function renderQuestion() {
+            var q = Q[current];
+            document.getElementById('tc-progress-text').textContent = 'Question ' + (current + 1) + ' of ' + Q.length;
+            document.getElementById('tc-progress-bar').value = current;
+            document.getElementById('tc-area').textContent = q.area;
+            document.getElementById('tc-question').textContent = q.question;
+            optionsEl.textContent = '';
+            q.options.forEach(function (opt, i) {
+                var li = document.createElement('li');
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'tc-option';
+                btn.textContent = opt.text;
+                btn.setAttribute('aria-pressed', answers[current] === i ? 'true' : 'false');
+                btn.addEventListener('click', function () { choose(i); });
+                li.appendChild(btn);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        var moving = false;
+        function choose(i) {
+            if (moving) return;
+            moving = true;
+            answers[current] = i;
+            Array.prototype.forEach.call(optionsEl.querySelectorAll('.tc-option'), function (b, n) {
+                b.setAttribute('aria-pressed', n === i ? 'true' : 'false');
+            });
+            track('taxi_office_check_question_answered', { question_number: current + 1 });
+            window.setTimeout(function () {
+                moving = false;
+                if (current < Q.length - 1) {
+                    current += 1;
+                    renderQuestion();
+                    show('quiz');
+                } else {
+                    showResult();
+                }
+            }, 220);
+        }
+
+        // The same rules as lib/taxiOfficeCheck.js scoreAnswers, on the data
+        // that module handed the page.
+        function work() {
+            var score = 0;
+            var rows = Q.map(function (q, i) {
+                var opt = q.options[answers[i]];
+                score += opt.score;
+                var state = check.states[opt.score];
+                return { area: q.area, answer: opt.text, score: opt.score, state: state.key, stateLabel: state.label, help: opt.score > 0 ? q.help : '' };
+            });
+            var covered = rows.filter(function (r) { return r.score === 0; }).length;
+            var band = check.bands[check.bands.length - 1];
+            for (var b = 0; b < check.bands.length; b++) {
+                if (covered >= check.bands[b].minCovered) { band = check.bands[b]; break; }
+            }
+            return { score: score, covered: covered, total: Q.length, band: band, text: covered === Q.length ? check.allCoveredText : band.text, rows: rows };
+        }
+
+        function summary(r) {
+            function names(state) {
+                return r.rows.filter(function (row) { return row.state === state; }).map(function (row) { return row.area; });
+            }
+            var parts = [check.name + ': ' + r.covered + ' of ' + r.total + ' covered.'];
+            var memory = names('memory');
+            var depends = names('depends');
+            if (memory.length) parts.push('Rests on memory: ' + memory.join(', ') + '.');
+            if (depends.length) parts.push('Depends on who is in: ' + depends.join(', ') + '.');
+            return parts.join(' ');
+        }
+
+        function showResult() {
+            var r = work();
+            var figure = document.getElementById('tc-figure');
+            figure.textContent = r.covered + ' of ' + r.total;
+            var small = document.createElement('small');
+            small.textContent = 'covered';
+            figure.appendChild(small);
+            document.getElementById('tc-heading').textContent = r.band.heading;
+            document.getElementById('tc-text').textContent = r.text;
+
+            var list = document.getElementById('tc-rows');
+            list.textContent = '';
+            r.rows.forEach(function (row) {
+                var li = document.createElement('li');
+                li.className = 'tc-row';
+                li.setAttribute('data-state', row.state);
+                var top = document.createElement('div');
+                top.className = 'tc-row-top';
+                var area = document.createElement('span');
+                area.className = 'tc-row-area';
+                area.textContent = row.area;
+                var pill = document.createElement('span');
+                pill.className = 'tc-pill tc-pill-' + row.state;
+                pill.textContent = row.stateLabel;
+                top.appendChild(area);
+                top.appendChild(pill);
+                li.appendChild(top);
+                var ans = document.createElement('p');
+                ans.className = 'tc-row-answer';
+                ans.textContent = 'You said: ' + row.answer;
+                li.appendChild(ans);
+                if (row.help) {
+                    var help = document.createElement('p');
+                    help.className = 'tc-row-help';
+                    help.textContent = row.help;
+                    li.appendChild(help);
+                }
+                list.appendChild(li);
+            });
+
+            // The result goes into the enquiry form's message box, where the
+            // visitor can see it, unless they have typed something of their own.
+            var box = document.querySelector('#leadForm textarea[name="message"]');
+            var note = document.getElementById('tc-message-note');
+            if (box && (box.value === '' || box.value === lastPrefill)) {
+                lastPrefill = summary(r);
+                box.value = lastPrefill;
+                note.hidden = false;
+            } else {
+                note.hidden = true;
+            }
+
+            show('result');
+            track('taxi_office_check_complete', { score: r.score, covered: r.covered, band: r.band.key });
+
+            // One anonymous row per completion, so completions can be counted.
+            // The server works the score out again from the answers.
+            var token = document.querySelector('meta[name="csrf-token"]');
+            fetch(data.completePath, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token ? token.content : '' },
+                body: JSON.stringify({
+                    completionId: completionId,
+                    answers: answers.slice(0, Q.length),
+                    attribution: window.__leadAttribution ? window.__leadAttribution() : {}
+                })
+            }).catch(function () {});
+        }
+
+        function start() {
+            answers = [];
+            current = 0;
+            completionId = newId();
+            renderQuestion();
+            show('quiz');
+            track('taxi_office_check_start');
+        }
+
+        document.getElementById('tc-start').addEventListener('click', start);
+        document.getElementById('tc-again').addEventListener('click', start);
+        document.getElementById('tc-back').addEventListener('click', function () {
+            if (moving) return;
+            if (current === 0) { show('intro'); return; }
+            current -= 1;
+            renderQuestion();
+            show('quiz');
+        });
+        document.getElementById('tc-cta').addEventListener('click', function () {
+            track('taxi_office_check_cta_click', { cta_position: 'end' });
+        });
+        document.getElementById('tc-cta-early').addEventListener('click', function () {
+            track('taxi_office_check_cta_click', { cta_position: 'top' });
+        });
+    })();
+    </script>
+</body>
+</html>
