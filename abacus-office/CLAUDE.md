@@ -166,6 +166,25 @@ plus `20aa88b`, then the work of 30 November on top):**
    class name to avoid: `.to-fleet-soon` already exists from the Tidewell
    office; the car list uses `.to-car-*`.
 
+7. Write knows what a booking needs (1 December 2026): the `BOOKINGS`
+   block in `lib/compose.js`, built from `dispatch.REQUIRED`, for every
+   kind but council and outreach. A reply about a journey asks for each
+   missing item by name (never "a few details"), repeats back what was
+   given and never says a job is booked unless staff said so. Tests in
+   `test/abacusOfficeWrite.test.js`.
+8. Write check (1 December 2026): `lib/writeCheck.js`. With the AI on and
+   `ABACUS_OFFICE_WRITE_CHECK=<label>` set, the server at boot asks the
+   real AI to answer one made-up Truro booking and logs the reply as
+   `Abacus office write check <label>: {...}`. Unset or empty, nothing
+   runs. Used once on the preview (label `truro-1`), then set back to
+   empty. Never set it on live without Tom's word.
+
+**RELEASED 1 December 2026, about 09:13 UTC, on Tom's word ("need to
+merge the chnagse on to the site as well"):** main `5e6aab6` carries
+items 6 to 8. Approved computers stays OFF on live
+(`ABACUS_OFFICE_DEVICES` unset there); switching it on is Tom's separate
+word, after Dan says who is held. 215 of 215 tests before the merge.
+
 The merge kept both sides in `public/office.css` and
 `test/gatedSuites.test.js`. It does not contain `2836569` and changes no
 root `CLAUDE.md`. Releasing it is a merge of this branch into main, on

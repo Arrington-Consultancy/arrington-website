@@ -52,7 +52,7 @@ const REQUIRED = [
   ['destination', 'a destination', 'where they are going'],
   ['name', 'the passenger\'s name', 'the passenger\'s name'],
   ['phone', 'a phone number', 'a mobile number for the driver'],
-  ['passengers', 'how many passengers', 'how many people are travelling (and any large luggage), so the right size of car is sent']
+  ['passengers', 'how many passengers', 'how many people are travelling, so the right size of car is sent']
 ];
 // What is ENOUGH to book a job (Tom, 28 November 2026: "jobs with missing
 // info should be booked in and replied for missing info when there's

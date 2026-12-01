@@ -90,6 +90,7 @@ const BOOKINGS = [
   '- If you cannot tell what has been given, because staff gave you no email and no details, ask for the whole list.',
   '- Repeat back what the customer did give (the day, the time, where from and where to), so they can see it was read.',
   '- Do not say the car is booked or confirmed unless staff said it is. Say the office will confirm once it has the rest.',
+  '- Luggage: ask whether there is any large luggage only when the journey is to or from an airport, a port or a ferry, or is going to a train or coach station. For any other journey (a hospital, a home, a shop, a pub) do not mention luggage at all.',
   '- Never ask for something already given.'
 ].join('\n');
 
