@@ -82,6 +82,15 @@ note in the Website & Hosting Handoff Log. The branch
 
 ## State of the code, 30 November 2026
 
+**RELEASED 30 November 2026, about 17:31 UTC, on Tom's word ("put it
+live"):** main is `940544c`, a merge of this worker's branch; live office
+deployment `4c9ead6c`, boot log read. Everything numbered 1 to 5 below is
+now live. On live the car list shows nothing (no `ABACUS_OFFICE_FLEET`
+there), no address is listed, and the approved-device routes (6) are
+switched off: they answer Not found and no device counts unless
+`ABACUS_OFFICE_DEVICES=on`, which is set nowhere. The two paragraphs
+below describe the state before that release.
+
 **Live (main `b44567d`, office deployment `416de6bc`, 29 November 2026):**
 no mailbox (`ABACUS_OFFICE_MAIL_DRIVER=none`), bookings keyed into iCabbi by
 hand, AI on, alerts on screen only, three companies, three login levels
@@ -133,17 +142,29 @@ plus `20aa88b`, then the work of 30 November on top):**
    (set on the preview, never on live), and never given to the AI. The
    real dates are to come from iCabbi; nothing reads iCabbi for them yet.
    `test/abacusOfficeFleet.test.js` (two planted faults watched red).
-6. Approved devices, UNFINISHED (commit `fff1a5f`): Tom's decision that
-   sign in is held by approved devices as well as a fixed address, with
-   who is held set per person. Written: the rule (`addresses.isHeld`,
-   `check` with `devices` and `deviceHash`), the `devices` table,
-   `users.held`, the store, and the routes (`/device/ask`,
-   `/device-help/:id/approve|refuse`, `/settings/devices`, the `held`
-   action on Users). NOT written: every screen (the ask button on the
-   turned-away page, the list on Today, Settings, the Users setting) and
-   its own tests. With no device approved the check behaves as before.
-   Paused on Tom's instruction. A CSS class name to avoid: `.to-fleet-soon`
-   already exists from the Tidewell office; the car list uses `.to-car-*`.
+6. Approved computers (30 November 2026; finished the same evening, on
+   the preview only, NOT live): a held person gets in from a listed
+   address, from an office computer approved for their company, or from a
+   device approved for them alone (`addresses.isHeld`, `check` with
+   `devices` and `deviceHash`). Who is held is set per person on Users
+   (`users.held`: null is the usual rule, operators held and managers
+   not); the owner is never held. A browser carries a random token in an
+   httpOnly cookie (`abacus.device`, 400 days) and only its SHA-256 is
+   kept (table `devices`). The owner approves the computer they are on in
+   Settings; anyone turned away with the right password can ask
+   (`/device/ask`), a manager who could give that person a password
+   decides on Today (`/device-help/:id/approve|refuse`), as an office
+   computer or for that person only; the owner removes one in Settings.
+   A company is locked once it has a listed address or an office computer;
+   a person's own device locks nobody. **Everything is behind
+   `ABACUS_OFFICE_DEVICES=on`** (`devicesOn` in `createApp`): unset, every
+   device route is Not found and no device counts. Set on the preview
+   only. `test/abacusOfficeDevices.test.js` (five planted faults each
+   turned a test red). Known limits: the approval lives in one browser, so
+   a private window, another browser or cleared data means asking again,
+   and somebody with hands on an approved machine could copy it. A CSS
+   class name to avoid: `.to-fleet-soon` already exists from the Tidewell
+   office; the car list uses `.to-car-*`.
 
 The merge kept both sides in `public/office.css` and
 `test/gatedSuites.test.js`. It does not contain `2836569` and changes no
@@ -163,6 +184,7 @@ node --test test/abacusOffice*.test.js test/gatedSuites.test.js \
 
 - 30 November 2026, on merge `21eae16`: 200 tests, 200 pass, 0 fail.
   With the council record and the car list (`67a0d0f`): 210 of 210.
+  With approved computers finished: 213 of 213.
   (29 November: 183 on main, 198 at `20aa88b`.)
 - The AI is stood in for; no key is used locally.
 - Each fix or feature needs a test that was watched failing without it.

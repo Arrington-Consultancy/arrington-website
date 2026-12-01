@@ -694,3 +694,8 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
   .to-fleet-line { flex-wrap: nowrap; white-space: nowrap; font-size: 0.875rem; }
   .to-fleet-line .to-small { display: none; }
 }
+
+/* Approved computers (30 November 2026): the ask on the turned-away page
+   and the manager's form on Today. */
+.to-elsewhere-h { font-size: 1.1rem; margin: 1.2rem 0 0.3rem; }
+.to-ask-form { display: grid; gap: 0.5rem; }

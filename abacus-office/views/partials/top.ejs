@@ -77,6 +77,10 @@
     <% if (_user && _asks.length && _section !== 'today') { %>
       <p class="to-note to-note-warn to-askbar" role="status"><a href="/#password-help"><%= _asks.length === 1 ? (_asks[0].display_name || _asks[0].username) + ' has forgotten their password' : _asks.length + ' people have forgotten their passwords' %></a> and asked for a manager.</p>
     <% } %>
+    <% var _dasks = typeof deviceAsks !== 'undefined' && deviceAsks ? deviceAsks : []; %>
+    <% if (_user && _dasks.length && _section !== 'today') { %>
+      <p class="to-note to-note-warn to-askbar" role="status"><a href="/#device-help"><%= _dasks.length === 1 ? (_dasks[0].display_name || _dasks[0].username) + ' has asked for a computer to be approved' : _dasks.length + ' computers are waiting to be approved' %></a>.</p>
+    <% } %>
     <% if (_flash) { %>
       <p class="to-flash to-flash-<%= _flash.tone %>" role="status"><%= _flash.message %></p>
     <% } %>

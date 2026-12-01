@@ -123,6 +123,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     res.locals.brandLogo = (id) => ((firm.brands || []).find((b) => b.id === id) || {}).logo || '';
     res.locals.barLogo = firm.logo;
     res.locals.manyBrands = (firm.brands || []).length > 1;
+    res.locals.devicesOn = devicesOn;
     res.locals.portal = '';
     res.locals.defaultBrand = firm.mailboxBrand || '';
     res.locals.canSwitchPortal = false;
@@ -324,7 +325,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const token = deviceHashOf(req);
     const waiting = more.waiting !== undefined ? more.waiting : Boolean(token && await store.devicePending(user.id, token));
     res.locals.user = null; res.locals.counts = null; res.locals.canSwitchPortal = false; res.locals.passwordAsks = []; res.locals.deviceAsks = [];
-    res.status(more.status || 403).render('elsewhere', { title: 'Not from here', section: 'login', who: user, where, signedIn, waiting, justAsked: Boolean(more.justAsked), companyName: where.company ? brandName(firm, where.company) : firm.name });
+    res.status(more.status || 403).render('elsewhere', { title: 'Not from here', section: 'login', who: user, where, signedIn, waiting, justAsked: Boolean(more.justAsked), thisAgent: agentOf(req), companyName: where.company ? brandName(firm, where.company) : firm.name });
   };
   const addressLog = String(process.env.ABACUS_OFFICE_ADDRESS_LOG || '').trim() === 'true';
   app.use(async (req, res, next) => {
