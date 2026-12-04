@@ -699,3 +699,6 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
    and the manager's form on Today. */
 .to-elsewhere-h { font-size: 1.1rem; margin: 1.2rem 0 0.3rem; }
 .to-ask-form { display: grid; gap: 0.5rem; }
+
+/* The contract file: its labels are sentences, so they wrap on a phone. */
+.to-pill-wrap { white-space: normal; }

@@ -179,6 +179,33 @@ plus `20aa88b`, then the work of 30 November on top):**
    runs. Used once on the preview (label `truro-1`), then set back to
    empty. Never set it on live without Tom's word.
 
+9. Luggage (1 December 2026, live on main `5fc8160`): the AI asks about
+   large luggage only for airports, ports and trips to a station, in Write
+   and in the inbox worker.
+10. The contract file (4 December 2026, on this worker's branch only, NOT
+   on main, switched off everywhere): `lib/contractFile.js` (pure), tables
+   `contract_items` and `contract_work`, page `/contract`,
+   `views/contract.ejs`. The owner's own file on one dispute with one
+   supplier: the contract, bills, letters both ways, calls, notes, and law
+   a person has looked up. The AI sets out a timeline, finds where the
+   other side broke its terms or contradicted itself, drafts a letter or
+   answers a question, always quoting item numbers. **Owner only, and only
+   where `ABACUS_OFFICE_CONTRACT=on`** (`contractOn` in `createApp`);
+   unset, every route is Not found for the owner too. The other side's
+   name is `ABACUS_OFFICE_CONTRACT_WITH`, never written in this repository.
+   The AI is told it is not the lawyer and to name no case or Act that is
+   not in the file as an item of law; plain code (`unchecked`) then looks
+   for anything shaped like a case or an Act in what it wrote and flags
+   whatever the file does not contain. Legal questions go in a list "for
+   a solicitor to confirm". Nothing is sent; nothing is written to
+   Activity or to a visit (managers read both). One asking is one piece
+   of work (`ask_id`). Items are pasted text, 60,000 characters each;
+   reading a PDF is not built. `test/abacusOfficeContractFile.test.js`
+   (four planted faults each turned a test red). 221 of 221 tests. New
+   scope: Tom's word in chat on 4 December 2026 ("Lets have it ready to
+   be merged"); no price or written scope yet, and the Brief does not
+   yet name it. Not tested with the real AI or a real document.
+
 **RELEASED 1 December 2026, about 09:13 UTC, on Tom's word ("need to
 merge the chnagse on to the site as well"):** main `5e6aab6` carries
 items 6 to 8. Approved computers stays OFF on live

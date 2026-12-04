@@ -31,6 +31,7 @@ const addresses = require('./lib/addresses');
 const passwordHelp = require('./lib/passwordHelp');
 const councilRecord = require('./lib/councilRecord');
 const fleetLib = require('./lib/fleet');
+const contractFile = require('./lib/contractFile');
 const bulkUsersLib = require('./lib/bulkUsers');
 const { CHANNELS, isLogged } = require('./lib/channels');
 const notify = require('./lib/notify');
@@ -51,7 +52,7 @@ function assetVersion(rel) {
   try { return crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'public', rel))).digest('hex').slice(0, 10); } catch { return 'dev'; }
 }
 
-function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, ''), fleetSource = fleetLib.sourceOf(process.env), devicesOn = String(process.env.ABACUS_OFFICE_DEVICES || '').trim() === 'on' }) {
+function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.SESSION_SECRET, production = process.env.NODE_ENV === 'production', aiOn = ai.aiEnabled, now = () => new Date(), alertsEnv = process.env, mailEnv = process.env, dispatchEnv = process.env, fetchImpl = globalThis.fetch, baseUrl = String(process.env.ABACUS_OFFICE_PUBLIC_URL || '').replace(/\/$/, ''), fleetSource = fleetLib.sourceOf(process.env), devicesOn = String(process.env.ABACUS_OFFICE_DEVICES || '').trim() === 'on', contractOn = contractFile.switchedOn(process.env), contractWith = contractFile.otherSide(process.env) }) {
   if (!sessionSecret || sessionSecret.length < 16) throw new Error('SESSION_SECRET must be set (16 characters or more)');
   const store = new Store(pool);
   if (!dispatch) dispatch = createDispatch({ store, env: dispatchEnv, fetch: fetchImpl, prefix: String(firm.short || 'AB').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase() || 'AB' });
@@ -124,6 +125,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     res.locals.barLogo = firm.logo;
     res.locals.manyBrands = (firm.brands || []).length > 1;
     res.locals.devicesOn = devicesOn;
+    res.locals.contractOn = contractOn;
     res.locals.portal = '';
     res.locals.defaultBrand = firm.mailboxBrand || '';
     res.locals.canSwitchPortal = false;
@@ -170,6 +172,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // The one form that carries a file: a staff list as a PDF, sent by the
   // page as text. Everything else keeps the small limit.
   app.use('/users/bulk/read', express.urlencoded({ extended: false, limit: '6mb' }));
+  app.use('/contract/items', express.urlencoded({ extended: false, limit: '512kb' }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(cookieParser());
   app.use(session({
@@ -345,7 +348,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // to break a page; a visit closed as idle is written to the log.
   const logVisits = (rows) => notify.closed(rows);
   app.use((req, res, next) => {
-    if (req.user && !visits.isBackground(req) && req.path !== '/login' && req.path !== '/logout') {
+    if (req.user && !visits.isBackground(req) && req.path !== '/login' && req.path !== '/logout' && !/^\/contract(\/|$)/.test(req.path)) {
       store.touchVisit(req.user, visits.describe(req.method, req.path, req.query)).then(logVisits).catch((e) => console.error('Abacus office: visit not recorded', e.message));
     }
     next();
@@ -493,7 +496,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     if (m) return `/case/${m[1]}`;
     m = /^\/write\/(\d+)\//.exec(req.path);
     if (m) return `/write/${m[1]}`;
-    m = /^\/(settings|users|complaints|write|council|inbox|account|fares)(\/|$)/.exec(req.path);
+    m = /^\/(settings|users|complaints|write|council|inbox|account|fares|contract)(\/|$)/.exec(req.path);
     return m ? `/${m[1]}` : '/';
   };
   const wrap = (fn) => (req, res, next) => fn(req, res, next).catch((e) => {
@@ -1216,6 +1219,67 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
       flash(req, 'ok', 'Removed from the council record. The AI is no longer given it.');
     } else flash(req, 'warn', 'That note had already been removed.');
     res.redirect('/council#council-record');
+  }));
+
+  // The contract file (lib/contractFile.js): the owner's own file on one
+  // dispute with one supplier. Owner only, and only where the server says
+  // ABACUS_OFFICE_CONTRACT=on; otherwise every one of these is Not found,
+  // for the owner too. Nothing here is written to Activity or to a visit,
+  // which managers can read, and nothing is sent anywhere.
+  const contractOnly = (req, res, next) => (contractOn && req.user && req.user.role === 'owner' ? next() : res.status(404).render('missing', { title: 'Not found' }));
+  app.get('/contract', contractOnly, wrap(async (req, res) => {
+    const itemDraft = req.session.contractItemDraft || null; delete req.session.contractItemDraft;
+    const askDraft = req.session.contractAskDraft || null; delete req.session.contractAskDraft;
+    const items = await store.contractItems();
+    res.render('contract', { title: 'Contract file', section: 'contract', items, work: await store.contractWork(), itemDraft, askDraft, kinds: contractFile.KINDS, tasks: contractFile.TASKS, maxBody: contractFile.MAX_BODY, maxAsk: contractFile.MAX_ASK, withName: contractWith, todayYmd: office.today(), askId: crypto.randomBytes(16).toString('hex'), hasContract: items.some((n) => n.kind === 'contract') });
+  }));
+  app.post('/contract/items', contractOnly, wrap(async (req, res) => {
+    const got = contractFile.clean(req.body, { today: office.today() });
+    if (got.error) {
+      req.session.contractItemDraft = { kind: String(req.body.kind || ''), held_on: String(req.body.held_on || '').slice(0, 10), title: String(req.body.title || '').slice(0, 160), body: String(req.body.body || '').slice(0, contractFile.MAX_BODY + 2000) };
+      flash(req, 'warn', `${got.error} Nothing was added.`);
+      return res.redirect('/contract#file');
+    }
+    const row = await store.addContractItem(got.item, req.user);
+    console.log(`Abacus office contract file: item ${row.id} added`);
+    flash(req, 'ok', 'Added to the file. The AI is given it from now on.');
+    res.redirect('/contract#file');
+  }));
+  app.post('/contract/items/:id/remove', contractOnly, wrap(async (req, res) => {
+    const done = await store.removeContractItem(Number(req.params.id) || 0, req.user);
+    if (!done) return res.status(404).render('missing', { title: 'Not found' });
+    flash(req, 'ok', 'Removed from the file. The AI is no longer given it.');
+    res.redirect('/contract#file');
+  }));
+  app.post('/contract/ask', contractOnly, wrap(async (req, res) => {
+    const got = contractFile.cleanAsk(req.body);
+    const keep = () => { req.session.contractAskDraft = { task: String(req.body.task || ''), ask: String(req.body.ask || '').slice(0, contractFile.MAX_ASK) }; };
+    if (got.error) { keep(); flash(req, 'warn', got.error); return res.redirect('/contract#ask'); }
+    if (!aiOn()) { keep(); flash(req, 'warn', 'The AI is switched off, so nothing can be worked out from the file. The file itself is kept.'); return res.redirect('/contract#ask'); }
+    const items = await store.contractItems();
+    if (!items.length) { keep(); flash(req, 'warn', 'The file is empty. Add the contract first, then the letters and bills.'); return res.redirect('/contract#file'); }
+    const askId = /^[a-f0-9]{32}$/.test(String(req.body.ask_id || '')) ? String(req.body.ask_id) : '';
+    if (!askId) { keep(); flash(req, 'warn', 'That page had been open too long. Press the button again.'); return res.redirect('/contract#ask'); }
+    const claim = await store.claimContractWork(askId, got, req.user);
+    if (!claim) { flash(req, 'ok', 'That has already been asked. The answer is below, or will be in a moment.'); return res.redirect('/contract#work'); }
+    try {
+      const w = await contractFile.work({ ai, today: office.today(), firmName: firm.name, ownerName: staffName(req.user), withName: contractWith, task: got.task, ask: got.ask, items });
+      await store.finishContractWork(claim.id, w);
+      flash(req, w.unchecked.length ? 'warn' : 'ok', w.unchecked.length ? 'Done, but it names law that is not in the file. Read the warning on it before you rely on it.' : 'Done. It is at the top of the list below. Check it against the documents before you use it.');
+      return res.redirect(`/contract#work-${claim.id}`);
+    } catch (e) {
+      await store.dropContractWork(claim.id);
+      keep();
+      console.error('Abacus office contract file: the AI could not do it:', e.code || '', String(e.message || e).slice(0, 200));
+      flash(req, 'warn', e.code === 'TRUNCATED' ? 'The answer was too long to finish. Ask for a narrower piece, such as one year or one subject.' : 'The AI could not do that just now. Nothing was kept. Try again in a minute.');
+      return res.redirect('/contract#ask');
+    }
+  }));
+  app.post('/contract/work/:id/remove', contractOnly, wrap(async (req, res) => {
+    const done = await store.removeContractWork(Number(req.params.id) || 0);
+    if (!done) return res.status(404).render('missing', { title: 'Not found' });
+    flash(req, 'ok', 'Removed.');
+    res.redirect('/contract#work');
   }));
 
   // A council fare card for a company, in place of a simple tariff. Only a

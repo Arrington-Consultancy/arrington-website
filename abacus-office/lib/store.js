@@ -556,6 +556,36 @@ class Store {
     return (await this.q('UPDATE council_notes SET removed_at = now(), removed_by_name = $2 WHERE id = $1 AND removed_at IS NULL RETURNING id, title, brand', [id, actor ? (actor.display_name || actor.username) : ''])).rows[0] || null;
   }
 
+  // ---- the contract file (owner only) ----
+  async contractItems() {
+    return (await this.q(`SELECT id, kind, to_char(held_on, 'YYYY-MM-DD') AS held_on, title, body, added_by_name, created_at FROM contract_items WHERE removed_at IS NULL ORDER BY held_on, id`)).rows;
+  }
+  async addContractItem(item, actor) {
+    return (await this.q('INSERT INTO contract_items (kind, held_on, title, body, added_by, added_by_name) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id',
+      [item.kind, item.held_on, item.title, item.body, actor ? actor.id : null, actor ? (actor.display_name || actor.username) : ''])).rows[0];
+  }
+  // null when it has already been removed.
+  async removeContractItem(id, actor) {
+    return (await this.q('UPDATE contract_items SET removed_at = now(), removed_by_name = $2 WHERE id = $1 AND removed_at IS NULL RETURNING id', [id, actor ? (actor.display_name || actor.username) : ''])).rows[0] || null;
+  }
+  async contractWork() {
+    return (await this.q('SELECT id, task, ask, title, body, detail, created_by_name, created_at FROM contract_work WHERE removed_at IS NULL AND body <> \'\' ORDER BY id DESC LIMIT 50')).rows;
+  }
+  // One asking is one piece of work: the form carries an id, and the
+  // second press of the same form finds the row already there. null then.
+  async claimContractWork(askId, { task, ask }, actor) {
+    return (await this.q('INSERT INTO contract_work (ask_id, task, ask, created_by, created_by_name) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (ask_id) DO NOTHING RETURNING id',
+      [askId, task, ask, actor ? actor.id : null, actor ? (actor.display_name || actor.username) : ''])).rows[0] || null;
+  }
+  async finishContractWork(id, w) {
+    await this.q('UPDATE contract_work SET title = $2, body = $3, detail = $4 WHERE id = $1', [id, w.title, w.body, JSON.stringify({ used: w.used, forSolicitor: w.forSolicitor, missing: w.missing, unchecked: w.unchecked })]);
+  }
+  // A claim whose work failed is let go, so the owner can ask again.
+  async dropContractWork(id) { await this.q("DELETE FROM contract_work WHERE id = $1 AND body = ''", [id]); }
+  async removeContractWork(id) {
+    return (await this.q('UPDATE contract_work SET removed_at = now() WHERE id = $1 AND removed_at IS NULL RETURNING id', [id])).rows[0] || null;
+  }
+
   // ---- approved devices ----
   // Every approved device, for the check on each request.
   async approvedDevices() {

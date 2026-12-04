@@ -1,0 +1,80 @@
+<%- include('partials/top', { title: 'Contract file' }) %>
+<% var _d = function (s) { return new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }); }; %>
+<section class="to-section-head">
+  <h1>Contract file</h1>
+  <p class="to-small">Everything about the dispute with <%= withName %>, kept in one place. Only you see this page: no manager or operator can open it, and it is not in Activity. Put the contract, the bills and every letter and email in, and the AI sets out what happened, finds where <%= withName %> broke its own terms or said two different things, and drafts letters for you to check. Nothing is sent from here.</p>
+  <p class="to-note to-note-warn"><strong>This is not legal advice.</strong> The AI works from the documents you put in and nothing else. It is told to name no case or Act unless you have added it to the file, and the office checks what it writes for any it has named anyway. Have a solicitor read anything before it goes to <%= withName %>.</p>
+</section>
+
+<section class="to-panel" id="ask">
+  <h2>Ask the AI to work from the file</h2>
+  <% var _a = askDraft || {}; %>
+  <% if (!aiOn) { %><p class="to-note to-note-warn">The AI is switched off, so nothing can be worked out from the file. The file itself is kept.</p><% } %>
+  <% if (items.length && !hasContract) { %><p class="to-note to-note-warn"><strong>The contract itself is not in the file yet.</strong> Without it the AI can say what was written and when, but nothing about what the contract allows.</p><% } %>
+  <form method="post" action="/contract/ask" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="ask_id" value="<%= askId %>">
+    <label class="to-field"><span>What do you want done?</span><select name="task" required><% Object.keys(tasks).forEach(function (k) { %><option value="<%= k %>"<% if ((_a.task || 'timeline') === k) { %> selected<% } %>><%= tasks[k] %></option><% }) %></select></label>
+    <label class="to-field"><span>Anything to tell it. Needed for a letter or a question.</span><textarea name="ask" rows="4" maxlength="<%= maxAsk %>" placeholder="For a letter: what it should ask for and by when. For a question: the question."><%= _a.ask || '' %></textarea></label>
+    <button type="submit" class="to-btn to-btn-primary" data-busy="Working through the file. This can take a minute..."<% if (!aiOn || !items.length) { %> disabled<% } %>>Do it</button>
+    <% if (!items.length) { %><p class="to-small">Add something to the file first.</p><% } %>
+  </form>
+</section>
+
+<section class="to-panel" id="work">
+  <h2>What the AI has written</h2>
+  <% if (!work.length) { %>
+  <p class="to-empty">Nothing yet.</p>
+  <% } else { %>
+  <ul class="to-record">
+    <% work.forEach(function (w, i) { var det = w.detail || {}; %>
+    <li id="work-<%= w.id %>">
+      <details class="to-details"<% if (i === 0) { %> open<% } %>>
+        <summary><time><%= new Date(w.created_at).toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) %></time> <span class="to-pill to-pill-quiet to-pill-wrap"><%= tasks[w.task] || 'From the file' %></span> <strong><%= w.title %></strong></summary>
+        <% if ((det.unchecked || []).length) { %>
+        <div class="to-note to-note-warn"><p><strong>Named here but not in your file. Do not rely on these until a solicitor has checked them:</strong></p><ul><% det.unchecked.forEach(function (u) { %><li><%= u %></li><% }) %></ul></div>
+        <% } %>
+        <% if (w.ask) { %><p class="to-small">You asked: <%= w.ask %></p><% } %>
+        <p class="to-record-body"><%= w.body %></p>
+        <% if ((det.forSolicitor || []).length) { %><h3>For a solicitor to confirm</h3><ul><% det.forSolicitor.forEach(function (q) { %><li><%= q %></li><% }) %></ul><% } %>
+        <% if ((det.missing || []).length) { %><h3>Not in the file, and would matter</h3><ul><% det.missing.forEach(function (q) { %><li><%= q %></li><% }) %></ul><% } %>
+        <% if ((det.used || []).length) { %><p class="to-small">Worked from <%= det.used.length === 1 ? 'item' : 'items' %> <%= det.used.join(', ') %> of the file.</p><% } %>
+        <p><button type="button" class="to-btn to-btn-quiet" data-copy="<%= w.body %>">Copy it</button></p>
+        <form method="post" action="/contract/work/<%= w.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Remove this from the list?">Remove</button></form>
+      </details>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+</section>
+
+<section class="to-panel" id="file">
+  <h2>The file</h2>
+  <p class="to-small"><%= items.length ? (items.length === 1 ? '1 item' : items.length + ' items') + ', oldest first.' : 'Nothing is in the file yet. Start with the contract itself, then each bill, letter and email with the date on it.' %></p>
+  <% if (items.length) { %>
+  <ul class="to-record">
+    <% items.forEach(function (n) { %>
+    <li>
+      <details class="to-details">
+        <summary><time datetime="<%= n.held_on %>"><%= _d(n.held_on) %></time> <span class="to-pill to-pill-quiet to-pill-wrap"><%= kinds[n.kind] || 'Item' %></span> <strong><%= n.title %></strong> <span class="to-small">Item <%= n.id %></span></summary>
+        <p class="to-record-body"><%= n.body %></p>
+        <form method="post" action="/contract/items/<%= n.id %>/remove"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="to-btn to-btn-quiet" data-confirm="Remove this from the file? The AI will no longer be given it.">Remove from the file</button></form>
+      </details>
+    </li>
+    <% }) %>
+  </ul>
+  <% } %>
+  <h3>Add to the file</h3>
+  <% var _n = itemDraft || {}; %>
+  <form method="post" action="/contract/items" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="to-field-row is-two">
+      <label class="to-field"><span>What it is</span><select name="kind" required><% Object.keys(kinds).forEach(function (k) { %><option value="<%= k %>"<% if ((_n.kind || (hasContract ? 'from_them' : 'contract')) === k) { %> selected<% } %>><%= kinds[k] %></option><% }) %></select></label>
+      <label class="to-field"><span>The date on it</span><input type="date" name="held_on" required max="<%= todayYmd %>" value="<%= _n.held_on || '' %>"></label>
+    </div>
+    <label class="to-field"><span>Title</span><input name="title" maxlength="160" required value="<%= _n.title || '' %>" placeholder="Their reply about the notice period"></label>
+    <label class="to-field"><span>What it says. Paste the whole thing, word for word.</span><textarea name="body" rows="10" maxlength="<%= maxBody %>" required placeholder="Paste the letter, the email, the bill or the contract terms. For a call: who rang whom, and what was said."><%= _n.body || '' %></textarea></label>
+    <button type="submit" class="to-btn to-btn-primary">Add to the file</button>
+  </form>
+</section>
+<%- include('partials/bottom') %>
