@@ -214,6 +214,15 @@ plus `20aa88b`, then the work of 30 November on top):**
    adds the ticked ones, none if any is wrong, once only. A "Text or
    WhatsApp message" kind was added. Where the real papers are kept is in
    the Handoff, not here. 222 of 222 tests.
+   **A telecoms expert in Tom's voice** (Tom, 4 December, same branch):
+   the `TELECOMS` block tells the AI where business telecoms disputes
+   turn (who the contract is with, minimum term and what started it,
+   renewal, notice, early termination charges, equipment on a separate
+   hire agreement, price, what was promised at sale, who signed, service,
+   the size of the business). It names no Act, case or regulator's rule,
+   and a test holds it to that. Everything is written to the office's
+   `WRITING` rules (Tom's 01A voice); a letter ends "Kind regards," and is
+   laid out by `humanise`. Still not the lawyer.
 
 **RELEASED 1 December 2026, about 09:13 UTC, on Tom's word ("need to
 merge the chnagse on to the site as well"):** main `5e6aab6` carries

@@ -74,6 +74,23 @@ test('the AI is told it is not the lawyer, to name no law that is not in the fil
     assert.doesNotMatch(sys, /Tidewell|fictional|demonstration/i);
   }
   assert.match(cf.system('2026-12-04', { task: 'letter', withName: 'Northline' }), /nothing that admits the firm owes money/);
+  // A telecoms expert, in Tom's voice (Tom, 4 December 2026), and still not the lawyer.
+  for (const task of Object.keys(cf.TASKS)) {
+    const sys = cf.system('2026-12-04', { withName: 'Northline', task });
+    assert.match(sys, /WHAT YOU KNOW ABOUT BUSINESS TELECOMS CONTRACTS/);
+    assert.match(sys, /The minimum term: its length, the date it started/);
+    assert.match(sys, /a separate hire or finance agreement/);
+    assert.match(sys, /Direct, honest, practical and conversational/);
+    assert.match(sys, /No dashes between words or clauses/);
+  }
+  assert.deepEqual(cf.unchecked(cf.TELECOMS, []), [], 'what it is told about telecoms names no Act, case or rule');
+  assert.doesNotMatch(cf.TELECOMS, /Ofcom|Act \d{4}|Regulations|General Conditions/);
+  assert.match(cf.system('2026-12-04', { task: 'letter', withName: 'Northline' }), /end "Kind regards," with the owner's name and the firm under it/);
+  // A letter is laid out by the office: greeting, one blank line, the paragraphs together, one blank line, the sign-off.
+  const letter = cf.cleanWork({ title: 'Letter', body: 'Dear Rob,\n\nWe gave notice on 20 May.\n\nPlease confirm the end date by 14 December.\n\nKind regards,\nDana\nCornwall Taxis', used: [], for_solicitor: [], missing: [] }, FILE, { task: 'letter' });
+  assert.equal(letter.body, 'Dear Rob,\n\nWe gave notice on 20 May.\nPlease confirm the end date by 14 December.\n\nKind regards,\nDana\nCornwall Taxis');
+  const paper = cf.cleanWork({ title: 'T', body: '1. One.\n\n2. Two.', used: [], for_solicitor: [], missing: [] }, FILE, { task: 'timeline' });
+  assert.equal(paper.body, '1. One.\n\n2. Two.', 'a working paper keeps its list');
   assert.match(cf.system('2026-12-04', { task: 'breaches', withName: 'Northline' }), /Do not stretch a weak point/);
   const user = cf.userText({ task: 'question', ask: 'What notice do we have to give?', items: FILE });
   assert.match(user, /WHAT THE OWNER SAYS\nWhat notice do we have to give\?/);
