@@ -702,3 +702,5 @@ section.to-section-head > .to-small { max-width: 62rem; margin: 0; font-size: 0.
 
 /* The contract file: its labels are sentences, so they wrap on a phone. */
 .to-pill-wrap { white-space: normal; }
+.to-keep { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; margin: 0.2rem 0 0.6rem; }
+.to-keep input { width: 1.2rem; height: 1.2rem; }

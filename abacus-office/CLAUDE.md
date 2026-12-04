@@ -205,6 +205,15 @@ plus `20aa88b`, then the work of 30 November on top):**
    scope: Tom's word in chat on 4 December 2026 ("Lets have it ready to
    be merged"); no price or written scope yet, and the Brief does not
    yet name it. Not tested with the real AI or a real document.
+   **A whole transcript in one paste** (`splitTranscript`, 4 December,
+   same branch): `POST /contract/import` splits a long file into separate
+   dated items in plain code (no AI), one per `=== code | date | title ===`
+   section and one per email inside a thread (a `From:` line followed by
+   `Date:` or `Sent:`), marks copies of the same email, and shows the list
+   to check (`views/contract-import.ejs`); `POST /contract/import/add`
+   adds the ticked ones, none if any is wrong, once only. A "Text or
+   WhatsApp message" kind was added. Where the real papers are kept is in
+   the Handoff, not here. 222 of 222 tests.
 
 **RELEASED 1 December 2026, about 09:13 UTC, on Tom's word ("need to
 merge the chnagse on to the site as well"):** main `5e6aab6` carries

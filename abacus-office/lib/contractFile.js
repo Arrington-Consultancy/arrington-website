@@ -40,6 +40,7 @@ const KINDS = {
   bill: 'Bill or statement',
   from_them: 'Letter or email from them',
   from_us: 'Letter or email we sent',
+  message: 'Text or WhatsApp message',
   call: 'Phone call',
   note: 'Our own note',
   law: 'Law or a case, looked up by a person'
@@ -210,6 +211,73 @@ function unchecked(text, items) {
   return out.slice(0, 20);
 }
 
+// ---- a whole transcript in one paste ----
+// A handover from elsewhere often arrives as one long file: several
+// documents and email threads, each under a line like
+// "=== F2 | 4 June 2025 | Thread about notice ===". This splits it into
+// separate dated items for the owner to check before anything is kept.
+// It only proposes. Nothing here is the AI: it is plain text handling, so
+// what goes into the file is exactly what was pasted.
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+function findDate(text) {
+  const t = String(text || '');
+  let m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)? (January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)[a-z]*\.? (\d{4})\b/i);
+  let d = '';
+  if (m) { const mon = MONTHS.findIndex((x) => x.startsWith(m[2].toLowerCase().slice(0, 3))); d = `${m[3]}-${String(mon + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+  else if ((m = t.match(/\b(\d{1,2})[/.](\d{1,2})[/.](\d{4})\b/))) d = `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  else if ((m = t.match(/\b(\d{4})-(\d{2})-(\d{2})\b/))) d = m[0];
+  return isYmd(d) ? d : '';
+}
+const HEADING = /^\\?={3,}\s*(.+?)\s*={3,}\s*$/;
+const header = (block, name) => { const m = block.match(new RegExp(`^${name}:[ \\t]*(.*)$`, 'mi')); return m ? m[1].trim() : ''; };
+const tidy = (s) => String(s || '').replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+
+function splitTranscript(text, { ours = [], today = '' } = {}) {
+  // A date that has not happened yet is not the date of a document: the
+  // owner fills it in.
+  const past = (d) => (d && (!today || d <= today) ? d : '');
+  const mine = (ours || []).map((x) => String(x || '').trim().toLowerCase()).filter(Boolean);
+  const all = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const sections = [];
+  let cur = { head: '', lines: [] };
+  for (const l of all) {
+    const h = l.match(HEADING);
+    if (h) { if (cur.head || cur.lines.join('').trim()) sections.push(cur); cur = { head: h[1].trim(), lines: [] }; } else cur.lines.push(l);
+  }
+  if (cur.head || cur.lines.join('').trim()) sections.push(cur);
+  const out = [];
+  for (const sec of sections) {
+    const label = sec.head.replace(/\s*\|\s*/g, ', ').slice(0, MAX_TITLE);
+    const starts = [];
+    sec.lines.forEach((l, i) => { if (/^From:/i.test(l.trim()) && sec.lines.slice(i + 1, i + 6).some((x) => /^(Date|Sent|To|Subject):/i.test(x.trim()))) starts.push(i); });
+    if (!starts.length) {
+      const body = tidy(sec.lines.join('\n'));
+      if (!body) continue;
+      const kind = /whats ?app|text message|\bsms\b/i.test(sec.head) ? 'message' : /contract|terms|agreement/i.test(sec.head) && !/dispute|brief|draft/i.test(sec.head) ? 'contract' : /\bbill|invoice|statement\b/i.test(sec.head) ? 'bill' : 'note';
+      out.push({ kind, held_on: past(findDate(sec.head)) || past(findDate(body.slice(0, 400))), title: label || 'Pasted section', body });
+      continue;
+    }
+    const before = tidy(sec.lines.slice(0, starts[0]).join('\n'));
+    if (before.length > 600) out.push({ kind: 'note', held_on: past(findDate(sec.head)), title: `${label || 'Thread'}, opening note`.slice(0, MAX_TITLE), body: before });
+    starts.forEach((at, n) => {
+      const body = tidy(sec.lines.slice(at, n + 1 < starts.length ? starts[n + 1] : sec.lines.length).join('\n').replace(/\n[-_>* ]*$/g, ''));
+      const from = header(body, 'From').toLowerCase();
+      const subject = header(body, 'Subject').replace(/^((re|fwd?|fw):\s*)+/i, '');
+      out.push({ kind: mine.length && mine.some((x) => from.includes(x)) ? 'from_us' : 'from_them', held_on: past(findDate(header(body, 'Date') || header(body, 'Sent'))), title: (subject || label || 'Email').slice(0, MAX_TITLE), body });
+    });
+  }
+  // The same email quoted in two threads is offered once: later copies are
+  // marked, and the owner decides.
+  const seen = new Set();
+  for (const it of out) {
+    const key = `${it.held_on}|${squash(it.body.replace(/^(From|To|Cc|Date|Sent|Subject):.*$/gmi, '')).slice(0, 300)}`;
+    it.copy = seen.has(key);
+    seen.add(key);
+    it.long = it.body.length > MAX_BODY;
+  }
+  return out.slice(0, 200);
+}
+
 const lines = (list, n = 20, each = 400) => (Array.isArray(list) ? list : []).map((s) => noDashes(String(s || '').replace(/\s+/g, ' ').trim().slice(0, each))).filter(Boolean).slice(0, n);
 
 // What the AI sent back, made safe to keep and show.
@@ -227,4 +295,4 @@ async function work({ ai, today, firmName, ownerName, withName, task, ask, items
   return cleanWork(data, items);
 }
 
-module.exports = { KINDS, TASKS, MAX_BODY, MAX_TITLE, MAX_ASK, BUDGET, ONE_ITEM, switchedOn, otherSide, clean, cleanAsk, pick, forPrompt, system, userText, SCHEMA, unchecked, cleanWork, work, longDate };
+module.exports = { splitTranscript, findDate, KINDS, TASKS, MAX_BODY, MAX_TITLE, MAX_ASK, BUDGET, ONE_ITEM, switchedOn, otherSide, clean, cleanAsk, pick, forPrompt, system, userText, SCHEMA, unchecked, cleanWork, work, longDate };

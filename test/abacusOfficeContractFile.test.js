@@ -98,6 +98,38 @@ test('plain code, not the AI, catches law named in an answer that is not in the 
   assert.ok(w.unchecked.some((x) => /Sale of Goods Act 1979/.test(x)));
 });
 
+const TRANSCRIPT = [
+  'MADE UP | DOCUMENT TRANSCRIPT', 'A line of introduction.', '',
+  '\\=== P1 | Undated | Owner research note ===', 'The term may run to 20 November 2027.', '',
+  '=== C1 | 1 March 2024 | Contract terms ===', 'Clause 9: 90 days written notice.', '',
+  '=== F1 | 4 June 2025 | Thread about notice ===',
+  'From: Dana Pengelly <dana@cabs.example.invalid>', 'Date: Wednesday, 4 June 2025 at 15:56', 'To: Rob <rob@northline.example.invalid>', 'Subject: Re: Notice', '', 'We gave notice in May.', '',
+  'From: Rob <rob@northline.example.invalid>', 'Sent: 02 June 2025 13:08', 'To: Dana Pengelly', 'Subject: Notice', '', 'You are tied in for five years.', '',
+  '=== F2 | 10 June 2025 | Second thread ===',
+  'From: Rob <rob@northline.example.invalid>', 'Sent: 02 June 2025 13:08', 'To: Dana Pengelly', 'Subject: Notice', '', 'You are tied in for five years.', '',
+  '=== W1 | 2 December 2026 | WhatsApp excerpts ===', 'Rob: can we talk tomorrow', ''
+].join('\n');
+
+test('a whole transcript is split in plain code into separate dated items, each email its own, copies marked, nothing reworded', () => {
+  const got = cf.splitTranscript(TRANSCRIPT, { ours: ['cabs.example.invalid'], today: '2026-12-04' });
+  assert.deepEqual(got.map((x) => `${x.kind}|${x.held_on}|${x.title}|${x.copy ? 'copy' : ''}`), [
+    'note||Pasted section|',
+    'note||P1, Undated, Owner research note|',
+    'contract|2024-03-01|C1, 1 March 2024, Contract terms|',
+    'from_us|2025-06-04|Notice|',
+    'from_them|2025-06-02|Notice|',
+    'from_them|2025-06-02|Notice|copy',
+    'message|2026-12-02|W1, 2 December 2026, WhatsApp excerpts|'
+  ]);
+  assert.equal(got[1].held_on, '', 'a date in the future is not the date of a document');
+  assert.equal(got[3].body, 'From: Dana Pengelly <dana@cabs.example.invalid>\nDate: Wednesday, 4 June 2025 at 15:56\nTo: Rob <rob@northline.example.invalid>\nSubject: Re: Notice\n\nWe gave notice in May.');
+  assert.equal(cf.splitTranscript(TRANSCRIPT, { today: '2026-12-04' })[3].kind, 'from_them', 'with no address of ours given, nothing is guessed to be ours');
+  assert.deepEqual(cf.splitTranscript('  \n '), []);
+  assert.equal(cf.findDate('Tuesday, 8 April 2025 at 16:04'), '2025-04-08');
+  assert.equal(cf.findDate('09/06/2025'), '2025-06-09');
+  assert.equal(cf.findDate('31 February 2025'), '');
+});
+
 test('over HTTP: off it does not exist; on it is the owner\'s alone, the AI is given the file, law not in the file is flagged, and none of it reaches Activity', { skip: DB ? false : 'set ABACUS_OFFICE_TEST_DATABASE_URL to a throwaway database' }, async (t) => {
   const { Pool } = require('pg');
   const SCHEMA = 'office_contract_file_test';
@@ -253,6 +285,32 @@ test('over HTTP: off it does not exist; on it is the owner\'s alone, the AI is g
   assert.match(calls[0].user, /CONTRACT-CANARY/);
   assert.ok((await rows('contract_items')).find((n) => n.id === ids.from_them).removed_at, 'kept, marked removed');
   assert.equal((await owner.post(`/contract/items/${ids.from_them}/remove`, {}, '/contract')).status, 404);
+
+  // A whole transcript: only the owner; the first step keeps nothing; one bad item adds none; sent twice it is added once.
+  const megI = client(on.base); await megI.login('meg');
+  assert.equal((await megI.post('/contract/import', { transcript: TRANSCRIPT }, '/')).status, 404);
+  assert.equal((await megI.post('/contract/import/add', { n: '1', keep_0: '1', kind_0: 'note', held_on_0: today, title_0: 'T', body_0: 'B' }, '/')).status, 404);
+  const before = (await rows('contract_items')).length;
+  r = await owner.post('/contract/import', { transcript: TRANSCRIPT, ours: 'cabs.example.invalid' }, '/contract');
+  assert.equal(r.status, 200);
+  assert.match(r.text, /split what you pasted into 7 items\. Nothing is in the file yet/);
+  assert.match(r.text, /Looks like a copy of one above/);
+  assert.match(r.text, /not found, fill it in/);
+  assert.doesNotMatch(r.text, / style="/);
+  assert.equal((await rows('contract_items')).length, before, 'checking keeps nothing');
+  const importId = (r.text.match(/name="import_id" value="([^"]+)"/) || [])[1];
+  const fields = { n: '2', import_id: importId, keep_0: '1', kind_0: 'contract', held_on_0: '2024-03-01', title_0: 'Imported terms', body_0: 'IMPORT-CANARY clause 9.', keep_1: '1', kind_1: 'from_them', held_on_1: '', title_1: 'Imported letter', body_1: 'Tied in.' };
+  r = await owner.post('/contract/import/add', fields, '/contract');
+  assert.equal(r.status, 200);
+  assert.match(r.text, /1 item needs putting right, marked below\. Nothing has been added yet\./);
+  assert.match(r.text, /Give its date/);
+  assert.equal((await rows('contract_items')).length, before);
+  const good = { ...fields, held_on_1: '2025-06-02' };
+  r = await owner.post('/contract/import/add', good, '/contract');
+  assert.equal(r.location, '/contract#file');
+  await owner.post('/contract/import/add', good, '/contract');
+  assert.equal((await rows('contract_items')).length, before + 2, 'added once');
+  assert.match((await owner.get('/contract')).text, /IMPORT-CANARY/);
 
   // Nothing of it is in Activity or in a visit, which managers can read.
   const events = (await pool.query("SELECT kind, detail FROM case_events WHERE detail ILIKE '%contract%' OR detail ILIKE '%CANARY%' OR kind ILIKE '%contract%'")).rows;

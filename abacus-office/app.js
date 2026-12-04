@@ -173,6 +173,7 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
   // page as text. Everything else keeps the small limit.
   app.use('/users/bulk/read', express.urlencoded({ extended: false, limit: '6mb' }));
   app.use('/contract/items', express.urlencoded({ extended: false, limit: '512kb' }));
+  app.use('/contract/import', express.urlencoded({ extended: false, limit: '3mb', parameterLimit: 2000 }));
   app.use(express.urlencoded({ extended: false, limit: '64kb' }));
   app.use(cookieParser());
   app.use(session({
@@ -1243,6 +1244,43 @@ function createApp({ pool, mailbox, firm, dispatch, sessionSecret = process.env.
     const row = await store.addContractItem(got.item, req.user);
     console.log(`Abacus office contract file: item ${row.id} added`);
     flash(req, 'ok', 'Added to the file. The AI is given it from now on.');
+    res.redirect('/contract#file');
+  }));
+  // A whole transcript in one paste: split into separate dated items in
+  // plain code (no AI), shown for the owner to check, and only then added.
+  // Nothing is kept by the first step. One bad item adds none.
+  const importPage = (req, res, proposals, { ours = '', problem = '' } = {}) => res.render('contract-import', { title: 'Check before adding', section: 'contract', proposals, kinds: contractFile.KINDS, maxBody: contractFile.MAX_BODY, todayYmd: office.today(), withName: contractWith, ours, problem, importId: crypto.randomBytes(16).toString('hex') });
+  app.post('/contract/import', contractOnly, wrap(async (req, res) => {
+    const text = String(req.body.transcript || '');
+    const ours = String(req.body.ours || '').slice(0, 400);
+    if (!text.trim()) { flash(req, 'warn', 'Paste the transcript first.'); return res.redirect('/contract#import'); }
+    const proposals = contractFile.splitTranscript(text, { ours: ours.split(/[,\s]+/), today: office.today() });
+    if (!proposals.length) { flash(req, 'warn', 'Nothing could be read from that.'); return res.redirect('/contract#import'); }
+    importPage(req, res, proposals, { ours });
+  }));
+  app.post('/contract/import/add', contractOnly, wrap(async (req, res) => {
+    const b = req.body || {};
+    const n = Math.min(Number(b.n) || 0, 200);
+    const proposals = [];
+    for (let i = 0; i < n; i += 1) proposals.push({ keep: b[`keep_${i}`] === '1', kind: String(b[`kind_${i}`] || ''), held_on: String(b[`held_on_${i}`] || '').slice(0, 10), title: String(b[`title_${i}`] || '').slice(0, 160), body: String(b[`body_${i}`] || '') });
+    const kept = proposals.filter((p) => p.keep);
+    if (!kept.length) return importPage(req, res, proposals, { problem: 'Nothing is ticked, so nothing was added.' });
+    const cleaned = [];
+    for (const p of proposals) {
+      if (!p.keep) continue;
+      const got = contractFile.clean(p, { today: office.today() });
+      if (got.error) { p.error = got.error; } else cleaned.push(got.item);
+    }
+    const bad = proposals.filter((p) => p.error).length;
+    if (bad) return importPage(req, res, proposals, { problem: `${bad === 1 ? '1 item needs' : `${bad} items need`} putting right, marked below. Nothing has been added yet.` });
+    const importId = /^[a-f0-9]{32}$/.test(String(b.import_id || '')) ? String(b.import_id) : '';
+    const done = req.session.contractImports || [];
+    if (!importId || done.includes(importId)) { flash(req, 'ok', 'Those have already been added.'); return res.redirect('/contract#file'); }
+    req.session.contractImports = [...done, importId].slice(-20);
+    await new Promise((resolve, reject) => req.session.save((e) => (e ? reject(e) : resolve())));
+    for (const item of cleaned) await store.addContractItem(item, req.user);
+    console.log(`Abacus office contract file: ${cleaned.length} items added from a transcript`);
+    flash(req, 'ok', `${cleaned.length === 1 ? '1 item' : `${cleaned.length} items`} added to the file.`);
     res.redirect('/contract#file');
   }));
   app.post('/contract/items/:id/remove', contractOnly, wrap(async (req, res) => {

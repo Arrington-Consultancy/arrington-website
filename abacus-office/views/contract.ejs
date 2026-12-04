@@ -77,4 +77,14 @@
     <button type="submit" class="to-btn to-btn-primary">Add to the file</button>
   </form>
 </section>
+<section class="to-panel" id="import">
+  <h2>Add a whole transcript at once</h2>
+  <p class="to-small">If the papers arrive as one long file with each document under a line like <code>=== F2 | 4 June 2025 | Emails about notice ===</code>, paste all of it here. The office splits it into separate dated items, one per document and one per email, and shows you the list to check. Nothing is added until you have checked it. This step does not use the AI. Take out bank details first: the file does not need them.</p>
+  <form method="post" action="/contract/import" class="to-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="to-field"><span>Our own email addresses or the part after the @ (optional). Emails from these are filed as ours.</span><input name="ours" maxlength="400" placeholder="office@example.invalid, example.invalid"></label>
+    <label class="to-field"><span>The transcript</span><textarea name="transcript" rows="8" required placeholder="Paste the whole file."></textarea></label>
+    <button type="submit" class="to-btn to-btn-primary">Split it for me to check</button>
+  </form>
+</section>
 <%- include('partials/bottom') %>

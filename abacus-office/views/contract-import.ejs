@@ -1,0 +1,31 @@
+<%- include('partials/top', { title: 'Check before adding' }) %>
+<section class="to-section-head">
+  <h1>Check before adding</h1>
+  <p class="to-small">The office has split what you pasted into <%= proposals.length === 1 ? '1 item' : proposals.length + ' items' %>. Nothing is in the file yet. For each one, check what it is, its date and its title, untick anything that should not go in, then add them. The wording of each is exactly as you pasted it.</p>
+  <% if (problem) { %><p class="to-note to-note-warn"><strong><%= problem %></strong></p><% } %>
+</section>
+<form method="post" action="/contract/import/add" class="to-form">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="import_id" value="<%= importId %>">
+  <input type="hidden" name="n" value="<%= proposals.length %>">
+  <ul class="to-record">
+    <% proposals.forEach(function (p, i) { var keep = p.keep === undefined ? !p.copy : p.keep; %>
+    <li>
+      <% if (p.error) { %><p class="to-note to-note-warn"><strong><%= p.error %></strong></p><% } %>
+      <% if (p.copy) { %><p class="to-small"><strong>Looks like a copy of one above</strong>, so it is not ticked.</p><% } %>
+      <% if (p.long || p.body.length > maxBody) { %><p class="to-note to-note-warn">This one is longer than the office can keep in one item. Untick it and add it in two parts from the Contract file page.</p><% } %>
+      <label class="to-keep"><input type="checkbox" name="keep_<%= i %>" value="1"<% if (keep) { %> checked<% } %>> Add this one</label>
+      <div class="to-field-row is-two">
+        <label class="to-field"><span>What it is</span><select name="kind_<%= i %>"><% Object.keys(kinds).forEach(function (k) { %><option value="<%= k %>"<% if (p.kind === k) { %> selected<% } %>><%= kinds[k] %></option><% }) %></select></label>
+        <label class="to-field"><span>The date on it<%= p.held_on ? '' : ' (not found, fill it in)' %></span><input type="date" name="held_on_<%= i %>" max="<%= todayYmd %>" value="<%= p.held_on || '' %>"></label>
+      </div>
+      <label class="to-field"><span>Title</span><input name="title_<%= i %>" maxlength="160" value="<%= p.title %>"></label>
+      <details class="to-details"><summary>What it says (<%= p.body.length.toLocaleString('en-GB') %> characters)</summary>
+        <label class="to-field"><span>Exactly as pasted. Change it only to take something out.</span><textarea name="body_<%= i %>" rows="10"><%= p.body %></textarea></label>
+      </details>
+    </li>
+    <% }) %>
+  </ul>
+  <p><button type="submit" class="to-btn to-btn-primary">Add the ticked items to the file</button> <a class="to-btn to-btn-quiet" href="/contract">Cancel, add nothing</a></p>
+</form>
+<%- include('partials/bottom') %>
