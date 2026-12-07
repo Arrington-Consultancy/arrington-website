@@ -1,0 +1,219 @@
+# Production inspection, 2026-12-07T12:24:34.473Z
+
+Base: https://www.arringtonconsultancy.com
+
+## /taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test (desktop)
+- HTTP status: 200
+- Title: Taxi Office Check | Arrington Consultancy
+- First h1: Where do mistakes get through in your office?
+- Canonical: https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check
+- Server HTML (no JavaScript): 1 title(s) ["Taxi Office Check | Arrington Consultancy"]; 1 description(s) ["Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check"]; 1 og:title; 1 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta noindex; X-Robots-Tag noindex; in sitemap.xml: no; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 3 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 140, Poppins SemiBold 29; no serif
+- Horizontal overflow: no; page height 2108px
+- Enquiry form starts: 1050px, 1 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Book a 15 minute walk through" -> #conversation
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 4 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 41 chars; description 151 chars; h1 count 1; words 281; lang en-GB; og:image yes
+- Description: Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for.
+- Structured data: Organization/ProfessionalService, WebSite
+- Images: 1, no alt attribute 0, empty alt 0
+- Weight: 33KB transferred, load 550ms
+- Internal links: 15; h2:  |  | See how it would work in your office | Book a 15 minute walk through
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-desktop.png, first screen taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-desktop-top.png
+
+## /taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test (mobile)
+- HTTP status: 200
+- Title: Taxi Office Check | Arrington Consultancy
+- First h1: Where do mistakes get through in your office?
+- Canonical: https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check
+- Server HTML (no JavaScript): 1 title(s) ["Taxi Office Check | Arrington Consultancy"]; 1 description(s) ["Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check"]; 1 og:title; 1 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta noindex; X-Robots-Tag noindex; in sitemap.xml: no; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 3 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 138, Poppins SemiBold 28; no serif
+- Horizontal overflow: no; page height 2471px
+- Enquiry form starts: 1144px, 1.7 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Book a 15 minute walk through" -> #conversation
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 4 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 41 chars; description 151 chars; h1 count 1; words 267; lang en-GB; og:image yes
+- Description: Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for.
+- Structured data: Organization/ProfessionalService, WebSite
+- Images: 1, no alt attribute 0, empty alt 0
+- Weight: 33KB transferred, load 516ms
+- Internal links: 15; h2:  |  | See how it would work in your office | Book a 15 minute walk through
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-mobile.png, first screen taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-mobile-top.png
+
+## /evidence (desktop)
+- HTTP status: 200
+- Title: Business Consultancy Case Studies | Arrington Consultancy
+- First h1: Abacus and Falmouth TaxisBuilt, very nearly lost, then rebuilt properly
+- Canonical: https://www.arringtonconsultancy.com/evidence
+- Server HTML (no JavaScript): 1 title(s) ["Business Consultancy Case Studies | Arrington Consultancy"]; 1 description(s) ["Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/evidence"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 30 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 743, Poppins Medium 180, Poppins SemiBold 65; no serif
+- Horizontal overflow: no; page height 14712px
+- Enquiry form starts: 13642px, 13.6 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "View the World Student Advisors website" -> https://www.worldstudentadvisors.com/
+- CMS sections served, in order: proofstrip | biography__2 ("Abacus and Falmouth TaxisBuilt, very nearly lost, then rebui") | intervention__28 ("Run a taxi or private hire firm yourself?") | casestudy__4 ("The Insolvent Turnaround") | casestudy2__2 ("More Margin From the Work Already There") | casestudy2__5 ("The VAT Intervention") | casestudy2__7 ("From one cold enquiry a month to around 30 a day") | documents ("What the work looks like") | builtproof ("From the thinking to the thing that runs it") | googlereviews ("Real feedback from owners who have seen the work up close.") | intervention__13 ("Ready to talk?")
+- PDF email box open without a click: no; PDF request buttons on the page: 4
+- Own-visit analytics hits dropped: 12 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 3 request(s) (204, 204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 57 chars; description 136 chars; h1 count 1; words 1929; lang en-GB; og:image yes
+- Description: Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList
+- Images: 20, no alt attribute 0, empty alt 9
+- Weight: 1345KB transferred, load 583ms; heaviest /img/docs/half-time-team-talk.jpg 168KB, /img/casestudy_marine.webp 164KB, /img/wsa/wsa-homepage.jpg 157KB
+- Internal links: 15; h2: Run a taxi or private hire firm yourself? | The Insolvent Turnaround | More Margin From the Work Already There | The VAT Intervention | From one cold enquiry a month to around 30 a day | What the work looks like | From the thinking to the thing that runs it | Real feedback from owners who have seen the work up close. | Ready to talk? | Tell us where the pressure is showing.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page evidence-desktop.png, first screen evidence-desktop-top.png
+
+## /evidence (mobile)
+- HTTP status: 200
+- Title: Business Consultancy Case Studies | Arrington Consultancy
+- First h1: Abacus and Falmouth TaxisBuilt, very nearly lost, then rebuilt properly
+- Canonical: https://www.arringtonconsultancy.com/evidence
+- Server HTML (no JavaScript): 1 title(s) ["Business Consultancy Case Studies | Arrington Consultancy"]; 1 description(s) ["Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/evidence"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 30 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 736, Poppins Medium 177, Poppins SemiBold 65; no serif
+- Horizontal overflow: no; page height 17778px
+- Enquiry form starts: 16415px, 24.7 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "View the World Student Advisors website" -> https://www.worldstudentadvisors.com/
+- CMS sections served, in order: proofstrip | biography__2 ("Abacus and Falmouth TaxisBuilt, very nearly lost, then rebui") | intervention__28 ("Run a taxi or private hire firm yourself?") | casestudy__4 ("The Insolvent Turnaround") | casestudy2__2 ("More Margin From the Work Already There") | casestudy2__5 ("The VAT Intervention") | casestudy2__7 ("From one cold enquiry a month to around 30 a day") | documents ("What the work looks like") | builtproof ("From the thinking to the thing that runs it") | googlereviews ("Real feedback from owners who have seen the work up close.") | intervention__13 ("Ready to talk?")
+- PDF email box open without a click: no; PDF request buttons on the page: 4
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 3 request(s) (204, 204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 57 chars; description 136 chars; h1 count 1; words 1915; lang en-GB; og:image yes
+- Description: Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList
+- Images: 20, no alt attribute 0, empty alt 9
+- Weight: 1156KB transferred, load 583ms; heaviest /img/docs/half-time-team-talk.jpg 168KB, /img/casestudy_marine.webp 164KB, /img/wsa/wsa-homepage.jpg 157KB
+- Internal links: 15; h2: Run a taxi or private hire firm yourself? | The Insolvent Turnaround | More Margin From the Work Already There | The VAT Intervention | From one cold enquiry a month to around 30 a day | What the work looks like | From the thinking to the thing that runs it | Real feedback from owners who have seen the work up close. | Ready to talk? | Tell us where the pressure is showing.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page evidence-mobile.png, first screen evidence-mobile-top.png
+
+## /taxi-demo/staff-portal (desktop)
+- HTTP status: 200
+- Title: Staff portal and AI workers | Tidewell Cars
+- First h1: The office behind the website.
+- Canonical: https://www.arringtonconsultancy.com/taxi-demo/staff-portal
+- Server HTML (no JavaScript): 1 title(s) ["Staff portal and AI workers | Tidewell Cars"]; 1 description(s) ["The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/taxi-demo/staff-portal"]; 1 og:title; 1 structured data block(s); Google tag loader 0, Ads config 0
+- Robots: meta noindex, nofollow; X-Robots-Tag noindex, nofollow; in sitemap.xml: no; links to itself on the page: 3
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 10 element(s) with numerals; faces drawn (glyphs): Schibsted Grotesk 1087; no serif
+- Horizontal overflow: no; page height 7482px
+- Enquiry form starts: no form found
+- First primary button: "Book online" -> /taxi-demo/book
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 0
+- Microsoft Clarity: not loaded; data sent to Clarity: 0 request(s)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 43 chars; description 173 chars; h1 count 1; words 756; lang en-GB; og:image no
+- Description: The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out.
+- Structured data: TaxiService
+- Images: 3, no alt attribute 0, empty alt 0
+- Weight: 377KB transferred, load 224ms; heaviest /taxi-demo/assets/img/office-booking-1200.webp?v=0dd8768813 125KB, /taxi-demo/assets/img/office-complaint-1200.webp?v=5c151ffef6 103KB, /taxi-demo/assets/img/office-today-1200.webp?v=713cabf771 84KB
+- Internal links: 8; h2: Today, on one screen. | Six workers, one office. | A booking checked against dispatch. | A complaint answered from the record. | Want to look round the office? | Book | Tidewell Cars | Where we go
+- Page errors: 0
+- Console errors: 0
+- Screenshots: full page taxi-demo-staff-portal-desktop.png, first screen taxi-demo-staff-portal-desktop-top.png
+
+## /taxi-demo/staff-portal (mobile)
+- HTTP status: 200
+- Title: Staff portal and AI workers | Tidewell Cars
+- First h1: The office behind the website.
+- Canonical: https://www.arringtonconsultancy.com/taxi-demo/staff-portal
+- Server HTML (no JavaScript): 1 title(s) ["Staff portal and AI workers | Tidewell Cars"]; 1 description(s) ["The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/taxi-demo/staff-portal"]; 1 og:title; 1 structured data block(s); Google tag loader 0, Ads config 0
+- Robots: meta noindex, nofollow; X-Robots-Tag noindex, nofollow; in sitemap.xml: no; links to itself on the page: 3
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 9 element(s) with numerals; faces drawn (glyphs): Schibsted Grotesk 1050; no serif
+- Horizontal overflow: no; page height 7648px
+- Enquiry form starts: no form found
+- First primary button: "Book online" -> /taxi-demo/book
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 0
+- Microsoft Clarity: not loaded; data sent to Clarity: 0 request(s)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 43 chars; description 173 chars; h1 count 1; words 729; lang en-GB; og:image no
+- Description: The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out.
+- Structured data: TaxiService
+- Images: 3, no alt attribute 0, empty alt 0
+- Weight: 530KB transferred, load 226ms; heaviest /taxi-demo/assets/img/office-complaint-phone-1170.webp?v=ce67e3c837 172KB, /taxi-demo/assets/img/office-booking-phone-1170.webp?v=b59100d9b5 148KB, /taxi-demo/assets/img/office-today-phone-1170.webp?v=801ca38791 145KB
+- Internal links: 8; h2: Today, on one screen. | Six workers, one office. | A booking checked against dispatch. | A complaint answered from the record. | Want to look round the office? | Book | Tidewell Cars | Where we go
+- Page errors: 0
+- Console errors: 0
+- Screenshots: full page taxi-demo-staff-portal-mobile.png, first screen taxi-demo-staff-portal-mobile-top.png
+
+## /taxi-and-private-hire-operators/office-workspace (desktop)
+- HTTP status: 200
+- Title: AI Workspace for Taxi and Private Hire Offices | Arrington
+- First h1: An AI workspace that cuts office errors
+- Canonical: https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace
+- Server HTML (no JavaScript): 1 title(s) ["AI Workspace for Taxi and Private Hire Offices | Arrington"]; 1 description(s) ["AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 2
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 11 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 680, Poppins SemiBold 37; no serif
+- Horizontal overflow: no; page height 6854px
+- Enquiry form starts: 5802px, 5.8 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Book a 15 minute walk through" -> #conversation
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 4 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 58 chars; description 158 chars; h1 count 1; words 923; lang en-GB; og:image yes
+- Description: AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList, Service
+- Images: 5, no alt attribute 0, empty alt 0
+- Weight: 415KB transferred, load 517ms; heaviest /img/taxi-office/office-today.webp 188KB, /img/taxi-office/check-reid.webp 74KB, /img/taxi-office/check-ashworth.webp 68KB
+- Internal links: 15; h2: Five workers, set up around your firm | The AI booking checker | It does the admin. Your controllers make the calls. | Set up around your firm | Built by someone who ran a taxi office | Buy one or both | Questions | Book a 15 minute walk through
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page taxi-and-private-hire-operators-office-workspace-desktop.png, first screen taxi-and-private-hire-operators-office-workspace-desktop-top.png
+
+## /taxi-and-private-hire-operators/office-workspace (mobile)
+- HTTP status: 200
+- Title: AI Workspace for Taxi and Private Hire Offices | Arrington
+- First h1: An AI workspace that cuts office errors
+- Canonical: https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace
+- Server HTML (no JavaScript): 1 title(s) ["AI Workspace for Taxi and Private Hire Offices | Arrington"]; 1 description(s) ["AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 2
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 11 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 673, Poppins SemiBold 36; no serif
+- Horizontal overflow: no; page height 8962px
+- Enquiry form starts: 7641px, 11.5 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Book a 15 minute walk through" -> #conversation
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 4 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 3 request(s) (204, 204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 58 chars; description 158 chars; h1 count 1; words 909; lang en-GB; og:image yes
+- Description: AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList, Service
+- Images: 5, no alt attribute 0, empty alt 0
+- Weight: 314KB transferred, load 633ms; heaviest /img/taxi-office/check-reid-phone.webp 88KB, /img/taxi-office/check-ashworth-phone.webp 83KB, /img/taxi-office/office-today-phone.webp 59KB
+- Internal links: 15; h2: Five workers, set up around your firm | The AI booking checker | It does the admin. Your controllers make the calls. | Set up around your firm | Built by someone who ran a taxi office | Buy one or both | Questions | Book a 15 minute walk through
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page taxi-and-private-hire-operators-office-workspace-mobile.png, first screen taxi-and-private-hire-operators-office-workspace-mobile-top.png

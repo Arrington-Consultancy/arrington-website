@@ -1,0 +1,1180 @@
+{
+  "ranAt": "2026-12-07T12:24:34.473Z",
+  "base": "https://www.arringtonconsultancy.com",
+  "results": [
+    {
+      "path": "/taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test",
+      "title": "Taxi Office Check | Arrington Consultancy",
+      "h1": "Where do mistakes get through in your office?",
+      "canonical": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check",
+      "robotsMeta": "noindex",
+      "xRobotsTag": "noindex",
+      "selfLinks": 0,
+      "inSitemap": false,
+      "overflow": false,
+      "height": 2108,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-desktop.png",
+      "topScreenshot": "taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 1050,
+        "screens": 1,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Book a 15 minute walk through",
+        "href": "#conversation"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for.",
+        "ogTitle": "Taxi Office Check | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite"
+        ],
+        "h1s": [
+          "Where do mistakes get through in your office?"
+        ],
+        "h2s": [
+          "",
+          "",
+          "See how it would work in your office",
+          "Book a 15 minute walk through"
+        ],
+        "words": 281,
+        "images": 1,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/taxi-demo/staff-portal",
+          "/evidence",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 33,
+        "heaviest": [],
+        "loadMs": 550
+      },
+      "digitFonts": {
+        "elements": 3,
+        "glyphs": {
+          "Poppins SemiBold": 29,
+          "DM Sans 9pt": 140
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Taxi Office Check | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check"
+        ],
+        "ogTitles": [
+          "Taxi Office Check | Arrington Consultancy"
+        ],
+        "ldBlocks": 1,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check?utm_source=test&utm_medium=test",
+      "title": "Taxi Office Check | Arrington Consultancy",
+      "h1": "Where do mistakes get through in your office?",
+      "canonical": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check",
+      "robotsMeta": "noindex",
+      "xRobotsTag": "noindex",
+      "selfLinks": 0,
+      "inSitemap": false,
+      "overflow": false,
+      "height": 2471,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-mobile.png",
+      "topScreenshot": "taxi-and-private-hire-operators-office-check-utm-source-test-utm-medium-test-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 1144,
+        "screens": 1.7,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Book a 15 minute walk through",
+        "href": "#conversation"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for.",
+        "ogTitle": "Taxi Office Check | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite"
+        ],
+        "h1s": [
+          "Where do mistakes get through in your office?"
+        ],
+        "h2s": [
+          "",
+          "",
+          "See how it would work in your office",
+          "Book a 15 minute walk through"
+        ],
+        "words": 267,
+        "images": 1,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/taxi-demo/staff-portal",
+          "/evidence",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 33,
+        "heaviest": [],
+        "loadMs": 516
+      },
+      "digitFonts": {
+        "elements": 3,
+        "glyphs": {
+          "Poppins SemiBold": 28,
+          "DM Sans 9pt": 138
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Taxi Office Check | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Eight questions about how your taxi or private hire office handles bookings, complaints and licensing dates. About two minutes, and no email asked for."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check"
+        ],
+        "ogTitles": [
+          "Taxi Office Check | Arrington Consultancy"
+        ],
+        "ldBlocks": 1,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/evidence",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/evidence",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/evidence",
+      "title": "Business Consultancy Case Studies | Arrington Consultancy",
+      "h1": "Abacus and Falmouth TaxisBuilt, very nearly lost, then rebuilt properly",
+      "canonical": "https://www.arringtonconsultancy.com/evidence",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 0,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 14712,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net"
+      ],
+      "screenshot": "evidence-desktop.png",
+      "topScreenshot": "evidence-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 13642,
+        "screens": 13.6,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "View the World Student Advisors website",
+        "href": "https://www.worldstudentadvisors.com/"
+      },
+      "sections": [
+        {
+          "id": "proofstrip",
+          "heading": ""
+        },
+        {
+          "id": "biography__2",
+          "heading": "Abacus and Falmouth TaxisBuilt, very nearly lost, then rebui"
+        },
+        {
+          "id": "intervention__28",
+          "heading": "Run a taxi or private hire firm yourself?"
+        },
+        {
+          "id": "casestudy__4",
+          "heading": "The Insolvent Turnaround"
+        },
+        {
+          "id": "casestudy2__2",
+          "heading": "More Margin From the Work Already There"
+        },
+        {
+          "id": "casestudy2__5",
+          "heading": "The VAT Intervention"
+        },
+        {
+          "id": "casestudy2__7",
+          "heading": "From one cold enquiry a month to around 30 a day"
+        },
+        {
+          "id": "documents",
+          "heading": "What the work looks like"
+        },
+        {
+          "id": "builtproof",
+          "heading": "From the thinking to the thing that runs it"
+        },
+        {
+          "id": "googlereviews",
+          "heading": "Real feedback from owners who have seen the work up close."
+        },
+        {
+          "id": "intervention__13",
+          "heading": "Ready to talk?"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 4,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners.",
+        "ogTitle": "Business Consultancy Case Studies | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList"
+        ],
+        "h1s": [
+          "Abacus and Falmouth TaxisBuilt, very nearly lost, then rebuilt properly"
+        ],
+        "h2s": [
+          "Run a taxi or private hire firm yourself?",
+          "The Insolvent Turnaround",
+          "More Margin From the Work Already There",
+          "The VAT Intervention",
+          "From one cold enquiry a month to around 30 a day",
+          "What the work looks like",
+          "From the thinking to the thing that runs it",
+          "Real feedback from owners who have seen the work up close.",
+          "Ready to talk?",
+          "Tell us where the pressure is showing."
+        ],
+        "words": 1929,
+        "images": 20,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 9,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/evidence",
+          "/taxi-and-private-hire-operators",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 1345,
+        "heaviest": [
+          "/img/docs/half-time-team-talk.jpg 168KB",
+          "/img/casestudy_marine.webp 164KB",
+          "/img/wsa/wsa-homepage.jpg 157KB"
+        ],
+        "loadMs": 583
+      },
+      "digitFonts": {
+        "elements": 30,
+        "glyphs": {
+          "DM Sans 9pt": 743,
+          "Poppins SemiBold": 65,
+          "Poppins Medium": 180
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Business Consultancy Case Studies | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/evidence"
+        ],
+        "ogTitles": [
+          "Business Consultancy Case Studies | Arrington Consultancy"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/evidence",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/evidence",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/evidence",
+      "title": "Business Consultancy Case Studies | Arrington Consultancy",
+      "h1": "Abacus and Falmouth TaxisBuilt, very nearly lost, then rebuilt properly",
+      "canonical": "https://www.arringtonconsultancy.com/evidence",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 0,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 17778,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "evidence-mobile.png",
+      "topScreenshot": "evidence-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 16415,
+        "screens": 24.7,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "View the World Student Advisors website",
+        "href": "https://www.worldstudentadvisors.com/"
+      },
+      "sections": [
+        {
+          "id": "proofstrip",
+          "heading": ""
+        },
+        {
+          "id": "biography__2",
+          "heading": "Abacus and Falmouth TaxisBuilt, very nearly lost, then rebui"
+        },
+        {
+          "id": "intervention__28",
+          "heading": "Run a taxi or private hire firm yourself?"
+        },
+        {
+          "id": "casestudy__4",
+          "heading": "The Insolvent Turnaround"
+        },
+        {
+          "id": "casestudy2__2",
+          "heading": "More Margin From the Work Already There"
+        },
+        {
+          "id": "casestudy2__5",
+          "heading": "The VAT Intervention"
+        },
+        {
+          "id": "casestudy2__7",
+          "heading": "From one cold enquiry a month to around 30 a day"
+        },
+        {
+          "id": "documents",
+          "heading": "What the work looks like"
+        },
+        {
+          "id": "builtproof",
+          "heading": "From the thinking to the thing that runs it"
+        },
+        {
+          "id": "googlereviews",
+          "heading": "Real feedback from owners who have seen the work up close."
+        },
+        {
+          "id": "intervention__13",
+          "heading": "Ready to talk?"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 4,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners.",
+        "ogTitle": "Business Consultancy Case Studies | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList"
+        ],
+        "h1s": [
+          "Abacus and Falmouth TaxisBuilt, very nearly lost, then rebuilt properly"
+        ],
+        "h2s": [
+          "Run a taxi or private hire firm yourself?",
+          "The Insolvent Turnaround",
+          "More Margin From the Work Already There",
+          "The VAT Intervention",
+          "From one cold enquiry a month to around 30 a day",
+          "What the work looks like",
+          "From the thinking to the thing that runs it",
+          "Real feedback from owners who have seen the work up close.",
+          "Ready to talk?",
+          "Tell us where the pressure is showing."
+        ],
+        "words": 1915,
+        "images": 20,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 9,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/evidence",
+          "/taxi-and-private-hire-operators",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 1156,
+        "heaviest": [
+          "/img/docs/half-time-team-talk.jpg 168KB",
+          "/img/casestudy_marine.webp 164KB",
+          "/img/wsa/wsa-homepage.jpg 157KB"
+        ],
+        "loadMs": 583
+      },
+      "digitFonts": {
+        "elements": 30,
+        "glyphs": {
+          "DM Sans 9pt": 736,
+          "Poppins SemiBold": 65,
+          "Poppins Medium": 177
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Business Consultancy Case Studies | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Real Arrington Consultancy evidence from owner run businesses: turnaround work, margin recovery and Google reviews from business owners."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/evidence"
+        ],
+        "ogTitles": [
+          "Business Consultancy Case Studies | Arrington Consultancy"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/taxi-demo/staff-portal",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/taxi-demo/staff-portal",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/taxi-demo/staff-portal",
+      "title": "Staff portal and AI workers | Tidewell Cars",
+      "h1": "The office behind the website.",
+      "canonical": "https://www.arringtonconsultancy.com/taxi-demo/staff-portal",
+      "robotsMeta": "noindex, nofollow",
+      "xRobotsTag": "noindex, nofollow",
+      "selfLinks": 3,
+      "inSitemap": false,
+      "overflow": false,
+      "height": 7482,
+      "dashes": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "clarityCollect": [],
+      "uetRequests": [],
+      "droppedHits": [],
+      "screenshot": "taxi-demo-staff-portal-desktop.png",
+      "topScreenshot": "taxi-demo-staff-portal-desktop-top.png",
+      "error": null,
+      "form": null,
+      "heroCta": {
+        "text": "Book online",
+        "href": "/taxi-demo/book"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": null,
+      "seo": {
+        "lang": "en-GB",
+        "description": "The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out.",
+        "ogTitle": "Staff portal and AI workers | Tidewell Cars",
+        "ogImage": null,
+        "jsonLd": [
+          "TaxiService"
+        ],
+        "h1s": [
+          "The office behind the website."
+        ],
+        "h2s": [
+          "Today, on one screen.",
+          "Six workers, one office.",
+          "A booking checked against dispatch.",
+          "A complaint answered from the record.",
+          "Want to look round the office?",
+          "Book",
+          "Tidewell Cars",
+          "Where we go"
+        ],
+        "words": 756,
+        "images": 3,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/taxi-demo/",
+          "/taxi-demo/book",
+          "/taxi-demo/airports",
+          "/taxi-demo/accounts",
+          "/taxi-demo/about",
+          "/taxi-demo/contact",
+          "/taxi-demo/staff-portal",
+          "/taxi-demo/office/"
+        ],
+        "pageKb": 377,
+        "heaviest": [
+          "/taxi-demo/assets/img/office-booking-1200.webp?v=0dd8768813 125KB",
+          "/taxi-demo/assets/img/office-complaint-1200.webp?v=5c151ffef6 103KB",
+          "/taxi-demo/assets/img/office-today-1200.webp?v=713cabf771 84KB"
+        ],
+        "loadMs": 224
+      },
+      "digitFonts": {
+        "elements": 10,
+        "glyphs": {
+          "Schibsted Grotesk": 1087
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Staff portal and AI workers | Tidewell Cars"
+        ],
+        "descriptions": [
+          "The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/taxi-demo/staff-portal"
+        ],
+        "ogTitles": [
+          "Staff portal and AI workers | Tidewell Cars"
+        ],
+        "ldBlocks": 1,
+        "googleTagLoaders": 0,
+        "adsConfigs": 0
+      }
+    },
+    {
+      "path": "/taxi-demo/staff-portal",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/taxi-demo/staff-portal",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/taxi-demo/staff-portal",
+      "title": "Staff portal and AI workers | Tidewell Cars",
+      "h1": "The office behind the website.",
+      "canonical": "https://www.arringtonconsultancy.com/taxi-demo/staff-portal",
+      "robotsMeta": "noindex, nofollow",
+      "xRobotsTag": "noindex, nofollow",
+      "selfLinks": 3,
+      "inSitemap": false,
+      "overflow": false,
+      "height": 7648,
+      "dashes": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "clarityCollect": [],
+      "uetRequests": [],
+      "droppedHits": [],
+      "screenshot": "taxi-demo-staff-portal-mobile.png",
+      "topScreenshot": "taxi-demo-staff-portal-mobile-top.png",
+      "error": null,
+      "form": null,
+      "heroCta": {
+        "text": "Book online",
+        "href": "/taxi-demo/book"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": null,
+      "seo": {
+        "lang": "en-GB",
+        "description": "The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out.",
+        "ogTitle": "Staff portal and AI workers | Tidewell Cars",
+        "ogImage": null,
+        "jsonLd": [
+          "TaxiService"
+        ],
+        "h1s": [
+          "The office behind the website."
+        ],
+        "h2s": [
+          "Today, on one screen.",
+          "Six workers, one office.",
+          "A booking checked against dispatch.",
+          "A complaint answered from the record.",
+          "Want to look round the office?",
+          "Book",
+          "Tidewell Cars",
+          "Where we go"
+        ],
+        "words": 729,
+        "images": 3,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/taxi-demo/",
+          "/taxi-demo/book",
+          "/taxi-demo/airports",
+          "/taxi-demo/accounts",
+          "/taxi-demo/about",
+          "/taxi-demo/contact",
+          "/taxi-demo/staff-portal",
+          "/taxi-demo/office/"
+        ],
+        "pageKb": 530,
+        "heaviest": [
+          "/taxi-demo/assets/img/office-complaint-phone-1170.webp?v=ce67e3c837 172KB",
+          "/taxi-demo/assets/img/office-booking-phone-1170.webp?v=b59100d9b5 148KB",
+          "/taxi-demo/assets/img/office-today-phone-1170.webp?v=801ca38791 145KB"
+        ],
+        "loadMs": 226
+      },
+      "digitFonts": {
+        "elements": 9,
+        "glyphs": {
+          "Schibsted Grotesk": 1050
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Staff portal and AI workers | Tidewell Cars"
+        ],
+        "descriptions": [
+          "The office behind the Tidewell Cars website: AI workers read the emails, check them against dispatch and draft the replies, and a person in the office decides what goes out."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/taxi-demo/staff-portal"
+        ],
+        "ogTitles": [
+          "Staff portal and AI workers | Tidewell Cars"
+        ],
+        "ldBlocks": 1,
+        "googleTagLoaders": 0,
+        "adsConfigs": 0
+      }
+    },
+    {
+      "path": "/taxi-and-private-hire-operators/office-workspace",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace",
+      "title": "AI Workspace for Taxi and Private Hire Offices | Arrington",
+      "h1": "An AI workspace that cuts office errors",
+      "canonical": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 2,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 6854,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "taxi-and-private-hire-operators-office-workspace-desktop.png",
+      "topScreenshot": "taxi-and-private-hire-operators-office-workspace-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 5802,
+        "screens": 5.8,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Book a 15 minute walk through",
+        "href": "#conversation"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up.",
+        "ogTitle": "An AI workspace that cuts office errors | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList, Service"
+        ],
+        "h1s": [
+          "An AI workspace that cuts office errors"
+        ],
+        "h2s": [
+          "Five workers, set up around your firm",
+          "The AI booking checker",
+          "It does the admin. Your controllers make the calls.",
+          "Set up around your firm",
+          "Built by someone who ran a taxi office",
+          "Buy one or both",
+          "Questions",
+          "Book a 15 minute walk through"
+        ],
+        "words": 923,
+        "images": 5,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/evidence",
+          "/taxi-and-private-hire-operators/websites",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 415,
+        "heaviest": [
+          "/img/taxi-office/office-today.webp 188KB",
+          "/img/taxi-office/check-reid.webp 74KB",
+          "/img/taxi-office/check-ashworth.webp 68KB"
+        ],
+        "loadMs": 517
+      },
+      "digitFonts": {
+        "elements": 11,
+        "glyphs": {
+          "DM Sans 9pt": 680,
+          "Poppins SemiBold": 37
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "AI Workspace for Taxi and Private Hire Offices | Arrington"
+        ],
+        "descriptions": [
+          "AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace"
+        ],
+        "ogTitles": [
+          "An AI workspace that cuts office errors | Arrington Consultancy"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/taxi-and-private-hire-operators/office-workspace",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace",
+      "title": "AI Workspace for Taxi and Private Hire Offices | Arrington",
+      "h1": "An AI workspace that cuts office errors",
+      "canonical": "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 2,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 8962,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "taxi-and-private-hire-operators-office-workspace-mobile.png",
+      "topScreenshot": "taxi-and-private-hire-operators-office-workspace-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 7641,
+        "screens": 11.5,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Book a 15 minute walk through",
+        "href": "#conversation"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up.",
+        "ogTitle": "An AI workspace that cuts office errors | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList, Service"
+        ],
+        "h1s": [
+          "An AI workspace that cuts office errors"
+        ],
+        "h2s": [
+          "Five workers, set up around your firm",
+          "The AI booking checker",
+          "It does the admin. Your controllers make the calls.",
+          "Set up around your firm",
+          "Built by someone who ran a taxi office",
+          "Buy one or both",
+          "Questions",
+          "Book a 15 minute walk through"
+        ],
+        "words": 909,
+        "images": 5,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/evidence",
+          "/taxi-and-private-hire-operators/websites",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 314,
+        "heaviest": [
+          "/img/taxi-office/check-reid-phone.webp 88KB",
+          "/img/taxi-office/check-ashworth-phone.webp 83KB",
+          "/img/taxi-office/office-today-phone.webp 59KB"
+        ],
+        "loadMs": 633
+      },
+      "digitFonts": {
+        "elements": 11,
+        "glyphs": {
+          "DM Sans 9pt": 673,
+          "Poppins SemiBold": 36
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "AI Workspace for Taxi and Private Hire Offices | Arrington"
+        ],
+        "descriptions": [
+          "AI workers for taxi and private hire offices, with a booking checker that compares every emailed booking with the job in your dispatch system. £999 to set up."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-workspace"
+        ],
+        "ogTitles": [
+          "An AI workspace that cuts office errors | Arrington Consultancy"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    }
+  ]
+}
