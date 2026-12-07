@@ -12136,3 +12136,19 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     (any deploy). The admin Leads panel (gear menu, System, "Leads &
     bookings", or `/api/admin/leads` signed in) shows each completion's
     source and time, newest 100 leads of every kind.
+- **Google trial PUBLISHED 7 December 2026** (reported by the Google Ads
+  worker in this chat at about 12:30 UTC; its account and its record):
+  account 183-805-6446, campaign 24605098274, ad group 211128768628,
+  responsive search ad 833948951431, £100 campaign total, 7 to 20 December
+  2026 inclusive, final URL carrying google / cpc / taxi_office_check. No
+  delivery when reported. Baseline 1 in all (Tom's own, excluded) and 0
+  tagged at 12:23 UTC. Pass: 3 post-start tagged completions or 1 genuine
+  attributable enquiry; fewer than 20 clicks inconclusive.
+  - **Weekly tagged counts:** week 1 (to 14 December): to be read. Final
+    (to 20 December): to be read. Fill these in here and in the Handoff Log.
+  - **Check-ins set in this session:** 14 December 09:07 UTC
+    (`trig_016FFJdrL4z3PHMD4pMvu9Jt`) and 21 December 09:37 UTC
+    (`trig_01NV7WLVozcytsSBNHac8Buz`). A replacement session re-arms them.
+    Each reads the latest `Taxi Office Check:` boot line from the serving
+    deployment; if it is stale, Tom reads the Leads panel or allows a
+    restart. No restart without his word; no completion on the live site.
