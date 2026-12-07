@@ -12068,6 +12068,25 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
   If Tom chooses the stronger wording the workspace page has to say the
   same. The link can also go in direct operator emails, which costs
   nothing; those words are Tom's under the voice rules.
+- **Tom's decision, 07/12/2026: run a taxi advert now.** The Ads worker
+  answered the brief with "no paid taxi test yet, emails first". Tom: "we
+  need to be advertising something i have no eyes on my products", then
+  "yes" to "Is £100 over 14 days the figure you want?". The brief carries
+  the decision at its top (title changed to say so): the Ads worker proposes
+  the smallest capped test to the check (one platform, about £100 in
+  total, a 14 day end date), with wording for Tom's approval, and gets the
+  five operator emails rewritten with the check link in the same week.
+  Email link, one shared tag: `?utm_source=email&utm_medium=outreach&utm_campaign=taxi_office_check`
+  (never a tag per operator: the page says no contact details are asked
+  for). Advert wording stays within what the site says; "no mistakes" and
+  an hours figure are not approved. **This worker's part:** the count of
+  completions before the start date (the boot line prints it at each
+  restart; it read 0 at about 01:55 UTC on 07/12, before Tom's own tries),
+  a weekly report to Tom of completions carrying the advert's tag, and a
+  pass mark agreed with the Ads worker before any spend (suggested: 10
+  tagged completions or one genuine enquiry). The budget record is the Ads
+  Handoff Log. Nothing on the site or in any ad account was changed by
+  this worker.
 - **Read the Ads Handoff Log before recommending anything about adverts.**
   The Clarity figure quoted to Tom (68 visits from Meta) was a month old.
 - The name "Taxi Office Check" is this worker's suggestion and Tom has not
