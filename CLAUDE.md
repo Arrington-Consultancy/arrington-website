@@ -12091,3 +12091,48 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
   The Clarity figure quoted to Tom (68 visits from Meta) was a month old.
 - The name "Taxi Office Check" is this worker's suggestion and Tom has not
   objected to it.
+- **Opening sentence, result link and advert count (LIVE 07/12/2026).**
+  Tom's decisions, relayed through the Google Ads worker's messages in this
+  chat with the Google advert for the check. Main `bb4a7e8` (two commits on
+  top of `913df77`: `a71cc5b`, `bb4a7e8`), pushed 12:22 UTC, serving
+  deployment `7997717b` (twin `aff90a2f` REMOVED).
+  - **Opening screen, above Start, word for word (Tom approved):** "Once
+    connected to your booking inbox, the AI office worker checks emails
+    against dispatch as they arrive, day or night. A controller approves
+    every change." It is the only place the page names AI; the questions and
+    the result still do not. The test pins the sentence, that it appears
+    once, and that the workspace page makes both claims. Start is still on
+    the first screen of an iPhone 13 (button ends at 637 of 664).
+  - **Result screen:** the two links stay ("See the office workspace", "See
+    it working in our demo office" to `/taxi-demo/staff-portal`) and one is
+    added, "See other workspaces we have built", to the "Built and in use"
+    section on Evidence (`builtProofHref` from `lib/navShell.js`; live it is
+    `/evidence#builtproof`). Tom: "we need to link into tidecars in a way
+    surely?" (Tidecars is Tidewell Cars), then that the proof is wider:
+    A2B staff, the Arrington workspace, Scott's Armchair and the World
+    Student Advisors workspace. No claim and no client name was added to
+    the check, nothing links out of the opening screen, and nothing linked
+    needs a login. A2B is private and is not named (Tom, 14 November).
+  - **Deploy log line:** `Taxi Office Check: N completed in the last 7 days,
+    N in the last 30, N in all; N in all from the Google advert (google / cpc
+    / taxi_office_check)` (`GOOGLE_ADVERT_TAG` in `routes/taxiOfficeCheck.js`;
+    all three values must match, any letter case). A completion carrying
+    only Google's click id, another campaign or the email tag does not count.
+  - **Baseline, read from the serving deployment's log at 12:23 UTC: 1
+    completion in all, 0 from the Google advert.** No completion was logged
+    after that when checked. The advert was still unpublished.
+  - **Pass mark agreed with the Ads worker:** 3 Google-tagged completions or
+    1 genuine attributable enquiry; fewer than 20 clicks is inconclusive.
+    Advert draft: £100 total cap, 8 to 21 December. The budget record is the
+    Ads Handoff Log.
+  - **Proof:** 18 of 18 in `test/taxiOfficeCheck.test.js`, five planted
+    faults each turned one red; full suite on a fresh database 2,077 tests,
+    2,038 pass, 37 skipped, 2 fail (the two known date-sensitive ones);
+    a completion run on the LOCAL copy only, phone and desktop. Live: the
+    sentence and the three result links were read from the served page
+    without completing the check; the Ads worker confirmed the sentence and
+    Start in Tom's Chrome. Not done: a completion on the live site.
+  - **Reading the count later:** it prints only when the site restarts
+    (any deploy). The admin Leads panel (gear menu, System, "Leads &
+    bookings", or `/api/admin/leads` signed in) shows each completion's
+    source and time, newest 100 leads of every kind.
