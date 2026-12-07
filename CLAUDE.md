@@ -11961,7 +11961,7 @@ work with us". Leave the marker row in place.
 - The first mock-up Tom saw is on branch `mockup/home-apply` (not for main).
 
 
-## Taxi Office Check: a scorecard for taxi operators (BUILT 01/12/2026, NOT LIVE)
+## Taxi Office Check: a scorecard for taxi operators (LIVE AND HIDDEN 07/12/2026)
 
 Tom, 1 December 2026: "score card marketing? would it help?" This worker's
 answer: not as a general build, because three scorecards already exist and
@@ -12026,14 +12026,30 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
   320, 360, 768 and 1024 pixels: the screen matched the rules, no sideways
   scroll, no page errors, the Start button on the first screen. Not tested:
   a real phone, real operators, anything live.
-- **Where the code is:** built on `feature/taxi-office-check` from
-  `origin/main` `5fc8160` (local only) and cherry-picked onto
-  `claude/new-session-hbgp04` as `017a53b`. **To release: cherry-pick
-  `017a53b` onto main. Do not merge the working branch** (see "The office
-  gets its own worker chat").
-- **Waiting on Tom, one at a time:** the wording; then whether it goes
-  live, hidden; then what points at it. An advert is the Google Ads
-  worker's job (the Meta taxi campaign could send people here in place of
-  the taxi websites page) and an email to operators is the Opportunity
-  Builder's; this worker changes neither. The name "Taxi Office Check" is
-  this worker's suggestion.
+- **Live and hidden, 07/12/2026.** Tom asked to see it ("Is it on a branch
+  for me to see live?"; no branch of the website is deployed anywhere) and
+  said "Yes" to putting it live hidden. Main is `913df77` (a fast forward
+  from `5fc8160`: the one scorecard commit, which is `017a53b` on the working
+  branch). Serving deployment `1f41ef97` (twin `8da6813a` ran the seed,
+  "Tables created/verified"); boot line "Taxi Office Check: 0 completed in
+  the last 7 days, 0 in the last 30, 0 in all". The office service was not
+  redeployed. Before release, all 15 tests in its file passed on that commit
+  with the real seed and server on a fresh database. Inspection run
+  `20261207T015627Z-taxi-office-check-live`: 200 at desktop and phone,
+  noindex as a tag and a header, not in the sitemap, no page errors, no
+  overflow, no dashes; the phone capture was read (headline, lede, Start the
+  check on the first screen). Address:
+  `https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check`.
+  **Never merge the working branch into main** (see "The office gets its own
+  worker chat").
+- **The wording is not yet approved.** Tom was shown the eight questions on
+  07/12/2026 and has not answered. This worker flagged two: question 2 (a
+  driver or the customer finding the mistake is labelled "Depends on who is
+  in" and "Rests on memory", which does not fit those answers) and question
+  4 ("drivers moan about it" is this worker's phrase). Each run by Tom on the
+  live page adds one anonymous row to the count.
+- **Waiting on Tom, one at a time:** the wording; then what points at it. An
+  advert is the Google Ads worker's job (the Meta taxi campaign could send
+  people here in place of the taxi websites page) and an email to operators
+  is the Opportunity Builder's; this worker changes neither. The name "Taxi
+  Office Check" is this worker's suggestion.
