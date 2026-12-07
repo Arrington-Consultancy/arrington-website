@@ -12045,14 +12045,13 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
   `https://www.arringtonconsultancy.com/taxi-and-private-hire-operators/office-check`.
   **Never merge the working branch into main** (see "The office gets its own
   worker chat").
-- **The wording is not yet approved.** Tom was shown the eight questions on
-  07/12/2026 and has not answered. This worker flagged two: question 2 (a
-  driver or the customer finding the mistake is labelled "Depends on who is
-  in" and "Rests on memory", which does not fit those answers) and question
-  4 ("drivers moan about it" is this worker's phrase). Each run by Tom on the
-  live page adds one anonymous row to the count.
-- **Waiting on Tom, one at a time:** the wording; then what points at it. An
-  advert is the Google Ads worker's job (the Meta taxi campaign could send
-  people here in place of the taxi websites page) and an email to operators
-  is the Opportunity Builder's; this worker changes neither. The name "Taxi
-  Office Check" is this worker's suggestion.
+- **Wording approved by Tom, 07/12/2026** ("lke it", in answer to "is the
+  Taxi Office Check wording right, or what do you want changed?", after
+  trying the live page). The eight questions and answers stand as written,
+  the two this worker had flagged (questions 2 and 4) included. Each run on
+  the live page adds one anonymous row to the count, Tom's own included.
+- **Waiting on Tom:** what points at it. An advert is the Google Ads
+  worker's job (the Meta taxi campaign could send people here in place of
+  the taxi websites page) and an email to operators is the Opportunity
+  Builder's; this worker changes neither. The name "Taxi Office Check" is
+  this worker's suggestion and Tom has not objected to it.
