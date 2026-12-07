@@ -12050,8 +12050,25 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
   trying the live page). The eight questions and answers stand as written,
   the two this worker had flagged (questions 2 and 4) included. Each run on
   the live page adds one anonymous row to the count, Tom's own included.
-- **Waiting on Tom:** what points at it. An advert is the Google Ads
-  worker's job (the Meta taxi campaign could send people here in place of
-  the taxi websites page) and an email to operators is the Opportunity
-  Builder's; this worker changes neither. The name "Taxi Office Check" is
-  this worker's suggestion and Tom has not objected to it.
+- **Brief for the Google Ads worker, 07/12/2026** (Tom: "give me the
+  biref"): Drive id `1BJ76NM6qWHYmCaAIW36afMGQGyb0AjHKoLLmsHWYCdM`, beside
+  the Ads Handoff Log. It asks for a proposal to Tom and approves no spend.
+  **This worker's first suggestion, to repoint "the Meta taxi advert", was
+  wrong:** the Ads log (read the same day, entries to 1 December) shows no
+  Meta advert has run since 5 November, the new Meta account has no
+  campaigns and no pixel, and every taxi campaign on Google and Microsoft is
+  paused under Tom's own stop rule; only Google Websites - Local Search
+  runs (GBP 4.50 a day, GBP 150 December cap). So any taxi advert is a
+  restart of spend and Tom's decision alone. Tom's direction for the advert
+  (07/12/2026): "we need to say what the work space does, it checks the
+  bookings and makes sure theres no mistakes, it massively decresses man
+  hours needed". The brief carries it with two cautions: the site says
+  "cuts office errors", not "no mistakes"; and nothing on the site gives a
+  man hours claim, because no operator has run it long enough to measure.
+  If Tom chooses the stronger wording the workspace page has to say the
+  same. The link can also go in direct operator emails, which costs
+  nothing; those words are Tom's under the voice rules.
+- **Read the Ads Handoff Log before recommending anything about adverts.**
+  The Clarity figure quoted to Tom (68 visits from Meta) was a month old.
+- The name "Taxi Office Check" is this worker's suggestion and Tom has not
+  objected to it.
