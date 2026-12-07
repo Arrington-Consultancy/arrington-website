@@ -60,6 +60,7 @@
         /* INTRO */
         h1 { font-size: clamp(1.75rem, 5.2vw, 2.5rem); margin-bottom: 1.1rem; text-wrap: balance; }
         .tc-lede { font-size: 1.12rem; color: var(--text-bright); margin-bottom: 1rem; }
+        .tc-workspace { font-size: 1rem; color: var(--text); margin-bottom: 1rem; }
         .tc-proof { font-size: 0.97rem; color: var(--text-muted); margin-bottom: 1.8rem; }
         .tc-facts { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; font-size: 0.9rem; color: var(--text-muted); }
         .tc-facts li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 0.55rem; vertical-align: middle; }
@@ -119,6 +120,10 @@
                 <span class="tc-label"><%= check.name %></span>
                 <h1>Where do mistakes get through in your office?</h1>
                 <p class="tc-lede">Eight questions about how your office handles bookings, complaints and licensing dates. You see straight away what is covered and what rests on somebody remembering.</p>
+                <%# Approved by Tom on 7 December 2026, word for word, to match the
+                    Google advert that sends visitors here. The one place this
+                    page names AI; test/taxiOfficeCheck.test.js pins it. %>
+                <p class="tc-workspace" data-workspace-line>Once connected to your booking inbox, the AI office worker checks emails against dispatch as they arrive, day or night. A controller approves every change.</p>
                 <p class="tc-proof">Written by Tom Arrington, who owned and ran Abacus and Falmouth Taxis in Cornwall for nearly twenty years.</p>
                 <button type="button" class="btn btn-primary" id="tc-start">Start the check</button>
                 <noscript><p class="tc-next-note">The check needs JavaScript switched on. You can also tell us about your office using the form at the bottom of this page.</p></noscript>
