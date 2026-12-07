@@ -32,6 +32,9 @@ const VIEW = 'views/taxi-office-check.ejs';
 const ROUTE = 'routes/taxiOfficeCheck.js';
 const LIB = 'lib/taxiOfficeCheck.js';
 
+// What the route passes for the Evidence section in a test render.
+const BUILT_HREF = '/evidence#builtproof';
+
 const visibleText = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ')
   .replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
@@ -40,7 +43,7 @@ function renderBody() {
   const html = ejs.render(src, {
     theme: { vars: {} }, nonce: 'n', csrfToken: 't', navPages: [], content: {},
     check: check.pageData(), proof: check.PROOF, completePath: COMPLETE_PATH,
-    workspacePath: TAXI_WORKSPACE_PATH, staffPortalPath: TAXI_DEMO_STAFF_PORTAL,
+    workspacePath: TAXI_WORKSPACE_PATH, staffPortalPath: TAXI_DEMO_STAFF_PORTAL, builtProofHref: BUILT_HREF,
     pageContact: TAXI_WORKSPACE_CONTACT
   });
   return html.slice(html.indexOf('<body>'));
@@ -173,6 +176,38 @@ test('no price, no invented figure, none of the banned language', () => {
 // place the page names AI, and each half is a claim the office workspace page
 // already makes.
 const WORKSPACE_SENTENCE = 'Once connected to your booking inbox, the AI office worker checks emails against dispatch as they arrive, day or night. A controller approves every change.';
+
+// Tom, 7 December 2026: "we need to link into tidecars in a way surely?",
+// then that the proof is wider than the taxi demo (our own workspace, Scott,
+// World Student Advisors, a client office). The result screen keeps its two
+// links and gains one, to the public "Built and in use" section on Evidence.
+// Nothing is linked from the opening screen, so a visitor is not sent away
+// before they start, and the check itself names no client and makes no claim
+// about the other workspaces.
+test('the result links to the taxi workspace page, the public demo page and the built section on Evidence, and nowhere that needs a login', () => {
+  const body = renderBody();
+  const main = body.slice(body.indexOf('<main>'), body.indexOf('</main>'));
+  const result = main.slice(main.indexOf('id="tc-result"'));
+  const links = Array.from(result.matchAll(/<p class="tc-next-links">([\s\S]*?)<\/p>/g))[0][1];
+  const pairs = Array.from(links.matchAll(/<a class="tc-link" href="([^"]+)"[^>]*>([^<]+)<\/a>/g)).map((m) => [m[1], m[2]]);
+  assert.deepStrictEqual(pairs, [
+    [TAXI_WORKSPACE_PATH, 'See the office workspace'],
+    [TAXI_DEMO_STAFF_PORTAL, 'See it working in our demo office'],
+    [BUILT_HREF, 'See other workspaces we have built']
+  ]);
+  assert.strictEqual(TAXI_DEMO_STAFF_PORTAL, '/taxi-demo/staff-portal');
+  // The route reads the section's address from the Evidence page, and falls
+  // back to the page itself.
+  const route = read(ROUTE);
+  assert.ok(/builtProofHref: builtProofHref \|\| '\/evidence'/.test(route));
+  assert.ok(/const builtProofHref = builtProofSection \? `\/evidence#\$\{builtProofSection\}` : '\/evidence';/.test(read('lib/navShell.js')));
+  // No way out of the opening screen but the Start button.
+  const intro = main.slice(main.indexOf('id="tc-intro"'), main.indexOf('id="tc-quiz"'));
+  assert.ok(!/<a\b/.test(intro), 'a link on the opening screen');
+  // Nothing behind a login, and no client or other workspace named on the check.
+  for (const gated of ['/taxi-demo/office', '/workspace"', '/scott', 'a2bstaff', '/login']) assert.ok(!main.includes(gated), `the check links to ${gated}`);
+  assert.ok(!/A2B|Abacus office|World Student Advisors|Scott's|Coastline/i.test(visibleText(main).replace(check.PROOF, '').replace(/Abacus and Falmouth Taxis/g, '')), 'the check names a client or another workspace');
+});
 
 test('the opening screen carries the approved sentence about the workspace, once, and AI is named nowhere else', () => {
   const body = renderBody();

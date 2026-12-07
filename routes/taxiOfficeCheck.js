@@ -47,7 +47,7 @@ const completeLimiter = rateLimit({
 function mountPageRoute(app, generateCsrfToken) {
   app.get(TAXI_OFFICE_CHECK_PATH, async (req, res, next) => {
     try {
-      const { theme, navPages, content, pageContact } = await loadThemeAndShell();
+      const { theme, navPages, content, pageContact, builtProofHref } = await loadThemeAndShell();
       res.set('X-Robots-Tag', 'noindex');
       res.render('taxi-office-check', {
         theme,
@@ -60,6 +60,9 @@ function mountPageRoute(app, generateCsrfToken) {
         completePath: COMPLETE_PATH,
         workspacePath: TAXI_WORKSPACE_PATH,
         staffPortalPath: TAXI_DEMO_STAFF_PORTAL,
+        // The "Built and in use" section on Evidence, wherever it sits on
+        // that page today (the same address the Website Build page uses).
+        builtProofHref: builtProofHref || '/evidence',
         pageContact: { ...pageContact, ...TAXI_WORKSPACE_CONTACT }
       });
     } catch (err) {
