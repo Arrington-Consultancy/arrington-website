@@ -104,21 +104,30 @@ router.post(COMPLETE_PATH, completeLimiter, async (req, res) => {
   }
 });
 
+// The tag the Google advert for the check carries (agreed with the Google
+// Ads worker, 7 December 2026). A completion counts as the advert's when the
+// visit that made it arrived with all three values.
+const GOOGLE_ADVERT_TAG = { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'taxi_office_check' };
+
 // One line for the boot log, so completions can be read from a deploy
-// without GA4 or a database login.
+// without GA4 or a database login: all of them, and those from the advert.
 async function describeCompletions() {
   try {
     const { rows } = await db.query(
       `SELECT COUNT(*)::int AS all_time,
               COUNT(*) FILTER (WHERE created_at > NOW() - INTERVAL '30 days')::int AS last_30,
-              COUNT(*) FILTER (WHERE created_at > NOW() - INTERVAL '7 days')::int AS last_7
-         FROM taxi_office_check_completions`
+              COUNT(*) FILTER (WHERE created_at > NOW() - INTERVAL '7 days')::int AS last_7,
+              COUNT(*) FILTER (WHERE lower(attribution->>'utm_source') = $1
+                                 AND lower(attribution->>'utm_medium') = $2
+                                 AND lower(attribution->>'utm_campaign') = $3)::int AS google_advert
+         FROM taxi_office_check_completions`,
+      [GOOGLE_ADVERT_TAG.utm_source, GOOGLE_ADVERT_TAG.utm_medium, GOOGLE_ADVERT_TAG.utm_campaign]
     );
-    const r = rows[0] || { all_time: 0, last_30: 0, last_7: 0 };
-    return `Taxi Office Check: ${r.last_7} completed in the last 7 days, ${r.last_30} in the last 30, ${r.all_time} in all`;
+    const r = rows[0] || { all_time: 0, last_30: 0, last_7: 0, google_advert: 0 };
+    return `Taxi Office Check: ${r.last_7} completed in the last 7 days, ${r.last_30} in the last 30, ${r.all_time} in all; ${r.google_advert} in all from the Google advert (${GOOGLE_ADVERT_TAG.utm_source} / ${GOOGLE_ADVERT_TAG.utm_medium} / ${GOOGLE_ADVERT_TAG.utm_campaign})`;
   } catch (err) {
     return `Taxi Office Check: completions could not be counted (${err.message})`;
   }
 }
 
-module.exports = { mountPageRoute, router, describeCompletions, TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL };
+module.exports = { mountPageRoute, router, describeCompletions, GOOGLE_ADVERT_TAG, TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL };

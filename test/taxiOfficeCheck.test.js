@@ -24,7 +24,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const emitted = (p) => read(p).replace(/<%#[\s\S]*?%>/g, '');
 
 const check = require('../lib/taxiOfficeCheck');
-const { TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL } = require('../routes/taxiOfficeCheck');
+const { TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL, GOOGLE_ADVERT_TAG } = require('../routes/taxiOfficeCheck');
 const { TAXI_WORKSPACE_PATH, TAXI_WORKSPACE_CONTACT } = require('../routes/taxiWorkspace');
 
 const PATH = '/taxi-and-private-hire-operators/office-check';
@@ -163,7 +163,33 @@ test('no price, no invented figure, none of the banned language', () => {
   // On the page itself the only figures are the 15 minute walk through.
   const figures = (body.match(/\d[\d,.]*/g) || []).filter((n) => n !== '15');
   assert.deepStrictEqual(figures, [], `figures on the page: ${figures.join(', ')}`);
-  assert.ok(!/\bAI\b/.test(words.join(' ')), 'the check names AI; the workspace page is where that is said');
+  // The questions and the result still never name AI. The one place the page
+  // does is the opening sentence Tom approved on 7 December 2026 (next test).
+  assert.ok(!/\bAI\b/.test(words.join(' ')), 'a question or a result line names AI');
+});
+
+// Tom, 7 December 2026, approved with the Google advert that sends visitors
+// here: one sentence on the opening screen, word for word. It is the only
+// place the page names AI, and each half is a claim the office workspace page
+// already makes.
+const WORKSPACE_SENTENCE = 'Once connected to your booking inbox, the AI office worker checks emails against dispatch as they arrive, day or night. A controller approves every change.';
+
+test('the opening screen carries the approved sentence about the workspace, once, and AI is named nowhere else', () => {
+  const body = renderBody();
+  const main = body.slice(body.indexOf('<main>'), body.indexOf('</main>'));
+  const text = visibleText(main);
+  assert.strictEqual(text.split(WORKSPACE_SENTENCE).length - 1, 1, 'the approved sentence is missing, reworded or repeated');
+  const intro = main.slice(main.indexOf('id="tc-intro"'), main.indexOf('id="tc-quiz"'));
+  assert.ok(visibleText(intro).includes(WORKSPACE_SENTENCE), 'the sentence is not on the opening screen');
+  assert.ok(intro.indexOf('data-workspace-line') < intro.indexOf('id="tc-start"'), 'the sentence sits below the Start button');
+  assert.ok(!/\bAI\b/.test(text.replace(WORKSPACE_SENTENCE, '')), 'the page names AI outside the approved sentence');
+  // It promises nothing absolute and no figure.
+  assert.ok(!/24\/7|never|no mistakes|every mistake|\d/i.test(WORKSPACE_SENTENCE));
+  // The workspace page says the same two things in its own words.
+  const workspace = visibleText(emitted('views/taxi-workspace.ejs'));
+  assert.ok(workspace.includes('checks each one against the job in dispatch'), 'the workspace page no longer says bookings are checked against dispatch');
+  assert.ok(workspace.includes('A controller approves every change.'), 'the workspace page no longer says a controller approves every change');
+  assert.ok(/\bAI\b/.test(workspace), 'the workspace page no longer names AI');
 });
 
 test('the page at rest: the intro, one button, the existing enquiry form', () => {
@@ -362,7 +388,31 @@ describe('over HTTP: the page is served hidden and a completion counts once', { 
     assert.strictEqual(sql('SELECT COUNT(*) FROM taxi_office_check_completions'), before);
   });
 
-  test('the boot line counts completions', () => {
-    assert.ok(/Taxi Office Check: \d+ completed in the last 7 days, \d+ in the last 30, \d+ in all/.test(serverLog));
+  test('the boot line counts completions, and those from the Google advert beside them', () => {
+    assert.ok(/Taxi Office Check: \d+ completed in the last 7 days, \d+ in the last 30, \d+ in all; \d+ in all from the Google advert \(google \/ cpc \/ taxi_office_check\)/.test(serverLog), serverLog.split('\n').filter((l) => l.includes('Taxi Office Check:')).join('\n'));
+  });
+
+  // The count the advert is judged on: a completion counts as the advert's
+  // only when its visit arrived with all three tag values. Read the way a
+  // deploy reads it, from the same function, against the same database.
+  test('only a completion that arrived with the whole advert tag counts as the advert\'s', async () => {
+    const line = () => execFileSync('node', ['-e', "require('./routes/taxiOfficeCheck').describeCompletions().then((l) => { console.log(l); process.exit(0); })"], { cwd: ROOT, env, encoding: 'utf8' }).trim();
+    const counts = () => { const m = line().match(/(\d+) in all; (\d+) in all from the Google advert/); return [Number(m[1]), Number(m[2])]; };
+    assert.deepStrictEqual(GOOGLE_ADVERT_TAG, { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'taxi_office_check' });
+    const [all0, ad0] = counts();
+    const answers = [0, 0, 0, 0, 0, 0, 0, 0];
+    const send = async (n, attribution) => { const s = await session(); const r = await post(s, { completionId: id(n), answers, attribution }); assert.equal(r.status, 200); };
+    const landing = (q) => `${PATH}?${q}`;
+    // The advert, as Google sends it, with a click id as well.
+    await send(21, { landing_page: landing('utm_source=google&utm_medium=cpc&utm_campaign=taxi_office_check&gclid=abc'), utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'taxi_office_check', gclid: 'abc' });
+    // The same tag typed with capitals still counts.
+    await send(22, { landing_page: landing('utm_source=Google&utm_medium=CPC&utm_campaign=Taxi_Office_Check'), utm_source: 'Google', utm_medium: 'CPC', utm_campaign: 'Taxi_Office_Check' });
+    // None of these is the advert: another Google campaign, the email link,
+    // a bare Google click with no tag, and a visit with nothing at all.
+    await send(23, { landing_page: landing('utm_source=google&utm_medium=cpc&utm_campaign=Leads-Search-1'), utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'Leads-Search-1' });
+    await send(24, { landing_page: landing('utm_source=email&utm_medium=outreach&utm_campaign=taxi_office_check'), utm_source: 'email', utm_medium: 'outreach', utm_campaign: 'taxi_office_check' });
+    await send(25, { landing_page: landing('gclid=xyz'), gclid: 'xyz' });
+    await send(26, { landing_page: PATH });
+    assert.deepStrictEqual(counts(), [all0 + 6, ad0 + 2]);
   });
 });
