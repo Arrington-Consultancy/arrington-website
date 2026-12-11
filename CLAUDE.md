@@ -12152,3 +12152,24 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     Each reads the latest `Taxi Office Check:` boot line from the serving
     deployment; if it is stale, Tom reads the Leads panel or allows a
     restart. No restart without his word; no completion on the live site.
+
+## Business profile verification tag (11/12/2026): BUILT, NOT LIVE YET
+
+Tom pasted one line with no other words on 11 December 2026:
+`<meta name="business-profile-verification" content="zxkeZFUVewDswIiMq9nGGSV5wFvHqjGANTeouoyD7Zc">`.
+Read as "put this on the site so the service can verify it". Which service
+issued it is not known (a web search found no service documented under that
+tag name); Tom knows where he copied it from.
+
+- **What was built:** the tag sits in the head of `views/index.ejs`, straight
+  after the existing `google-site-verification` tag, so the home page and
+  every CMS page carry it. Nothing visible changes.
+  `test/businessProfileVerification.test.js` pins it (once, inside the head).
+- **Where it is:** branch `fix/business-profile-verification`, commit
+  `4d99659`, cut from main `bb4a7e8`; cherry-picked to the working branch as
+  `9019857`. **Not on main until the push is allowed.** Release is a fast
+  forward: `git push origin fix/business-profile-verification:main`, which
+  also restarts the office service on unchanged code.
+- **After release:** read the tag from the live home page, then Tom presses
+  Verify in the service that gave him the tag. To take it off later, delete
+  the one line and its test.
