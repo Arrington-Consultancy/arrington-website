@@ -12153,6 +12153,16 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     log's blocked-request summary shows advert-tagged visits served through
     Google's UAE, Afghanistan, Egypt and Morocco addresses; passed to the
     Ads worker through the Handoff Log.
+  - **The line also counts the Facebook advert (LIVE 11/12/2026, Tom: "Push
+    live merge").** `FACEBOOK_ADVERT_TAG` (facebook / paid_social /
+    taxi_office_check) in `routes/taxiOfficeCheck.js`, same rule as the
+    Google count. Main `13d587a`, serving deployment `81d37dd6` at 09:06
+    UTC. 18 of 18 in its test file on a fresh database; the campaign
+    condition taken out was watched red. Boot line at 09:06:45 UTC: **2 in
+    all, 0 from the Google advert, 1 from the Facebook advert.** So the 8
+    December completion came from the Facebook advert (pass mark for that
+    trial, set in the Handoff Log on 7 December: 3 tagged completions or 1
+    genuine enquiry).
   - **Weekly tagged counts:** week 1 (to 14 December): to be read. Final
     (to 20 December): to be read. Fill these in here and in the Handoff Log.
   - **Check-ins set in this session:** 14 December 09:07 UTC
