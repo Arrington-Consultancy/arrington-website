@@ -112,8 +112,15 @@ router.post(COMPLETE_PATH, completeLimiter, async (req, res) => {
 // visit that made it arrived with all three values.
 const GOOGLE_ADVERT_TAG = { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'taxi_office_check' };
 
+// The tag the Facebook advert carries (the Meta trial of 7 to 21 December
+// 2026, recorded in the Website & Hosting Handoff Log). Counted the same
+// way, on Tom's instruction of 11 December 2026.
+const FACEBOOK_ADVERT_TAG = { utm_source: 'facebook', utm_medium: 'paid_social', utm_campaign: 'taxi_office_check' };
+
+const tagText = (t) => `${t.utm_source} / ${t.utm_medium} / ${t.utm_campaign}`;
+
 // One line for the boot log, so completions can be read from a deploy
-// without GA4 or a database login: all of them, and those from the advert.
+// without GA4 or a database login: all of them, and those from each advert.
 async function describeCompletions() {
   try {
     const { rows } = await db.query(
@@ -122,15 +129,19 @@ async function describeCompletions() {
               COUNT(*) FILTER (WHERE created_at > NOW() - INTERVAL '7 days')::int AS last_7,
               COUNT(*) FILTER (WHERE lower(attribution->>'utm_source') = $1
                                  AND lower(attribution->>'utm_medium') = $2
-                                 AND lower(attribution->>'utm_campaign') = $3)::int AS google_advert
+                                 AND lower(attribution->>'utm_campaign') = $3)::int AS google_advert,
+              COUNT(*) FILTER (WHERE lower(attribution->>'utm_source') = $4
+                                 AND lower(attribution->>'utm_medium') = $5
+                                 AND lower(attribution->>'utm_campaign') = $6)::int AS facebook_advert
          FROM taxi_office_check_completions`,
-      [GOOGLE_ADVERT_TAG.utm_source, GOOGLE_ADVERT_TAG.utm_medium, GOOGLE_ADVERT_TAG.utm_campaign]
+      [GOOGLE_ADVERT_TAG.utm_source, GOOGLE_ADVERT_TAG.utm_medium, GOOGLE_ADVERT_TAG.utm_campaign,
+        FACEBOOK_ADVERT_TAG.utm_source, FACEBOOK_ADVERT_TAG.utm_medium, FACEBOOK_ADVERT_TAG.utm_campaign]
     );
-    const r = rows[0] || { all_time: 0, last_30: 0, last_7: 0, google_advert: 0 };
-    return `Taxi Office Check: ${r.last_7} completed in the last 7 days, ${r.last_30} in the last 30, ${r.all_time} in all; ${r.google_advert} in all from the Google advert (${GOOGLE_ADVERT_TAG.utm_source} / ${GOOGLE_ADVERT_TAG.utm_medium} / ${GOOGLE_ADVERT_TAG.utm_campaign})`;
+    const r = rows[0] || { all_time: 0, last_30: 0, last_7: 0, google_advert: 0, facebook_advert: 0 };
+    return `Taxi Office Check: ${r.last_7} completed in the last 7 days, ${r.last_30} in the last 30, ${r.all_time} in all; ${r.google_advert} in all from the Google advert (${tagText(GOOGLE_ADVERT_TAG)}), ${r.facebook_advert} in all from the Facebook advert (${tagText(FACEBOOK_ADVERT_TAG)})`;
   } catch (err) {
     return `Taxi Office Check: completions could not be counted (${err.message})`;
   }
 }
 
-module.exports = { mountPageRoute, router, describeCompletions, GOOGLE_ADVERT_TAG, TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL };
+module.exports = { mountPageRoute, router, describeCompletions, GOOGLE_ADVERT_TAG, FACEBOOK_ADVERT_TAG, TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL };

@@ -24,7 +24,7 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const emitted = (p) => read(p).replace(/<%#[\s\S]*?%>/g, '');
 
 const check = require('../lib/taxiOfficeCheck');
-const { TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL, GOOGLE_ADVERT_TAG } = require('../routes/taxiOfficeCheck');
+const { TAXI_OFFICE_CHECK_PATH, COMPLETE_PATH, LEAD_KIND, TAXI_DEMO_STAFF_PORTAL, GOOGLE_ADVERT_TAG, FACEBOOK_ADVERT_TAG } = require('../routes/taxiOfficeCheck');
 const { TAXI_WORKSPACE_PATH, TAXI_WORKSPACE_CONTACT } = require('../routes/taxiWorkspace');
 
 const PATH = '/taxi-and-private-hire-operators/office-check';
@@ -423,8 +423,8 @@ describe('over HTTP: the page is served hidden and a completion counts once', { 
     assert.strictEqual(sql('SELECT COUNT(*) FROM taxi_office_check_completions'), before);
   });
 
-  test('the boot line counts completions, and those from the Google advert beside them', () => {
-    assert.ok(/Taxi Office Check: \d+ completed in the last 7 days, \d+ in the last 30, \d+ in all; \d+ in all from the Google advert \(google \/ cpc \/ taxi_office_check\)/.test(serverLog), serverLog.split('\n').filter((l) => l.includes('Taxi Office Check:')).join('\n'));
+  test('the boot line counts completions, and those from each advert beside them', () => {
+    assert.ok(/Taxi Office Check: \d+ completed in the last 7 days, \d+ in the last 30, \d+ in all; \d+ in all from the Google advert \(google \/ cpc \/ taxi_office_check\), \d+ in all from the Facebook advert \(facebook \/ paid_social \/ taxi_office_check\)/.test(serverLog), serverLog.split('\n').filter((l) => l.includes('Taxi Office Check:')).join('\n'));
   });
 
   // The count the advert is judged on: a completion counts as the advert's
@@ -432,9 +432,10 @@ describe('over HTTP: the page is served hidden and a completion counts once', { 
   // deploy reads it, from the same function, against the same database.
   test('only a completion that arrived with the whole advert tag counts as the advert\'s', async () => {
     const line = () => execFileSync('node', ['-e', "require('./routes/taxiOfficeCheck').describeCompletions().then((l) => { console.log(l); process.exit(0); })"], { cwd: ROOT, env, encoding: 'utf8' }).trim();
-    const counts = () => { const m = line().match(/(\d+) in all; (\d+) in all from the Google advert/); return [Number(m[1]), Number(m[2])]; };
+    const counts = () => { const m = line().match(/(\d+) in all; (\d+) in all from the Google advert \([^)]*\), (\d+) in all from the Facebook advert/); return [Number(m[1]), Number(m[2]), Number(m[3])]; };
     assert.deepStrictEqual(GOOGLE_ADVERT_TAG, { utm_source: 'google', utm_medium: 'cpc', utm_campaign: 'taxi_office_check' });
-    const [all0, ad0] = counts();
+    assert.deepStrictEqual(FACEBOOK_ADVERT_TAG, { utm_source: 'facebook', utm_medium: 'paid_social', utm_campaign: 'taxi_office_check' });
+    const [all0, ad0, fb0] = counts();
     const answers = [0, 0, 0, 0, 0, 0, 0, 0];
     const send = async (n, attribution) => { const s = await session(); const r = await post(s, { completionId: id(n), answers, attribution }); assert.equal(r.status, 200); };
     const landing = (q) => `${PATH}?${q}`;
@@ -448,6 +449,12 @@ describe('over HTTP: the page is served hidden and a completion counts once', { 
     await send(24, { landing_page: landing('utm_source=email&utm_medium=outreach&utm_campaign=taxi_office_check'), utm_source: 'email', utm_medium: 'outreach', utm_campaign: 'taxi_office_check' });
     await send(25, { landing_page: landing('gclid=xyz'), gclid: 'xyz' });
     await send(26, { landing_page: PATH });
-    assert.deepStrictEqual(counts(), [all0 + 6, ad0 + 2]);
+    // The Facebook advert, as Meta sends it, with its click id; and with
+    // capitals. Another Facebook campaign and a bare Facebook click do not count.
+    await send(27, { landing_page: landing('utm_source=facebook&utm_medium=paid_social&utm_campaign=taxi_office_check&fbclid=abc'), utm_source: 'facebook', utm_medium: 'paid_social', utm_campaign: 'taxi_office_check' });
+    await send(28, { landing_page: landing('utm_source=Facebook&utm_medium=Paid_Social&utm_campaign=Taxi_Office_Check'), utm_source: 'Facebook', utm_medium: 'Paid_Social', utm_campaign: 'Taxi_Office_Check' });
+    await send(29, { landing_page: landing('utm_source=facebook&utm_medium=paid_social&utm_campaign=taxi_site_oct26'), utm_source: 'facebook', utm_medium: 'paid_social', utm_campaign: 'taxi_site_oct26' });
+    await send(30, { landing_page: landing('fbclid=xyz') });
+    assert.deepStrictEqual(counts(), [all0 + 10, ad0 + 2, fb0 + 2]);
   });
 });
