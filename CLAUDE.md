@@ -12144,6 +12144,15 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
   delivery when reported. Baseline 1 in all (Tom's own, excluded) and 0
   tagged at 12:23 UTC. Pass: 3 post-start tagged completions or 1 genuine
   attributable enquiry; fewer than 20 clicks inconclusive.
+  - **Read early, 11 December 09:01 UTC (the tag release restarted the
+    site):** 2 in all, 0 Google-tagged. The new one was logged 8 December
+    20:00 UTC and is not Google-tagged. A second session, writing in the
+    Handoff Log as this worker, records a Facebook trial to the same page
+    from 7 December (facebook / paid_social / taxi_office_check, £100, to
+    21 December); the deploy log line does not count that tag. The same boot
+    log's blocked-request summary shows advert-tagged visits served through
+    Google's UAE, Afghanistan, Egypt and Morocco addresses; passed to the
+    Ads worker through the Handoff Log.
   - **Weekly tagged counts:** week 1 (to 14 December): to be read. Final
     (to 20 December): to be read. Fill these in here and in the Handoff Log.
   - **Check-ins set in this session:** 14 December 09:07 UTC
@@ -12153,7 +12162,7 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     deployment; if it is stale, Tom reads the Leads panel or allows a
     restart. No restart without his word; no completion on the live site.
 
-## Business profile verification tag (11/12/2026): BUILT, NOT LIVE YET
+## Business profile verification tag (LIVE 11/12/2026)
 
 Tom pasted one line with no other words on 11 December 2026:
 `<meta name="business-profile-verification" content="zxkeZFUVewDswIiMq9nGGSV5wFvHqjGANTeouoyD7Zc">`.
@@ -12161,15 +12170,15 @@ Read as "put this on the site so the service can verify it". Which service
 issued it is not known (a web search found no service documented under that
 tag name); Tom knows where he copied it from.
 
-- **What was built:** the tag sits in the head of `views/index.ejs`, straight
+- **What it is:** the tag sits in the head of `views/index.ejs`, straight
   after the existing `google-site-verification` tag, so the home page and
   every CMS page carry it. Nothing visible changes.
   `test/businessProfileVerification.test.js` pins it (once, inside the head).
-- **Where it is:** branch `fix/business-profile-verification`, commit
-  `4d99659`, cut from main `bb4a7e8`; cherry-picked to the working branch as
-  `9019857`. **Not on main until the push is allowed.** Release is a fast
-  forward: `git push origin fix/business-profile-verification:main`, which
-  also restarts the office service on unchanged code.
-- **After release:** read the tag from the live home page, then Tom presses
-  Verify in the service that gave him the tag. To take it off later, delete
-  the one line and its test.
+- **Live:** main `4d99659` (a fast forward from `bb4a7e8`, one commit; the
+  push was held by the session's permission check and Tom allowed it),
+  serving deployment `f00f80c7` at 09:01 UTC (twin `07caca93` REMOVED). Read
+  back from the live home page at about 09:04 UTC: both verification tags are
+  in the head, title and canonical unchanged. The push also restarted the
+  office service on unchanged code (not checked; the office worker's).
+- **Tom's part:** press Verify in the service that gave him the tag. To take
+  the tag off later, delete the one line and its test.
