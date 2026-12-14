@@ -19,12 +19,17 @@
     '@type': 'BreadcrumbList',
     itemListElement: _crumbs.map(function (c, i) { return { '@type': 'ListItem', position: i + 1, name: c.name, item: c.item }; })
   }];
+  // Every place names its country, so Cornwall is not read as Cornwall, Ontario.
+  const _UK = { '@type': 'Country', name: 'United Kingdom' };
   if (typeof schemaService !== 'undefined' && schemaService) {
     _graph.push({
       '@type': 'Service',
       name: schemaService,
       provider: { '@id': 'https://www.arringtonconsultancy.com/#organization' },
-      areaServed: [{ '@type': 'AdministrativeArea', name: 'Devon' }, { '@type': 'AdministrativeArea', name: 'Cornwall' }],
+      areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Devon', containedInPlace: _UK },
+        { '@type': 'AdministrativeArea', name: 'Cornwall', containedInPlace: _UK }
+      ],
       url: _pageUrl
     });
   }

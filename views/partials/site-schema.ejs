@@ -16,6 +16,10 @@
     markup where the business controls the reviews shown about itself on its
     own site, which is what the reviews section is. %>
 <%
+  // Every place names its country, and the business states its own. Without
+  // them a reader of this data can take Cornwall for Cornwall, Ontario
+  // (reported to Tom, 14/12/2026). No street address: none is published.
+  const _UK = { '@type': 'Country', name: 'United Kingdom' };
   const _org = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -32,11 +36,12 @@
         telephone: '+441752477026',
         email: 'tom@arringtonconsultancy.com',
         identifier: { '@type': 'PropertyValue', propertyID: 'GB:CompanyNumber', value: '17122684' },
+        address: { '@type': 'PostalAddress', addressCountry: 'GB' },
         areaServed: [
-          { '@type': 'AdministrativeArea', name: 'Devon' },
-          { '@type': 'AdministrativeArea', name: 'Cornwall' },
-          { '@type': 'City', name: 'Plymouth' },
-          { '@type': 'City', name: 'Exeter' }
+          { '@type': 'AdministrativeArea', name: 'Devon', containedInPlace: _UK },
+          { '@type': 'AdministrativeArea', name: 'Cornwall', containedInPlace: _UK },
+          { '@type': 'City', name: 'Plymouth', containedInPlace: _UK },
+          { '@type': 'City', name: 'Exeter', containedInPlace: _UK }
         ],
         founder: { '@type': 'Person', name: 'Tom Arrington', jobTitle: 'Managing Director' },
         sameAs: [

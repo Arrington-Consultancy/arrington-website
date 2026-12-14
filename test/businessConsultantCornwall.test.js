@@ -77,5 +77,6 @@ test('the view carries structured data for the page, Cornwall only', () => {
   assert.ok(i > 0);
   const entry = view.slice(i, view.indexOf('url: seo.canonical', i));
   assert.match(entry, /name: 'Business consultant Cornwall'/);
-  assert.match(entry, /areaServed: \[\{ '@type': 'AdministrativeArea', name: 'Cornwall' \}\]/);
+  assert.match(entry, /areaServed: \[_cornwall\]/);
+  assert.match(view, /const _cornwall = \{ '@type': 'AdministrativeArea', name: 'Cornwall', containedInPlace: _UK \};/);
 });

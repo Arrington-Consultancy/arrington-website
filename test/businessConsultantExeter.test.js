@@ -125,7 +125,8 @@ test('the view carries structured data for the page, Exeter and Devon', () => {
   assert.ok(i > 0);
   const entry = view.slice(i, view.indexOf('url: seo.canonical', i));
   assert.match(entry, /name: 'Business consultant Exeter'/);
-  assert.match(entry, /\{ '@type': 'City', name: 'Exeter' \}, \{ '@type': 'AdministrativeArea', name: 'Devon' \}/);
+  assert.match(entry, /areaServed: \[_exeter, _devon\]/);
+  assert.match(view, /const _exeter = \{ '@type': 'City', name: 'Exeter', containedInPlace: _UK \};/);
 });
 
 test('the production inspection workflow covers the page by default', () => {

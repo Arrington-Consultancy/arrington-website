@@ -54,13 +54,20 @@
           { '@type': 'ListItem', position: 2, name: _schemaPageName, item: seo.canonical }
         ]
       };
+      // Every place names its country. Without it a reader of this data can
+      // take Cornwall for Cornwall, Ontario (reported to Tom, 14/12/2026).
+      const _UK = { '@type': 'Country', name: 'United Kingdom' };
+      const _devon = { '@type': 'AdministrativeArea', name: 'Devon', containedInPlace: _UK };
+      const _cornwall = { '@type': 'AdministrativeArea', name: 'Cornwall', containedInPlace: _UK };
+      const _exeter = { '@type': 'City', name: 'Exeter', containedInPlace: _UK };
+      const _plymouth = { '@type': 'City', name: 'Plymouth', containedInPlace: _UK };
       const _schemaServices = {
         'what-we-do': {
           '@context': 'https://schema.org',
           '@type': 'Service',
           name: 'Business consultancy for owner run businesses',
           provider: { '@type': 'Organization', name: 'Arrington Consultancy', url: 'https://www.arringtonconsultancy.com/' },
-          areaServed: [{ '@type': 'AdministrativeArea', name: 'Devon' }, { '@type': 'AdministrativeArea', name: 'Cornwall' }],
+          areaServed: [_devon, _cornwall],
           url: seo.canonical
         },
         'websites-and-ai': {
@@ -68,7 +75,7 @@
           '@type': 'Service',
           name: 'Websites and AI for owner run businesses',
           provider: { '@type': 'Organization', name: 'Arrington Consultancy', url: 'https://www.arringtonconsultancy.com/' },
-          areaServed: [{ '@type': 'AdministrativeArea', name: 'Devon' }, { '@type': 'AdministrativeArea', name: 'Cornwall' }],
+          areaServed: [_devon, _cornwall],
           offers: { '@type': 'Offer', price: '999', priceCurrency: 'GBP', url: seo.canonical },
           url: seo.canonical
         },
@@ -77,7 +84,7 @@
           '@type': 'Service',
           name: 'Business consultant Devon and Cornwall',
           provider: { '@type': 'Organization', name: 'Arrington Consultancy', url: 'https://www.arringtonconsultancy.com/' },
-          areaServed: [{ '@type': 'AdministrativeArea', name: 'Devon' }, { '@type': 'AdministrativeArea', name: 'Cornwall' }],
+          areaServed: [_devon, _cornwall],
           url: seo.canonical
         },
         'business-consultant-cornwall': {
@@ -85,7 +92,7 @@
           '@type': 'Service',
           name: 'Business consultant Cornwall',
           provider: { '@type': 'Organization', name: 'Arrington Consultancy', url: 'https://www.arringtonconsultancy.com/' },
-          areaServed: [{ '@type': 'AdministrativeArea', name: 'Cornwall' }],
+          areaServed: [_cornwall],
           url: seo.canonical
         },
         'business-consultant-exeter': {
@@ -93,7 +100,7 @@
           '@type': 'Service',
           name: 'Business consultant Exeter',
           provider: { '@type': 'Organization', name: 'Arrington Consultancy', url: 'https://www.arringtonconsultancy.com/' },
-          areaServed: [{ '@type': 'City', name: 'Exeter' }, { '@type': 'AdministrativeArea', name: 'Devon' }],
+          areaServed: [_exeter, _devon],
           url: seo.canonical
         },
         'business-consultant-plymouth': {
@@ -101,7 +108,7 @@
           '@type': 'Service',
           name: 'Business consultant Plymouth',
           provider: { '@type': 'Organization', name: 'Arrington Consultancy', url: 'https://www.arringtonconsultancy.com/' },
-          areaServed: [{ '@type': 'City', name: 'Plymouth' }, { '@type': 'AdministrativeArea', name: 'Devon' }],
+          areaServed: [_plymouth, _devon],
           url: seo.canonical
         }
       };
