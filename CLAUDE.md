@@ -12165,7 +12165,12 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     genuine enquiry).
   - **Weekly tagged counts:** week 1 (boot line of 14 December 07:17 UTC,
     after the Cornwall release): 2 in all, 0 Google-tagged, 1
-    Facebook-tagged, unchanged since 11 December. Final
+    Facebook-tagged, unchanged since 11 December, and no completion logged
+    between that boot line and 09:04 UTC. Google campaign, 7 to 14 December
+    (Windsor): 192 impressions, 3 clicks, £11.51 of the £100. No enquiry
+    email in tom@ carries the check or the advert as its source. Google: 0
+    of 3, and under 20 clicks, so inconclusive so far. Facebook: 1 of 3; its
+    clicks and cost were not read here. Final
     (to 20 December): to be read. Fill these in here and in the Handoff Log.
   - **Check-ins set in this session:** 14 December 09:07 UTC
     (`trig_016FFJdrL4z3PHMD4pMvu9Jt`) and 21 December 09:37 UTC
@@ -12242,3 +12247,19 @@ site not Cornwall uk". Who saw it, and where, is not known.
 - **Still not known:** who saw it and where. Search engines re-read the
   data in their own time, so a tool that cached the old data may show it
   for days.
+- **LPagery is the likely place it was seen (14/12/2026, not confirmed by
+  Tom).** After the release Tom pasted the address of LPagery's connector
+  (`app.lpagery.io/api/mcp`) and three of its rules (13 to 15: make each
+  change in a draft or on staging only and never publish; tell the customer
+  which pages to review; call `confirm_added` for an Issue only after the
+  customer says its page is published), then "Fix". LPagery is a page
+  generator with a rank tracker for AI assistants and Google Maps. This
+  session has no LPagery connector, cannot add one, and the address is
+  blocked by the session's network settings, so nothing in LPagery was read
+  or changed. Tom was offered two routes: change the location in LPagery to
+  Cornwall, UK himself, or add LPagery as a custom connector in claude.ai
+  and start a new session. No answer when this was written.
+  - If the connector is ever used: the site has no site builder, so a
+    change is built here on a branch, checked against the Brand OS, shown
+    to Tom, and goes live only on his word; an Issue is confirmed only
+    after he says the page is live. Its rules 1 to 12 have not been seen.
