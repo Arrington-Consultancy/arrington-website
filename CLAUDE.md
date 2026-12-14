@@ -12192,3 +12192,33 @@ tag name); Tom knows where he copied it from.
   office service on unchanged code (not checked; the office worker's).
 - **Tom's part:** press Verify in the service that gave him the tag. To take
   the tag off later, delete the one line and its test.
+
+## Cornwall read as Cornwall, Canada (14/12/2026): BUILT, NOT LIVE
+
+Tom, 14 December 2026: "I've just been told it shows Cornwall Canada on my
+site not Cornwall uk". Who saw it, and where, is not known.
+
+- **Checked the same day:** no live page says Canada (home and the Cornwall
+  page read live). The Google Business Profile service area reads "Cornwall,
+  UK" (place id `ChIJyQ4nv_C3akgRcUVL2YU8Qm4`, with Devon, Plymouth,
+  Ivybridge and United Kingdom; Windsor). Google Ads location targeting was
+  not checked: it is the Ads worker's.
+- **The one gap found:** the site's structured data named Cornwall, Devon,
+  Plymouth and Exeter with no country, and the business with no country, so
+  a tool reading it could choose Cornwall, Ontario. This is the likely
+  cause, not a proven one.
+- **The fix (commit `b339999` on `fix/cornwall-uk-structured-data`, cut from
+  main `13d587a`; cherry-picked here):** every place carries
+  `containedInPlace: { '@type': 'Country', name: 'United Kingdom' }` and the
+  business carries `address: { addressCountry: 'GB' }` (no street address:
+  none is published). Files: `views/partials/site-schema.ejs`,
+  `page-schema.ejs`, `where-to-start-schema.ejs`, `views/index.ejs` (places
+  defined once as `_devon`, `_cornwall`, `_exeter`, `_plymouth`). Nothing a
+  visitor sees changes.
+- **A new place in any view must name its country:**
+  `test/placesNameTheirCountry.test.js` fails on one that does not.
+- **Proof:** 82 of 82 across the new test and the eleven test files that
+  read these pages; the site run on a fresh local database, ten pages
+  fetched, no place without its country. Not run: the full suite.
+- **Not live.** Release is a fast forward of main to `b339999`, on Tom's
+  word; it restarts the website and the A2B office.
