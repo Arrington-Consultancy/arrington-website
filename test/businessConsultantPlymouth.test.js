@@ -109,7 +109,8 @@ test('the hero is a cover hero by SLUG with crops for desktop and phone, and str
   assert.ok(i > 0);
   const entry = view.slice(i, view.indexOf('url: seo.canonical', i));
   assert.match(entry, /name: 'Business consultant Plymouth'/);
-  assert.match(entry, /\{ '@type': 'City', name: 'Plymouth' \}, \{ '@type': 'AdministrativeArea', name: 'Devon' \}/);
+  assert.match(entry, /areaServed: \[_plymouth, _devon\]/);
+  assert.match(view, /const _plymouth = \{ '@type': 'City', name: 'Plymouth', containedInPlace: _UK \};/);
 });
 
 test('the production inspection workflow covers the page by default', () => {
