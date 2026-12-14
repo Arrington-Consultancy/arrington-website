@@ -12163,7 +12163,9 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     December completion came from the Facebook advert (pass mark for that
     trial, set in the Handoff Log on 7 December: 3 tagged completions or 1
     genuine enquiry).
-  - **Weekly tagged counts:** week 1 (to 14 December): to be read. Final
+  - **Weekly tagged counts:** week 1 (boot line of 14 December 07:17 UTC,
+    after the Cornwall release): 2 in all, 0 Google-tagged, 1
+    Facebook-tagged, unchanged since 11 December. Final
     (to 20 December): to be read. Fill these in here and in the Handoff Log.
   - **Check-ins set in this session:** 14 December 09:07 UTC
     (`trig_016FFJdrL4z3PHMD4pMvu9Jt`) and 21 December 09:37 UTC
@@ -12193,7 +12195,7 @@ tag name); Tom knows where he copied it from.
 - **Tom's part:** press Verify in the service that gave him the tag. To take
   the tag off later, delete the one line and its test.
 
-## Cornwall read as Cornwall, Canada (14/12/2026): BUILT, NOT LIVE
+## Cornwall read as Cornwall, Canada (LIVE 14/12/2026)
 
 Tom, 14 December 2026: "I've just been told it shows Cornwall Canada on my
 site not Cornwall uk". Who saw it, and where, is not known.
@@ -12220,5 +12222,23 @@ site not Cornwall uk". Who saw it, and where, is not known.
 - **Proof:** 82 of 82 across the new test and the eleven test files that
   read these pages; the site run on a fresh local database, ten pages
   fetched, no place without its country. Not run: the full suite.
-- **Not live.** Release is a fast forward of main to `b339999`, on Tom's
-  word; it restarts the website and the A2B office.
+- **Live on Tom's "Yes", 14/12/2026:** main `b339999` (a fast forward
+  from `13d587a`), deploy run `49233811540`, serving deployment `ed62e873`
+  at 07:17 UTC (twin `03ad5176` carries the commit). Inspection run
+  `20261214T071950Z-cornwall-uk-live`: home, the four area pages, What We
+  Do, the Commercial Review page and the taxi page all 200 at desktop and
+  phone, no page errors, no overflow; each reads "Devon (United Kingdom),
+  Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United
+  Kingdom); business country: GB". The A2B office restarted on unchanged
+  code and was not checked.
+- **The live inspection now prints a `Places named:` line per page**
+  (`scripts/productionQa.js`, working branch commit `b3defc7`, not on main
+  yet; the run above used the working branch as its ref).
+- **Seen in the same boot log, passed to the Ads worker:** one visit to the
+  home page in the last 7 days came through Google's Canadian address
+  (`www.google.ca`, an 800 by 600 screen, so possibly a robot). If the
+  person saw "Cornwall, Canada" in an advert or its location targeting,
+  the cause is in the Ads account, not on the site.
+- **Still not known:** who saw it and where. Search engines re-read the
+  data in their own time, so a tool that cached the old data may show it
+  for days.
