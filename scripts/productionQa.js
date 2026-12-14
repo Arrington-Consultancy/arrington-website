@@ -215,6 +215,23 @@ function slug(p) {
                 return items.map((i) => [].concat(i['@type'] || '?').join('/')).join(', ');
               } catch (e) { return 'INVALID JSON'; }
             });
+            // Every place the structured data names, with the country it
+            // gives (14/12/2026: Cornwall was being read as Cornwall,
+            // Ontario because no place named a country), and the country
+            // the business gives for itself.
+            const places = [];
+            let businessCountry = null;
+            const walk = (n) => {
+              if (Array.isArray(n)) { n.forEach(walk); return; }
+              if (!n || typeof n !== 'object') return;
+              const types = [].concat(n['@type'] || []);
+              if (types.includes('AdministrativeArea') || types.includes('City')) {
+                places.push(n.name + ' (' + ((n.containedInPlace && n.containedInPlace.name) || 'NO COUNTRY') + ')');
+              }
+              if (types.includes('Organization') && n.address && n.address.addressCountry) businessCountry = n.address.addressCountry;
+              Object.values(n).forEach(walk);
+            };
+            document.querySelectorAll('script[type="application/ld+json"]').forEach((x) => { try { walk(JSON.parse(x.textContent)); } catch (e) { /* counted above as INVALID JSON */ } });
             const imgs = [...document.images];
             const res = performance.getEntriesByType('resource');
             const nav = performance.getEntriesByType('navigation')[0];
@@ -227,6 +244,8 @@ function slug(p) {
               ogTitle: meta('meta[property="og:title"]'),
               ogImage: meta('meta[property="og:image"]'),
               jsonLd: ld,
+              places: [...new Set(places)],
+              businessCountry,
               h1s: [...document.querySelectorAll('h1')].map((h) => h.textContent.replace(/\s+/g, ' ').trim()),
               h2s: [...document.querySelectorAll('h2')].map((h) => h.textContent.replace(/\s+/g, ' ').trim()).slice(0, 25),
               words: (document.body.innerText.match(/[A-Za-z0-9\u00a3]+/g) || []).length,
@@ -295,6 +314,7 @@ function slug(p) {
       lines.push(`- SEO: title ${r.title ? r.title.length : 0} chars; description ${sd.description === null ? 'MISSING' : sd.description.length + ' chars'}; h1 count ${sd.h1s.length}; words ${sd.words}; lang ${sd.lang || 'MISSING'}; og:image ${sd.ogImage ? 'yes' : 'no'}`);
       lines.push(`- Description: ${sd.description === null ? '(none)' : sd.description}`);
       lines.push(`- Structured data: ${sd.jsonLd.length ? sd.jsonLd.join(' | ') : 'none'}`);
+      lines.push(`- Places named: ${(sd.places || []).length ? sd.places.join(', ') : 'none'}; business country: ${sd.businessCountry || 'none given'}`);
       lines.push(`- Images: ${sd.images}, no alt attribute ${sd.imagesNoAlt.length}${sd.imagesNoAlt.length ? ' (' + sd.imagesNoAlt.join(', ') + ')' : ''}, empty alt ${sd.imagesEmptyAlt}`);
       lines.push(`- Weight: ${sd.pageKb}KB transferred, load ${sd.loadMs}ms${sd.heaviest.length ? '; heaviest ' + sd.heaviest.join(', ') : ''}`);
       lines.push(`- Internal links: ${sd.internal.length}; h2: ${sd.h2s.join(' | ')}`);
