@@ -12263,3 +12263,23 @@ site not Cornwall uk". Who saw it, and where, is not known.
     change is built here on a branch, checked against the Brand OS, shown
     to Tom, and goes live only on his word; an Issue is confirmed only
     after he says the page is live. Its rules 1 to 12 have not been seen.
+  - **LPagery read through TinyFish (15/12/2026, Tom: "Use tiny ish to look at
+    page").** Tom signed in on TinyFish's own setup page (default profile);
+    one read only run opened the "Website Build in Plymouth" page of its AI
+    Rank Tracker. Nothing in LPagery was changed. It lists four things for
+    `/websites-and-ai`: the title and description name no place (its own
+    suggested description: "Get a £999 website build in Plymouth, shaped
+    around how your business works, with real World Student Advisors
+    proof."); the home page does not link to it; the first paragraph does not
+    say what, where and who; and `/websites-and-ai`,
+    `/where-to-start/website-build` and
+    `/taxi-and-private-hire-operators/websites` all read as the main Website
+    Build page (LPagery picked `/websites-and-ai` to keep). Its "3,800
+    searches a month" is for the words "website build" with no place, not
+    for Plymouth. **Canada and Ontario appear nowhere on that page**; the
+    market is "Plymouth" with no country. Its Google Maps, Listings and
+    Competitors sections were not read. This worker's recommendation to Tom:
+    the page the menu and the Google advert go to
+    (`/where-to-start/website-build`) is the main website page and takes a
+    title naming Plymouth, Devon and Cornwall. No decision when written; no
+    page changed.
