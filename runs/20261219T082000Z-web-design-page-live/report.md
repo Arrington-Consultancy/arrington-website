@@ -1,0 +1,175 @@
+# Production inspection, 2026-12-19T08:20:00.403Z
+
+Base: https://www.arringtonconsultancy.com
+
+## /where-to-start/website-build (desktop)
+- HTTP status: 200
+- Title: Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy
+- First h1: Web design in Plymouth, Devon and Cornwall
+- Canonical: https://www.arringtonconsultancy.com/where-to-start/website-build
+- Server HTML (no JavaScript): 1 title(s) ["Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy"]; 1 description(s) ["Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/where-to-start/website-build"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 2
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 9 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 1122, Poppins Medium 4; no serif
+- Horizontal overflow: no; page height 4228px
+- Enquiry form starts: 3177px, 3.2 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Tell us what you want to build" -> #conversation
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 4 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 3 request(s) (204, 204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 66 chars; description 151 chars; h1 count 1; words 568; lang en-GB; og:image yes
+- Description: Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList, Service
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 5, no alt attribute 0, empty alt 0
+- Weight: 152KB transferred, load 643ms
+- Internal links: 17; h2: What we have built | What you get | How it works | Where we work | Price and scope | Start your Website Build | Tell us what you want to build
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page where-to-start-website-build-desktop.png, first screen where-to-start-website-build-desktop-top.png
+
+## /where-to-start/website-build (mobile)
+- HTTP status: 200
+- Title: Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy
+- First h1: Web design in Plymouth, Devon and Cornwall
+- Canonical: https://www.arringtonconsultancy.com/where-to-start/website-build
+- Server HTML (no JavaScript): 1 title(s) ["Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy"]; 1 description(s) ["Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/where-to-start/website-build"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 2
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 9 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 1111, Poppins Medium 4; no serif
+- Horizontal overflow: no; page height 5657px
+- Enquiry form starts: 4336px, 6.5 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Tell us what you want to build" -> #conversation
+- PDF email box open without a click: no box on the page; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 4 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 3 request(s) (204, 204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 66 chars; description 151 chars; h1 count 1; words 554; lang en-GB; og:image yes
+- Description: Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList, Service
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 5, no alt attribute 0, empty alt 0
+- Weight: 152KB transferred, load 590ms
+- Internal links: 17; h2: What we have built | What you get | How it works | Where we work | Price and scope | Start your Website Build | Tell us what you want to build
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page where-to-start-website-build-mobile.png, first screen where-to-start-website-build-mobile-top.png
+
+## / (desktop)
+- HTTP status: 200
+- Title: Business Consultant Devon & Cornwall, Arrington Consultancy
+- First h1: You’ve built something you’re proud of. So why does everything still run through you?
+- Canonical: https://www.arringtonconsultancy.com/
+- Server HTML (no JavaScript): 1 title(s) ["Business Consultant Devon & Cornwall, Arrington Consultancy"]; 1 description(s) ["Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/"]; 1 og:title; 1 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 1
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 10 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 582, Poppins Medium 22, Poppins SemiBold 6; no serif
+- Horizontal overflow: no; page height 5321px
+- Enquiry form starts: 4306px, 4.3 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Apply to work with us" -> #conversation
+- CMS sections served, in order: hero ("You’ve built something you’re proud of. So why does everythi") | intervention__18 ("Hear it from the owners")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 59 chars; description 152 chars; h1 count 1; words 579; lang en-GB; og:image yes
+- Description: Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next.
+- Structured data: Organization/ProfessionalService, WebSite
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 2, no alt attribute 0, empty alt 0
+- Weight: 144KB transferred, load 725ms; heaviest /img/headshot.webp 94KB
+- Internal links: 14; h2: Different businesses, made stronger in different ways. | The limit is our time, so we take on a few businesses at a time. | Hear it from the owners | Apply to work with us
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page home-desktop.png, first screen home-desktop-top.png
+
+## / (mobile)
+- HTTP status: 200
+- Title: Business Consultant Devon & Cornwall, Arrington Consultancy
+- First h1: You’ve built something you’re proud of. So why does everything still run through you?
+- Canonical: https://www.arringtonconsultancy.com/
+- Server HTML (no JavaScript): 1 title(s) ["Business Consultant Devon & Cornwall, Arrington Consultancy"]; 1 description(s) ["Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/"]; 1 og:title; 1 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 1
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 10 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 580, Poppins Medium 22, Poppins SemiBold 6; no serif
+- Horizontal overflow: no; page height 6152px
+- Enquiry form starts: 4843px, 7.3 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Apply to work with us" -> #conversation
+- CMS sections served, in order: hero ("You’ve built something you’re proud of. So why does everythi") | intervention__18 ("Hear it from the owners")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 59 chars; description 152 chars; h1 count 1; words 565; lang en-GB; og:image yes
+- Description: Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next.
+- Structured data: Organization/ProfessionalService, WebSite
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 2, no alt attribute 0, empty alt 0
+- Weight: 144KB transferred, load 616ms; heaviest /img/headshot.webp 94KB
+- Internal links: 14; h2: Different businesses, made stronger in different ways. | The limit is our time, so we take on a few businesses at a time. | Hear it from the owners | Apply to work with us
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page home-mobile.png, first screen home-mobile-top.png
+
+## /websites-and-ai (desktop)
+- HTTP status: 200
+- Title: Website Build for Owner Run Businesses | Arrington Consultancy
+- First h1: A business website built around how you work
+- Canonical: https://www.arringtonconsultancy.com/websites-and-ai
+- Server HTML (no JavaScript): 1 title(s) ["Website Build for Owner Run Businesses | Arrington Consultancy"]; 1 description(s) ["A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/websites-and-ai"]; 1 og:title; 3 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 14 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 769, Poppins Medium 72; no serif
+- Horizontal overflow: no; page height 6173px
+- Enquiry form starts: 5103px, 5.1 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "See what £999 looks like" -> #casestudy2__4
+- CMS sections served, in order: hero__5 ("A business website built around how you work") | casestudy2__4 ("World Student Advisors") | filter__3 ("What you get") | fourcards__3 ("From conversation to live website") | filter__4 ("Built by someone who understands business") | intervention__29 ("Built for taxi and private hire firms")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 62 chars; description 123 chars; h1 count 1; words 611; lang en-GB; og:image yes
+- Description: A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList | Service
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 5, no alt attribute 0, empty alt 0
+- Weight: 544KB transferred, load 695ms; heaviest /img/screenshot__casestudy2__4__1 190KB, /img/screenshot__casestudy2__4__2 150KB, /img/screenshot__casestudy2__4__3 101KB
+- Internal links: 14; h2: World Student Advisors | What you get | From conversation to live website | Built by someone who understands business | Built for taxi and private hire firms | Tell us what you want to build.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page websites-and-ai-desktop.png, first screen websites-and-ai-desktop-top.png
+
+## /websites-and-ai (mobile)
+- HTTP status: 200
+- Title: Website Build for Owner Run Businesses | Arrington Consultancy
+- First h1: A business website built around how you work
+- Canonical: https://www.arringtonconsultancy.com/websites-and-ai
+- Server HTML (no JavaScript): 1 title(s) ["Website Build for Owner Run Businesses | Arrington Consultancy"]; 1 description(s) ["A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/websites-and-ai"]; 1 og:title; 3 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 14 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 761, Poppins Medium 71; no serif
+- Horizontal overflow: no; page height 7364px
+- Enquiry form starts: 6001px, 9 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "See what £999 looks like" -> #casestudy2__4
+- CMS sections served, in order: hero__5 ("A business website built around how you work") | casestudy2__4 ("World Student Advisors") | filter__3 ("What you get") | fourcards__3 ("From conversation to live website") | filter__4 ("Built by someone who understands business") | intervention__29 ("Built for taxi and private hire firms")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 62 chars; description 123 chars; h1 count 1; words 593; lang en-GB; og:image yes
+- Description: A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList | Service
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 5, no alt attribute 0, empty alt 0
+- Weight: 544KB transferred, load 592ms; heaviest /img/screenshot__casestudy2__4__1 190KB, /img/screenshot__casestudy2__4__2 150KB, /img/screenshot__casestudy2__4__3 101KB
+- Internal links: 14; h2: World Student Advisors | What you get | From conversation to live website | Built by someone who understands business | Built for taxi and private hire firms | Tell us what you want to build.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page websites-and-ai-mobile.png, first screen websites-and-ai-mobile-top.png

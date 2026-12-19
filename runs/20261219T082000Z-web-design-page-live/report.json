@@ -1,0 +1,994 @@
+{
+  "ranAt": "2026-12-19T08:20:00.403Z",
+  "base": "https://www.arringtonconsultancy.com",
+  "results": [
+    {
+      "path": "/where-to-start/website-build",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/where-to-start/website-build",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/where-to-start/website-build",
+      "title": "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy",
+      "h1": "Web design in Plymouth, Devon and Cornwall",
+      "canonical": "https://www.arringtonconsultancy.com/where-to-start/website-build",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 2,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 4228,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "where-to-start-website-build-desktop.png",
+      "topScreenshot": "where-to-start-website-build-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 3177,
+        "screens": 3.2,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Tell us what you want to build",
+        "href": "#conversation"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.",
+        "ogTitle": "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList, Service"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "Web design in Plymouth, Devon and Cornwall"
+        ],
+        "h2s": [
+          "What we have built",
+          "What you get",
+          "How it works",
+          "Where we work",
+          "Price and scope",
+          "Start your Website Build",
+          "Tell us what you want to build"
+        ],
+        "words": 568,
+        "images": 5,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/websites-and-ai",
+          "/taxi-demo/",
+          "/taxi-demo/staff-portal",
+          "/evidence",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 152,
+        "heaviest": [],
+        "loadMs": 643
+      },
+      "digitFonts": {
+        "elements": 9,
+        "glyphs": {
+          "Poppins Medium": 4,
+          "DM Sans 9pt": 1122
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/where-to-start/website-build"
+        ],
+        "ogTitles": [
+          "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/where-to-start/website-build",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/where-to-start/website-build",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/where-to-start/website-build",
+      "title": "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy",
+      "h1": "Web design in Plymouth, Devon and Cornwall",
+      "canonical": "https://www.arringtonconsultancy.com/where-to-start/website-build",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 2,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 5657,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "where-to-start-website-build-mobile.png",
+      "topScreenshot": "where-to-start-website-build-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 4336,
+        "screens": 6.5,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Tell us what you want to build",
+        "href": "#conversation"
+      },
+      "sections": [],
+      "docModalOpen": null,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.",
+        "ogTitle": "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList, Service"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "Web design in Plymouth, Devon and Cornwall"
+        ],
+        "h2s": [
+          "What we have built",
+          "What you get",
+          "How it works",
+          "Where we work",
+          "Price and scope",
+          "Start your Website Build",
+          "Tell us what you want to build"
+        ],
+        "words": 554,
+        "images": 5,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/websites-and-ai",
+          "/taxi-demo/",
+          "/taxi-demo/staff-portal",
+          "/evidence",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 152,
+        "heaviest": [],
+        "loadMs": 590
+      },
+      "digitFonts": {
+        "elements": 9,
+        "glyphs": {
+          "Poppins Medium": 4,
+          "DM Sans 9pt": 1111
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/where-to-start/website-build"
+        ],
+        "ogTitles": [
+          "Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/",
+      "title": "Business Consultant Devon & Cornwall, Arrington Consultancy",
+      "h1": "You’ve built something you’re proud of. So why does everything still run through you?",
+      "canonical": "https://www.arringtonconsultancy.com/",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 1,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 5321,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "home-desktop.png",
+      "topScreenshot": "home-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 4306,
+        "screens": 4.3,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Apply to work with us",
+        "href": "#conversation"
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "heading": "You’ve built something you’re proud of. So why does everythi"
+        },
+        {
+          "id": "intervention__18",
+          "heading": "Hear it from the owners"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next.",
+        "ogTitle": "Business Consultant Devon & Cornwall, Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "You’ve built something you’re proud of. So why does everything still run through you?"
+        ],
+        "h2s": [
+          "Different businesses, made stronger in different ways.",
+          "The limit is our time, so we take on a few businesses at a time.",
+          "Hear it from the owners",
+          "Apply to work with us"
+        ],
+        "words": 579,
+        "images": 2,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/evidence",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 144,
+        "heaviest": [
+          "/img/headshot.webp 94KB"
+        ],
+        "loadMs": 725
+      },
+      "digitFonts": {
+        "elements": 10,
+        "glyphs": {
+          "DM Sans 9pt": 582,
+          "Poppins Medium": 22,
+          "Poppins SemiBold": 6
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Business Consultant Devon & Cornwall, Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/"
+        ],
+        "ogTitles": [
+          "Business Consultant Devon & Cornwall, Arrington Consultancy"
+        ],
+        "ldBlocks": 1,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/",
+      "title": "Business Consultant Devon & Cornwall, Arrington Consultancy",
+      "h1": "You’ve built something you’re proud of. So why does everything still run through you?",
+      "canonical": "https://www.arringtonconsultancy.com/",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 1,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 6152,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "home-mobile.png",
+      "topScreenshot": "home-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 4843,
+        "screens": 7.3,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Apply to work with us",
+        "href": "#conversation"
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "heading": "You’ve built something you’re proud of. So why does everythi"
+        },
+        {
+          "id": "intervention__18",
+          "heading": "Hear it from the owners"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next.",
+        "ogTitle": "Business Consultant Devon & Cornwall, Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "You’ve built something you’re proud of. So why does everything still run through you?"
+        ],
+        "h2s": [
+          "Different businesses, made stronger in different ways.",
+          "The limit is our time, so we take on a few businesses at a time.",
+          "Hear it from the owners",
+          "Apply to work with us"
+        ],
+        "words": 565,
+        "images": 2,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/evidence",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 144,
+        "heaviest": [
+          "/img/headshot.webp 94KB"
+        ],
+        "loadMs": 616
+      },
+      "digitFonts": {
+        "elements": 10,
+        "glyphs": {
+          "DM Sans 9pt": 580,
+          "Poppins Medium": 22,
+          "Poppins SemiBold": 6
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Business Consultant Devon & Cornwall, Arrington Consultancy"
+        ],
+        "descriptions": [
+          "Business consultancy for established owner run businesses across Devon and Cornwall. An outside view on decisions, structure and what to deal with next."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/"
+        ],
+        "ogTitles": [
+          "Business Consultant Devon & Cornwall, Arrington Consultancy"
+        ],
+        "ldBlocks": 1,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/websites-and-ai",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/websites-and-ai",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/websites-and-ai",
+      "title": "Website Build for Owner Run Businesses | Arrington Consultancy",
+      "h1": "A business website built around how you work",
+      "canonical": "https://www.arringtonconsultancy.com/websites-and-ai",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 0,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 6173,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "websites-and-ai-desktop.png",
+      "topScreenshot": "websites-and-ai-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 5103,
+        "screens": 5.1,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "See what £999 looks like",
+        "href": "#casestudy2__4"
+      },
+      "sections": [
+        {
+          "id": "hero__5",
+          "heading": "A business website built around how you work"
+        },
+        {
+          "id": "casestudy2__4",
+          "heading": "World Student Advisors"
+        },
+        {
+          "id": "filter__3",
+          "heading": "What you get"
+        },
+        {
+          "id": "fourcards__3",
+          "heading": "From conversation to live website"
+        },
+        {
+          "id": "filter__4",
+          "heading": "Built by someone who understands business"
+        },
+        {
+          "id": "intervention__29",
+          "heading": "Built for taxi and private hire firms"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof.",
+        "ogTitle": "Website Build for Owner Run Businesses | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList",
+          "Service"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "A business website built around how you work"
+        ],
+        "h2s": [
+          "World Student Advisors",
+          "What you get",
+          "From conversation to live website",
+          "Built by someone who understands business",
+          "Built for taxi and private hire firms",
+          "Tell us what you want to build."
+        ],
+        "words": 611,
+        "images": 5,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/taxi-and-private-hire-operators/websites",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 544,
+        "heaviest": [
+          "/img/screenshot__casestudy2__4__1 190KB",
+          "/img/screenshot__casestudy2__4__2 150KB",
+          "/img/screenshot__casestudy2__4__3 101KB"
+        ],
+        "loadMs": 695
+      },
+      "digitFonts": {
+        "elements": 14,
+        "glyphs": {
+          "DM Sans 9pt": 769,
+          "Poppins Medium": 72
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Website Build for Owner Run Businesses | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/websites-and-ai"
+        ],
+        "ogTitles": [
+          "Website Build for Owner Run Businesses | Arrington Consultancy"
+        ],
+        "ldBlocks": 3,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/websites-and-ai",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/websites-and-ai",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/websites-and-ai",
+      "title": "Website Build for Owner Run Businesses | Arrington Consultancy",
+      "h1": "A business website built around how you work",
+      "canonical": "https://www.arringtonconsultancy.com/websites-and-ai",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 0,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 7364,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "websites-and-ai-mobile.png",
+      "topScreenshot": "websites-and-ai-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 6001,
+        "screens": 9,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "See what £999 looks like",
+        "href": "#casestudy2__4"
+      },
+      "sections": [
+        {
+          "id": "hero__5",
+          "heading": "A business website built around how you work"
+        },
+        {
+          "id": "casestudy2__4",
+          "heading": "World Student Advisors"
+        },
+        {
+          "id": "filter__3",
+          "heading": "What you get"
+        },
+        {
+          "id": "fourcards__3",
+          "heading": "From conversation to live website"
+        },
+        {
+          "id": "filter__4",
+          "heading": "Built by someone who understands business"
+        },
+        {
+          "id": "intervention__29",
+          "heading": "Built for taxi and private hire firms"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof.",
+        "ogTitle": "Website Build for Owner Run Businesses | Arrington Consultancy",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList",
+          "Service"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "A business website built around how you work"
+        ],
+        "h2s": [
+          "World Student Advisors",
+          "What you get",
+          "From conversation to live website",
+          "Built by someone who understands business",
+          "Built for taxi and private hire firms",
+          "Tell us what you want to build."
+        ],
+        "words": 593,
+        "images": 5,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/taxi-and-private-hire-operators/websites",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 544,
+        "heaviest": [
+          "/img/screenshot__casestudy2__4__1 190KB",
+          "/img/screenshot__casestudy2__4__2 150KB",
+          "/img/screenshot__casestudy2__4__3 101KB"
+        ],
+        "loadMs": 592
+      },
+      "digitFonts": {
+        "elements": 14,
+        "glyphs": {
+          "DM Sans 9pt": 761,
+          "Poppins Medium": 71
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Website Build for Owner Run Businesses | Arrington Consultancy"
+        ],
+        "descriptions": [
+          "A fixed £999 business website built around the way your business actually operates, with real World Student Advisors proof."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/websites-and-ai"
+        ],
+        "ogTitles": [
+          "Website Build for Owner Run Businesses | Arrington Consultancy"
+        ],
+        "ldBlocks": 3,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    }
+  ]
+}
