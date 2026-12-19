@@ -12325,3 +12325,28 @@ Handoff Log (to 14 December) and this worker's log.
   `/websites-and-ai` (Ads log, 1 December: RSA 828609553820), not to the
   Website Build page as this file and this worker said on 15 December and
   under "Website Build page" above. Repointing it is the Ads worker's.
+- **Tom's decision, 19/12/2026:** asked "Do you approve web design as the
+  name people see in search for the website offer?", he answered "Yes". It
+  is the search-facing name only: the offer stays Website Build in the
+  catalogue, the menu and at the pay step, at £999, and the page must still
+  not read as an agency.
+- **Built, NOT LIVE:** branch `feature/web-design-page` (local, commit
+  `da0b986`, cut from main `b339999`; the same change is on the working
+  branch by cherry-pick). On `/where-to-start/website-build`: title and
+  sharing titles "Web Design in Plymouth, Devon and Cornwall | Arrington
+  Consultancy", one description naming the three places and £999, the
+  heading "Web design in Plymouth, Devon and Cornwall", a first paragraph
+  that keeps "Built from scratch, not from a template, and completely
+  customisable." (pinned by `test/voiceSweep.test.js`, so the draft's
+  wording was adjusted to keep it), a "Where we work" block
+  (`data-where-we-work`: Plymouth, Torquay, Newton Abbot, Exeter, Truro,
+  Penzance, Barnstaple; Tom to confirm), structured data name "Web design",
+  and the price under the heading on the left at every width.
+  `test/webDesignPage.test.js` (4). 86 of 86 across it and thirteen test
+  files that read the page; full suite not run. Seen locally at desktop and
+  iPhone 13. Release is a fast forward of main to that commit, on Tom's
+  word only.
+- **Not built:** the questions section (needs Tom's answers) and a new title
+  for Websites and AI.
+- Written to the Handoff Log (entry of 19 December 2026, about 08:40 UTC),
+  with a note for the Ads worker about repointing the advert.
