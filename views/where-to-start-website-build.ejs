@@ -4,17 +4,17 @@
     <%- include('partials/google-tag') %>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Build | Arrington Consultancy</title>
-    <meta name="description" content="A fixed £999 Website Build for owner run businesses: planning, build, mobile-ready pages, agreed functionality and one structured round of changes.">
+    <title>Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy</title>
+    <meta name="description" content="Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.">
     <link rel="canonical" href="https://www.arringtonconsultancy.com/where-to-start/website-build">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Website Build | Arrington Consultancy">
-    <meta property="og:description" content="A fixed £999 website build, built around the way the business actually operates.">
+    <meta property="og:title" content="Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy">
+    <meta property="og:description" content="Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.">
     <meta property="og:url" content="https://www.arringtonconsultancy.com/where-to-start/website-build">
     <meta property="og:image" content="https://www.arringtonconsultancy.com/img/logo">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Website Build | Arrington Consultancy">
-    <meta name="twitter:description" content="A fixed £999 website build, built around the way the business actually operates.">
+    <meta name="twitter:title" content="Web Design in Plymouth, Devon and Cornwall | Arrington Consultancy">
+    <meta name="twitter:description" content="Web design for owner run businesses in Plymouth, Devon and Cornwall. A fixed £999 website, built from scratch around what your business needs it to do.">
     <meta name="twitter:image" content="https://www.arringtonconsultancy.com/img/logo">
     <meta name="csrf-token" content="<%= csrfToken %>">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -28,8 +28,8 @@
     <%- include('partials/where-to-start-schema', {
         nonce,
         path: '/where-to-start/website-build',
-        name: 'Website Build',
-        description: 'Planning, build, mobile-ready pages, agreed functionality and one structured round of changes.',
+        name: 'Web design',
+        description: 'Web design for owner run businesses in Plymouth, Devon and Cornwall. Planning, build, mobile-ready pages, agreed functionality and one structured round of changes.',
         price: 999
     }) %>
     <style nonce="<%= nonce %>">
@@ -100,7 +100,10 @@
         }
         .wts-hero-head h1 { font-size: clamp(1.9rem, 4.5vw, 2.45rem); }
         .wts-price {
-            margin-left: auto;
+            /* Under the heading, on the left, at every width: the heading now
+               fills the row (19/12/2026), and a price pushed to the far right
+               of its own line read as stranded. */
+            margin-left: 0;
             color: var(--accent);
             font-family: 'Poppins', 'DM Sans', sans-serif;
             font-size: clamp(2.4rem, 6vw, 3rem);
@@ -223,11 +226,17 @@
             above" on the critical sweep): the page's main action is the enquiry
             button and payment follows our agreeing to take the project on, so
             the label contradicted both. %>
+        <%# Named in the words people search (Tom's "Yes", 19/12/2026, to "web
+            design" as the name people see in search). Every search the website
+            advert was shown for from May to December 2026 said "web design" or
+            "website design" with a place, and "website build" once. The offer
+            is still called Website Build in the catalogue, the menu and at
+            the pay step. test/webDesignPage.test.js. %>
         <div class="wts-hero-head">
-            <h1><%= offer.name %></h1>
+            <h1>Web design in Plymouth, Devon and Cornwall</h1>
             <p class="wts-price">£<%= (offer.pricePence / 100).toLocaleString('en-GB') %></p>
         </div>
-        <p class="wts-lede">A fixed-price website build shaped around what your business needs to do. Built from scratch, not from a template, and completely customisable.</p>
+        <p class="wts-lede">We design and build websites for owner run businesses across Plymouth, Devon and Cornwall, for a fixed £<%= (offer.pricePence / 100).toLocaleString('en-GB') %>. Built from scratch, not from a template, and completely customisable. We use 20 years of business experience to work out what the website needs to do for your business before we design anything.</p>
         <%# The enquiry button at the top (Tom, 19/10/2026, for the website design
             ads): on a phone the first screen had nothing to tap, and Google Ads
             counts an enquiry from this page but cannot see a £999 payment. The
@@ -302,6 +311,10 @@
                 <h2>How it works</h2>
                 <p>Once we have agreed to take the project on, you pay the £<%= (offer.pricePence / 100).toLocaleString('en-GB') %> and Tom books the recorded planning conversation. That conversation is used to agree what the website needs to do, what pages are required, and what must happen before launch.</p>
                 <p>Then we build the first version, take one structured round of changes, and prepare it for launch.</p>
+            </div>
+            <div class="wts-card-item" data-where-we-work>
+                <h2>Where we work</h2>
+                <p>We work with businesses across Devon and Cornwall, including Plymouth, Torquay, Newton Abbot, Exeter, Truro, Penzance and Barnstaple.</p>
             </div>
         </div>
 
