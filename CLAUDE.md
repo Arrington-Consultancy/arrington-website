@@ -12283,3 +12283,45 @@ site not Cornwall uk". Who saw it, and where, is not known.
     (`/where-to-start/website-build`) is the main website page and takes a
     title naming Plymouth, Devon and Cornwall. No decision when written; no
     page changed.
+
+## Web design: start from what people search for (PROPOSAL, 19/12/2026, NOT LIVE)
+
+Tom, 19 December 2026: "Give me a draft where we search for something I
+offer and people want, we need to change our MO and a webpage", then he
+pasted LPagery's page for "Website Build in Plymouth" (its list of questions
+buyers ask). The app enquiry from the electrical trade is paused on his word.
+Read first: Brand OS (22 October 2026), 01 and 02 (both updated 3 December
+2026: the two bundles PARKED, workspace £999 "price proposed"), the Ads
+Handoff Log (to 14 December) and this worker's log.
+
+- **Draft in Drive, for Tom's approval, nothing changed anywhere:**
+  "WEBSITE AND HOSTING PROPOSAL - Web design: start from what people search
+  for, 19 December 2026", id `1RG5uDPXnVRbPGez6iW8zpv-BYXGirbIh4otECEGdwA8`.
+- **Evidence (Windsor google_ads, account 183-805-6446, search terms 1 May to
+  19 December 2026):** web design and website searches 571 showings, 15
+  clicks, £2.88 a click; taxi 484, 33, £3.02; consultant and advice 371, 37,
+  £6.31; selling 73; starting up 72. People type "web design" (431) and
+  "website design" (106) with a place (Cornwall 215, Plymouth 123, Devon 98,
+  Torquay 36); "website build" once. Campaign totals: Websites - Local Search
+  860 showings, 27 clicks, £78.26, no enquiry; Leads-Search-1 177 clicks,
+  £1,294. The Google profile is found only by the firm's name. Search Console
+  is not connected to Windsor any more.
+- **Proposed way of working:** start from the words people type (the Ads
+  account, not a tool's national estimate), check we sell it and have proof,
+  one page in those words naming the places, the matching advert to that page
+  only, a pass mark before spend, and nothing new until it produces an
+  enquiry.
+- **Proposed page:** the Website Build page becomes the one web design page
+  (title "Web Design in Plymouth, Devon and Cornwall | Arrington
+  Consultancy", heading, first paragraph, a "Where we work" line and a
+  questions section). Ten buyer questions; six need Tom's own answers
+  (what he needs from the client, self editing, other software, the old
+  site, ownership, hosting and running cost, privacy notice) and are marked
+  TOM, not made up.
+- **Decision put to Tom:** whether "web design" may be the name people see
+  in search, against his 30 July brief that the Websites and AI page must
+  not read as a web design agency.
+- **Correction:** the Websites - Local Search advert goes to
+  `/websites-and-ai` (Ads log, 1 December: RSA 828609553820), not to the
+  Website Build page as this file and this worker said on 15 December and
+  under "Website Build page" above. Repointing it is the Ads worker's.
