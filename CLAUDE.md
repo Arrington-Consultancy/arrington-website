@@ -12350,3 +12350,24 @@ Handoff Log (to 14 December) and this worker's log.
   for Websites and AI.
 - Written to the Handoff Log (entry of 19 December 2026, about 08:40 UTC),
   with a note for the Ads worker about repointing the advert.
+- **LIVE 19/12/2026 on Tom's "Yes"** (to "Want me to put the web design
+  wording live on the Website page now?", after three screenshots and the
+  exact wording). Main `b339999` to `da0b986`, a fast forward; deploy run
+  `50464313193`. Inspection run `20261219T082000Z-web-design-page-live`:
+  the page 200 at desktop and phone with the new title, one h1, one
+  description, canonical unchanged, in the sitemap, no dashes, no overflow,
+  0 page errors; the phone capture was read; home and Websites and AI
+  unchanged. The office restarted on unchanged code and was not checked.
+  The boot log was not read.
+- **Ads (Tom: "Do we need Google Ads running and brief"): yes to both.**
+  Brief for the Google Ads worker, approving no spend, Drive id
+  `14ZUqKFmF7R7mGxRhPzmQWy1EQtvKLJXQl7bFv4WJizA`: point RSA 828609553820
+  (now going to `/websites-and-ai`) at the new page with wording that says
+  what the page says, check location targeting, and put a costed proposal
+  to Tom for running past the 31 December pause. The campaign has had about
+  three clicks a week, so 40 clicks is months at today's settings.
+  Suggested pass mark: one genuine enquiry from the page within 40 clicks.
+- **This worker's part once the advert points there:** a weekly count of
+  enquiries whose stored landing page is `/where-to-start/website-build`.
+- "Website Build page" notes above that describe its title, heading and
+  lede are superseded by this section.
