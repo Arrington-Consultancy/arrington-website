@@ -1,0 +1,656 @@
+{
+  "ranAt": "2026-12-21T08:54:11.770Z",
+  "base": "https://www.arringtonconsultancy.com",
+  "results": [
+    {
+      "path": "/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "title": "When Making Things Right Still Costs the Account | Arrington",
+      "h1": "You Don't Get to Decide When You've Made Things Right",
+      "canonical": "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 0,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 3513,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-desktop.png",
+      "topScreenshot": "useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 2443,
+        "screens": 2.4,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Take the Owner Dependency Quiz",
+        "href": "/owner-dependency-quiz"
+      },
+      "sections": [
+        {
+          "id": "article__3",
+          "heading": "You Don't Get to Decide When You've Made Things Right"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected.",
+        "ogTitle": "When Making Things Right Still Costs the Account | Arrington",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList",
+          "Article"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "You Don't Get to Decide When You've Made Things Right"
+        ],
+        "h2s": [
+          "If any of this sounds familiar",
+          "Tell us where the pressure is showing."
+        ],
+        "words": 686,
+        "images": 1,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/useful-thinking",
+          "/owner-dependency-quiz",
+          "/book-a-30-minute-conversation",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 49,
+        "heaviest": [],
+        "loadMs": 676
+      },
+      "digitFonts": {
+        "elements": 6,
+        "glyphs": {
+          "DM Sans 9pt": 585
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "When Making Things Right Still Costs the Account | Arrington"
+        ],
+        "descriptions": [
+          "One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right"
+        ],
+        "ogTitles": [
+          "When Making Things Right Still Costs the Account | Arrington"
+        ],
+        "ldBlocks": 3,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "title": "When Making Things Right Still Costs the Account | Arrington",
+      "h1": "You Don't Get to Decide When You've Made Things Right",
+      "canonical": "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 0,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 4621,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-mobile.png",
+      "topScreenshot": "useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 3258,
+        "screens": 4.9,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": {
+        "text": "Take the Owner Dependency Quiz",
+        "href": "/owner-dependency-quiz"
+      },
+      "sections": [
+        {
+          "id": "article__3",
+          "heading": "You Don't Get to Decide When You've Made Things Right"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected.",
+        "ogTitle": "When Making Things Right Still Costs the Account | Arrington",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList",
+          "Article"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "You Don't Get to Decide When You've Made Things Right"
+        ],
+        "h2s": [
+          "If any of this sounds familiar",
+          "Tell us where the pressure is showing."
+        ],
+        "words": 672,
+        "images": 1,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/useful-thinking",
+          "/owner-dependency-quiz",
+          "/book-a-30-minute-conversation",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 49,
+        "heaviest": [],
+        "loadMs": 654
+      },
+      "digitFonts": {
+        "elements": 6,
+        "glyphs": {
+          "DM Sans 9pt": 578
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "When Making Things Right Still Costs the Account | Arrington"
+        ],
+        "descriptions": [
+          "One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right"
+        ],
+        "ogTitles": [
+          "When Making Things Right Still Costs the Account | Arrington"
+        ],
+        "ldBlocks": 3,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/useful-thinking",
+      "size": "desktop",
+      "url": "https://www.arringtonconsultancy.com/useful-thinking",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/useful-thinking",
+      "title": "Useful Thinking | Business Insight Devon & Cornwall",
+      "h1": "That gut feeling is not guesswork.",
+      "canonical": "https://www.arringtonconsultancy.com/useful-thinking",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 1,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 5566,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "useful-thinking-desktop.png",
+      "topScreenshot": "useful-thinking-desktop-top.png",
+      "error": null,
+      "form": {
+        "top": 4496,
+        "screens": 4.5,
+        "viewport": 1000,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": null,
+      "sections": [
+        {
+          "id": "utlibrary",
+          "heading": "That gut feeling is not guesswork."
+        },
+        {
+          "id": "intervention__23",
+          "heading": "If any of this sounds familiar"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency.",
+        "ogTitle": "Useful Thinking | Business Insight Devon & Cornwall",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "That gut feeling is not guesswork."
+        ],
+        "h2s": [
+          "If any of this sounds familiar",
+          "Tell us where the pressure is showing."
+        ],
+        "words": 939,
+        "images": 1,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/useful-thinking/the-little-things-you-have-to-give-up",
+          "/useful-thinking/being-certain-isnt-the-same-as-being-right",
+          "/useful-thinking/the-customer-who-messaged-me-at-4am",
+          "/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+          "/useful-thinking/the-tightrope-between-staff-loyalty-and-damage-control",
+          "/useful-thinking/a-profitable-job-is-not-necessarily-good-business",
+          "/useful-thinking/every-rule-changes-behaviour",
+          "/useful-thinking/the-turning-that-never-came",
+          "/useful-thinking/serendipity-is-not-a-system",
+          "/useful-thinking/some-people-are-worth-the-risk",
+          "/useful-thinking/the-connection-isnt-the-sale",
+          "/useful-thinking/the-monument-to-wasted-money",
+          "/useful-thinking/you-build-a-business-one-problem-at-a-time",
+          "/useful-thinking/you-can-train-but-you-shouldnt-blame",
+          "/useful-thinking/the-most-expensive-person-doing-the-job-might-be-you",
+          "/owner-dependency-quiz",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 50,
+        "heaviest": [],
+        "loadMs": 629
+      },
+      "digitFonts": {
+        "elements": 9,
+        "glyphs": {
+          "Poppins Medium": 32,
+          "DM Sans 9pt": 1395
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Useful Thinking | Business Insight Devon & Cornwall"
+        ],
+        "descriptions": [
+          "Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/useful-thinking"
+        ],
+        "ogTitles": [
+          "Useful Thinking | Business Insight Devon & Cornwall"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    },
+    {
+      "path": "/useful-thinking",
+      "size": "mobile",
+      "url": "https://www.arringtonconsultancy.com/useful-thinking",
+      "status": 200,
+      "finalUrl": "https://www.arringtonconsultancy.com/useful-thinking",
+      "title": "Useful Thinking | Business Insight Devon & Cornwall",
+      "h1": "That gut feeling is not guesswork.",
+      "canonical": "https://www.arringtonconsultancy.com/useful-thinking",
+      "robotsMeta": null,
+      "xRobotsTag": null,
+      "selfLinks": 1,
+      "inSitemap": true,
+      "overflow": false,
+      "height": 6780,
+      "dashes": [],
+      "consoleErrors": [
+        "Permissions policy violation: picture-in-picture is not allowed in this document.",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%d font-size:0;color:transparent NaN",
+        "%c%o font-size:0;color:transparent {}",
+        "%c%o font-size:0;color:transparent {}"
+      ],
+      "pageErrors": [],
+      "clarityCollect": [
+        204,
+        204
+      ],
+      "uetRequests": [],
+      "droppedHits": [
+        "connect.facebook.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "googleads.g.doubleclick.net",
+        "www.google-analytics.com"
+      ],
+      "screenshot": "useful-thinking-mobile.png",
+      "topScreenshot": "useful-thinking-mobile-top.png",
+      "error": null,
+      "form": {
+        "top": 5417,
+        "screens": 8.2,
+        "viewport": 664,
+        "heard": [
+          "How did you hear about us?",
+          "Google search",
+          "Google advert",
+          "Facebook or Instagram advert",
+          "Microsoft or Bing advert",
+          "Recommended by someone",
+          "Social media",
+          "AI assistant, such as ChatGPT",
+          "Other"
+        ]
+      },
+      "heroCta": null,
+      "sections": [
+        {
+          "id": "utlibrary",
+          "heading": "That gut feeling is not guesswork."
+        },
+        {
+          "id": "intervention__23",
+          "heading": "If any of this sounds familiar"
+        }
+      ],
+      "docModalOpen": false,
+      "docRequestButtons": 0,
+      "uet": {
+        "state": "not loaded",
+        "loader": null,
+        "bar": null
+      },
+      "clarity": "ywiy9r672t",
+      "seo": {
+        "lang": "en-GB",
+        "description": "Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency.",
+        "ogTitle": "Useful Thinking | Business Insight Devon & Cornwall",
+        "ogImage": "https://www.arringtonconsultancy.com/img/logo",
+        "jsonLd": [
+          "Organization/ProfessionalService, WebSite",
+          "BreadcrumbList"
+        ],
+        "places": [
+          "Devon (United Kingdom)",
+          "Cornwall (United Kingdom)",
+          "Plymouth (United Kingdom)",
+          "Exeter (United Kingdom)"
+        ],
+        "businessCountry": "GB",
+        "h1s": [
+          "That gut feeling is not guesswork."
+        ],
+        "h2s": [
+          "If any of this sounds familiar",
+          "Tell us where the pressure is showing."
+        ],
+        "words": 925,
+        "images": 1,
+        "imagesNoAlt": [],
+        "imagesEmptyAlt": 0,
+        "internal": [
+          "/",
+          "/where-to-start/commercial-review",
+          "/where-to-start/website-build",
+          "/taxi-and-private-hire-operators/office-workspace",
+          "/about-us",
+          "/useful-thinking/the-little-things-you-have-to-give-up",
+          "/useful-thinking/being-certain-isnt-the-same-as-being-right",
+          "/useful-thinking/the-customer-who-messaged-me-at-4am",
+          "/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right",
+          "/useful-thinking/the-tightrope-between-staff-loyalty-and-damage-control",
+          "/useful-thinking/a-profitable-job-is-not-necessarily-good-business",
+          "/useful-thinking/every-rule-changes-behaviour",
+          "/useful-thinking/the-turning-that-never-came",
+          "/useful-thinking/serendipity-is-not-a-system",
+          "/useful-thinking/some-people-are-worth-the-risk",
+          "/useful-thinking/the-connection-isnt-the-sale",
+          "/useful-thinking/the-monument-to-wasted-money",
+          "/useful-thinking/you-build-a-business-one-problem-at-a-time",
+          "/useful-thinking/you-can-train-but-you-shouldnt-blame",
+          "/useful-thinking/the-most-expensive-person-doing-the-job-might-be-you",
+          "/owner-dependency-quiz",
+          "/privacy",
+          "/business-consultant-devon",
+          "/business-consultant-cornwall",
+          "/business-consultant-plymouth",
+          "/business-consultant-exeter",
+          "/useful-thinking",
+          "/blog",
+          "/staff"
+        ],
+        "pageKb": 50,
+        "heaviest": [],
+        "loadMs": 575
+      },
+      "digitFonts": {
+        "elements": 9,
+        "glyphs": {
+          "Poppins Medium": 31,
+          "DM Sans 9pt": 1379
+        },
+        "serif": []
+      },
+      "raw": {
+        "titles": [
+          "Useful Thinking | Business Insight Devon & Cornwall"
+        ],
+        "descriptions": [
+          "Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency."
+        ],
+        "canonicals": [
+          "https://www.arringtonconsultancy.com/useful-thinking"
+        ],
+        "ogTitles": [
+          "Useful Thinking | Business Insight Devon & Cornwall"
+        ],
+        "ldBlocks": 2,
+        "googleTagLoaders": 1,
+        "adsConfigs": 1
+      }
+    }
+  ]
+}

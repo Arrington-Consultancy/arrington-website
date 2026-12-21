@@ -1,0 +1,119 @@
+# Production inspection, 2026-12-21T08:54:11.770Z
+
+Base: https://www.arringtonconsultancy.com
+
+## /useful-thinking/you-dont-get-to-decide-when-youve-made-things-right (desktop)
+- HTTP status: 200
+- Title: When Making Things Right Still Costs the Account | Arrington
+- First h1: You Don't Get to Decide When You've Made Things Right
+- Canonical: https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right
+- Server HTML (no JavaScript): 1 title(s) ["When Making Things Right Still Costs the Account | Arrington"]; 1 description(s) ["One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right"]; 1 og:title; 3 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 6 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 585; no serif
+- Horizontal overflow: no; page height 3513px
+- Enquiry form starts: 2443px, 2.4 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Take the Owner Dependency Quiz" -> /owner-dependency-quiz
+- CMS sections served, in order: article__3 ("You Don't Get to Decide When You've Made Things Right")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 60 chars; description 155 chars; h1 count 1; words 686; lang en-GB; og:image yes
+- Description: One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList | Article
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 1, no alt attribute 0, empty alt 0
+- Weight: 49KB transferred, load 676ms
+- Internal links: 15; h2: If any of this sounds familiar | Tell us where the pressure is showing.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-desktop.png, first screen useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-desktop-top.png
+
+## /useful-thinking/you-dont-get-to-decide-when-youve-made-things-right (mobile)
+- HTTP status: 200
+- Title: When Making Things Right Still Costs the Account | Arrington
+- First h1: You Don't Get to Decide When You've Made Things Right
+- Canonical: https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right
+- Server HTML (no JavaScript): 1 title(s) ["When Making Things Right Still Costs the Account | Arrington"]; 1 description(s) ["One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/useful-thinking/you-dont-get-to-decide-when-youve-made-things-right"]; 1 og:title; 3 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 0
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 6 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 578; no serif
+- Horizontal overflow: no; page height 4621px
+- Enquiry form starts: 3258px, 4.9 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: "Take the Owner Dependency Quiz" -> /owner-dependency-quiz
+- CMS sections served, in order: article__3 ("You Don't Get to Decide When You've Made Things Right")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 60 chars; description 155 chars; h1 count 1; words 672; lang en-GB; og:image yes
+- Description: One late airport transfer cost Tom a £120,000 account at 26, despite doing everything he thought would fix it. What happened next was not what he expected.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList | Article
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 1, no alt attribute 0, empty alt 0
+- Weight: 49KB transferred, load 654ms
+- Internal links: 15; h2: If any of this sounds familiar | Tell us where the pressure is showing.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-mobile.png, first screen useful-thinking-you-dont-get-to-decide-when-youve-made-things-right-mobile-top.png
+
+## /useful-thinking (desktop)
+- HTTP status: 200
+- Title: Useful Thinking | Business Insight Devon & Cornwall
+- First h1: That gut feeling is not guesswork.
+- Canonical: https://www.arringtonconsultancy.com/useful-thinking
+- Server HTML (no JavaScript): 1 title(s) ["Useful Thinking | Business Insight Devon & Cornwall"]; 1 description(s) ["Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/useful-thinking"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 1
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 9 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 1395, Poppins Medium 32; no serif
+- Horizontal overflow: no; page height 5566px
+- Enquiry form starts: 4496px, 4.5 screen heights down (viewport 1000px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: none
+- CMS sections served, in order: utlibrary ("That gut feeling is not guesswork.") | intervention__23 ("If any of this sounds familiar")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 51 chars; description 131 chars; h1 count 1; words 939; lang en-GB; og:image yes
+- Description: Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 1, no alt attribute 0, empty alt 0
+- Weight: 50KB transferred, load 629ms
+- Internal links: 29; h2: If any of this sounds familiar | Tell us where the pressure is showing.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page useful-thinking-desktop.png, first screen useful-thinking-desktop-top.png
+
+## /useful-thinking (mobile)
+- HTTP status: 200
+- Title: Useful Thinking | Business Insight Devon & Cornwall
+- First h1: That gut feeling is not guesswork.
+- Canonical: https://www.arringtonconsultancy.com/useful-thinking
+- Server HTML (no JavaScript): 1 title(s) ["Useful Thinking | Business Insight Devon & Cornwall"]; 1 description(s) ["Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency."]; 1 canonical(s) ["https://www.arringtonconsultancy.com/useful-thinking"]; 1 og:title; 2 structured data block(s); Google tag loader 1, Ads config 1
+- Robots: meta (none); X-Robots-Tag (none); in sitemap.xml: yes; links to itself on the page: 1
+- Em or en dashes in the visible text: 0
+- Numerals drawn in: 9 element(s) with numerals; faces drawn (glyphs): DM Sans 9pt 1379, Poppins Medium 31; no serif
+- Horizontal overflow: no; page height 6780px
+- Enquiry form starts: 5417px, 8.2 screen heights down (viewport 664px)
+- How did you hear options: How did you hear about us? | Google search | Google advert | Facebook or Instagram advert | Microsoft or Bing advert | Recommended by someone | Social media | AI assistant, such as ChatGPT | Other
+- First primary button: none
+- CMS sections served, in order: utlibrary ("That gut feeling is not guesswork.") | intervention__23 ("If any of this sounds familiar")
+- PDF email box open without a click: no; PDF request buttons on the page: 0
+- Own-visit analytics hits dropped: 13 (connect.facebook.net, googleads.g.doubleclick.net, www.google-analytics.com)
+- Microsoft Clarity: ywiy9r672t; data sent to Clarity: 2 request(s) (204, 204)
+- Microsoft UET: not loaded; requests to Microsoft: 0; Allow / Decline bar: not showing
+- SEO: title 51 chars; description 131 chars; h1 count 1; words 925; lang en-GB; og:image yes
+- Description: Useful thinking for owner run businesses in Devon and Cornwall. Practical notes on judgement, growth, numbers and owner dependency.
+- Structured data: Organization/ProfessionalService, WebSite | BreadcrumbList
+- Places named: Devon (United Kingdom), Cornwall (United Kingdom), Plymouth (United Kingdom), Exeter (United Kingdom); business country: GB
+- Images: 1, no alt attribute 0, empty alt 0
+- Weight: 50KB transferred, load 575ms
+- Internal links: 29; h2: If any of this sounds familiar | Tell us where the pressure is showing.
+- Page errors: 0
+- Console errors: 5 (Permissions policy violation: picture-in-picture is not allowed in this document. | %c%d font-size:0;color:transparent NaN | %c%d font-size:0;color:transparent NaN | %c%o font-size:0;color:transparent {} | %c%o font-size:0;color:transparent {})
+- Screenshots: full page useful-thinking-mobile.png, first screen useful-thinking-mobile-top.png
