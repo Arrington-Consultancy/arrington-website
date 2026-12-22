@@ -9159,9 +9159,13 @@ PROPOSAL - SEO sweep: what was fixed and what needs Tom, 11 October 2026" (id
   "The Customer Who Messaged at 4am", LIVE 09/11/2026 (local post
   `4630075878465515744`). Post 4, "Serendipity Is Not a System", LIVE
   23/11/2026 (local post `4791216554824780123`). Post 5, "The Monument to
-  Wasted Money", LIVE 07/12/2026 (local post `9152205573888962637`). A
-  `send_later` check-in (`trig_01SrmsgG4afYwU18SCAN4jTo`, 21/12/2026 08:52
-  UTC, post 6, "You Don't Get to Decide When You've Made Things Right")
+  Wasted Money", LIVE 07/12/2026 (local post `9152205573888962637`). Post 6,
+  "You Don't Get to Decide When You've Made Things Right", LIVE 22/12/2026
+  (local post `5838310664401336171`), a day late: the publish step on the
+  21st waited on an approval prompt in the session that went unanswered,
+  and was sent again on the 22nd. A
+  `send_later` check-in (`trig_0153icYL9JkfvQ2owm7V83hH`, 04/01/2027 08:52
+  UTC, post 7, "The Turning That Never Came")
   posts the next item if its words are still on the live
   article page (the summary line is checked on `/useful-thinking`, where
   it lives; the article's own meta description can differ), then re-arms
@@ -12170,8 +12174,23 @@ Tom's approval: Drive id `12HtWIHuKc89NgG4J3rGuWLIj4W4fNKyHBRNph0UnWUM`.
     (Windsor): 192 impressions, 3 clicks, £11.51 of the £100. No enquiry
     email in tom@ carries the check or the advert as its source. Google: 0
     of 3, and under 20 clicks, so inconclusive so far. Facebook: 1 of 3; its
-    clicks and cost were not read here. Final
-    (to 20 December): to be read. Fill these in here and in the Handoff Log.
+    clicks and cost were not read here.
+  - **Final, Google trial (read 22/12/2026): inconclusive, nothing to show.**
+    426 showings, 8 clicks, £31.43 of the £100 (Windsor, 7 to 21 December),
+    0 Google-tagged completions, no attributable enquiry. Under 20 clicks,
+    so inconclusive on the agreed mark. Read without a restart: the serving
+    deployment `188c909a` booted 19 December 08:18 UTC with "5 in all; 0
+    from the Google advert, 4 from the Facebook advert", and from then to
+    22 December 16:12 UTC the log has no `Taxi Office Check completion` line
+    and no request to `/api/taxi-office-check/complete`
+    (`mcp__Railway__railql-query`: `logs{service=arrington-prototype "Taxi
+    Office Check"}` and `http{... path="/api/taxi-office-check/complete"}`;
+    `get-logs` is no longer offered). Facebook: 4 tagged completions in all
+    against its mark of 3; its clicks, cost and enquiries are the other
+    trial's record. Recommendation given to Tom: do not extend the Google
+    taxi advert; put the money to the web design advert. Windsor still
+    showed the campaign ENABLED on 22 December (the Ads worker's to
+    confirm its end date stopped it).
   - **Check-ins set in this session:** 14 December 09:07 UTC
     (`trig_016FFJdrL4z3PHMD4pMvu9Jt`) and 21 December 09:37 UTC
     (`trig_01NV7WLVozcytsSBNHac8Buz`). A replacement session re-arms them.
