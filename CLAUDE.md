@@ -12388,5 +12388,29 @@ Handoff Log (to 14 December) and this worker's log.
   Suggested pass mark: one genuine enquiry from the page within 40 clicks.
 - **This worker's part once the advert points there:** a weekly count of
   enquiries whose stored landing page is `/where-to-start/website-build`.
+- **The advert test (Ads log, 22/12/2026, the Ads worker's record):** the
+  advert has pointed at the page since 19 December 08:52 UK. Tom chose
+  Option B: stop at the first of 40 clicks, £160 spent or 28 February 2027;
+  the bid goes from £3 to £4 on 4 January; £4.50 a day; pass mark one
+  genuine enquiry from a Devon or Cornwall owner within 40 clicks, under 20
+  clicks inconclusive. £999 stays in the advert.
+- **First count, 23/12/2026:** 19 to 23 December, 38 showings, 2 clicks,
+  £5.99, advert ENABLED (Windsor). No enquiry notification in tom@ with that
+  landing page (Gmail search `"where-to-start/website-build"
+  after:2026/12/18`; the same search finds the 10 December notifications).
+  The inbox is a copy; the Leads panel is the record and was not read.
+- **The weekly count had not been scheduled until 23/12/2026.** Check-ins
+  set in this session, both read only in the ad account:
+  `trig_01W5BGhGLGCSEBpfuVR89ZeK`, 31 December 09:30 UK (is the advert
+  still ENABLED after the pause task; it does not switch it back on), and
+  `trig_01K5qoadNiu6djuGvLzUcwnc`, Monday 4 January 09:10 UK, the weekly
+  count, re-arming every 7 days until the Ads log says the test has ended.
+  A replacement session re-arms them.
+- **The 31 December pause task is not a Claude scheduled task.** The Ads
+  log names it `Automation_ceb5fcf3b6ac81918b060a15ccccb474` (08:00 UK,
+  pauses the campaign unless the log holds a later extension). Every Claude
+  scheduled task on the account was listed on 23/12/2026, enabled and
+  disabled, and none pauses the advert, so no Claude session can read or
+  change it. Tom's Option B entry is the extension it looks for.
 - "Website Build page" notes above that describe its title, heading and
   lede are superseded by this section.
